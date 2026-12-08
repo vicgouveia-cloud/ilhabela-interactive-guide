@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { stableServiceFacts } = require('./service-baseline.cjs');
 const vm = require('node:vm');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
@@ -108,7 +109,7 @@ const servicesBaseSha = '1a7613e4c0273deca5094a6e5842d9461be50c51';
 const servicesBaseline = load(file=>execFileSync('git',['show',servicesBaseSha+':'+file],{cwd:root,encoding:'utf8',maxBuffer:10*1024*1024}));
 const addedServiceIds = ['porto-do-engenho','tempero-da-ilha'];
 assert.equal(data.servicesData.filter(s=>addedServiceIds.includes(s.id)).length,2,'exactly two new recommended restaurants');
-assert.deepEqual(data.servicesData.filter(s=>!addedServiceIds.includes(s.id) && s.id!=='pastel-da-praia'),servicesBaseline.servicesData,'all previous service facts, media, contacts, translations and order preserved');
+assert.deepEqual(stableServiceFacts(data.servicesData.filter(s=>!addedServiceIds.includes(s.id) && s.id!=='pastel-da-praia')),stableServiceFacts(servicesBaseline.servicesData),'all previous service facts, media, contacts, translations and order preserved');
 require('./audit-israel-quero-pizza.cjs');
 require('./audit-porto-tempero.cjs');
 require('./audit-pastel-da-praia.cjs');

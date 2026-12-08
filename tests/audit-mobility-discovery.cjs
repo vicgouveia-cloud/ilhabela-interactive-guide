@@ -64,8 +64,15 @@ for (const id of mobilityIds) {
 
 // Verify factual cleanups:
 const balsa = services.find(s => s.id === 'travessia-balsa-ilhabela');
-assert.equal(balsa.url, 'https://semil.sp.gov.br/travessias/', 'Balsa must point to official SEMIL coastal crossings domain');
+assert.equal(balsa.url, 'https://acquavias.com.br/sao-sebastiao-ilhabela/', 'Balsa must point to the current operator’s route page');
 assert(balsa.baseLocation?.address && balsa.baseLocation.address.includes('Barra Velha'), 'Balsa must have Barra Velha address');
+
+for (const lang of ['pt', 'en', 'es', 'fr', 'he']) {
+  const description = balsa.translations[lang].description;
+  assert.match(description, /AcquaVias/, lang + ' must name the operator');
+  assert.match(description, /30/, lang + ' must state the catamaran frequency');
+  assert.doesNotMatch(description, /SEMIL/, lang + ' must not name the former operator');
+}
 
 for (const taxiId of ['ponto-de-taxi-balsa', 'ponto-de-taxi-vila']) {
   const taxi = services.find(s => s.id === taxiId);

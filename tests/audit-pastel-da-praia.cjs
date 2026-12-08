@@ -1,6 +1,7 @@
 // SERV-PASTEL-DA-PRAIA: exact identity and address without unlicensed images.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const { stableServiceFacts } = require('./service-baseline.cjs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {execFileSync}=require('node:child_process');
@@ -20,7 +21,7 @@ assert.equal(baseline.services.filter(s=>s.category==='food').length,68);
 assert.equal(current.services.length,130,'one service added');
 assert.equal(current.services.filter(s=>s.category==='food').length,69,'one food service added');
 assert.equal(new Set(current.services.map(s=>s.id)).size,130,'no duplicate IDs');
-assert.deepEqual(current.services.filter(s=>s.id!==ID),baseline.services,'original 129 services unmodified');
+assert.deepEqual(stableServiceFacts(current.services.filter(s=>s.id!==ID)),stableServiceFacts(baseline.services),'original 129 services unmodified');
 assert.deepEqual(current.taxonomy,baseline.taxonomy,'taxonomy remains unchanged');
 assert.deepEqual(current.touristSpots,baseline.touristSpots,'attractions unaffected');
 const s=current.services.find(x=>x.id===ID);
