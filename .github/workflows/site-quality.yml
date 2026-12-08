@@ -1,0 +1,63 @@
+name: Site quality (UX, localization and browser)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [improve/ux-a11y-performance-20261208]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch frozen audit baselines
+        run: |
+          set -euo pipefail
+          for sha in \
+            f66a6fbcce8cbeb4b09400604ce7e41e274c55f2 \
+            565d20ebf05926328e87bc416c650737311bb0cf \
+            07b970870dc6544494aa08e5aa965b31ec1f9f71 \
+            1a7613e4c0273deca5094a6e5842d9461be50c51 \
+            6c48fd8aef9d0ed8fb85ea40175e3cc497aa5c2f \
+            67e11246e6fbfb623a7dcfb246540f8b4d8b5d09
+          do
+            git fetch --no-tags origin "$sha"
+            git cat-file -e "$sha^{commit}"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Check changed script syntax
+        run: |
+          node --check translations.js
+          node --check tests/audit-ux-20261208.cjs
+      - name: Build and run all static audits
+        run: npm run build && npm run test:audits
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run complete Playwright regression suite
+        run: npm test
+      - name: Upload diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-quality-failure
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
