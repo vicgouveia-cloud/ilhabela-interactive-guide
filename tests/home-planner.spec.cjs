@@ -9,7 +9,7 @@ for (const width of [390, 1440]) {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
     // The approved home redesign exposes My Trip in mobile/desktop navigation.
-    const cta = page.locator(width < 768 ? '#bottom-nav a[href="/?view=trip"]' : 'header a[href="/?view=trip"]');
+    const cta = page.locator(width < 768 ? '#bottom-nav a[data-nav-key="trip"]' : 'header a[href="/?view=trip"]');
     await expect(cta).toBeVisible();
     await cta.click();
     await expect(page.locator('#planner-summary-view')).toBeVisible();

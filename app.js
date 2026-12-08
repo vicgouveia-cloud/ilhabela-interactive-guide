@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (initialSpotId && touristSpots.some(spot => spot.id === initialSpotId)) {
     openSpotModal(initialSpotId, { updateUrl: false });
   }
-  document.querySelector('header a[href="/?view=trip"]')?.addEventListener('click', event => {
+  document.querySelector('header a[href$="?view=trip"]')?.addEventListener('click', event => {
     event.preventDefault();
     openPlannerSummary();
   });
