@@ -89,6 +89,9 @@ for (const lang of languages.filter(l=>l!=='pt')) {
     if(key) {if(typeof translations[lang][key]!=='string') throw Error('Missing UI '+lang+'/'+key);node.childNodes=[{nodeName:'#text',value:translations[lang][key],parentNode:node}];}
     for(const name of ['alt','placeholder','aria-label']) {const key=attr('data-i18n-'+name)?.value;if(key&&attr(name))attr(name).value=translations[lang][key];}
     for(const a of attrs) if(a.name==='href'&&['/servicos/','/o-que-fazer/','/praias/','/cachoeiras/','/trilhas/'].includes(a.value))a.value=localized(lang,a.value);
+    // Keep logo and My Trip links in the visitor's language on localized home/services.
+    for(const a of attrs) if(a.name==='href'&&a.value==='/')a.value=localized(lang,'/');
+    for(const a of attrs) if(a.name==='href'&&a.value==='/?view=trip')a.value=localized(lang,'/')+'?view=trip';
     for(const a of attrs) if(a.name==='href'&&a.value.startsWith('#'))a.value='/'+lang+'/'+a.value;
     for(const a of attrs) if(['src','href'].includes(a.name)&&/^(assets\/|[a-z][\w.-]+\.(js|css)(\?|$))/.test(a.value))a.value='/'+a.value;
     for(const child of node.childNodes||[])walk(child);
