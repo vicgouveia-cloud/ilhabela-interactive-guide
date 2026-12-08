@@ -16,7 +16,7 @@ const current = load(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const previous = load(f => execFileSync('git', ['show', `${BASE}:${f}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 10e6 }));
 const approved = load(f => execFileSync('git', ['show', '6c48fd8:' + f], {cwd:ROOT, encoding:'utf8', maxBuffer:10e6}));
 // Only the thirteen explicitly reviewed attraction records may differ from the approved catalog.
-// Every other attraction, all guides and the complete UI locale dictionary remain exact.
+// Every other attraction, all guides and the historic UI locale dictionary remain exact; skipToMain is independently validated.
 // A previously published GPS correction moved Ilha das Cabras to its verified islet position.
 const APPROVED_GPS_ID='santuario-ilha-das-cabras';
 const oldSanctuary=approved.touristSpots.find(s=>s.id===APPROVED_GPS_ID);
@@ -24,7 +24,15 @@ const currentSanctuary=current.touristSpots.find(s=>s.id===APPROVED_GPS_ID);
 assert(oldSanctuary&&currentSanctuary,'sanctuary must exist');
 assert.deepEqual({...currentSanctuary,coords:oldSanctuary.coords},oldSanctuary,'sanctuary attributes except approved GPS preserved');
 assert.deepEqual(currentSanctuary.coords,[-23.8294,-45.39263],'approved islet GPS must not regress');
-const withoutSafetyEdits = item => ({...item, touristSpots:item.touristSpots.filter(s=>!APPROVED_EDITORIAL_IDS.has(s.id) && s.id!==APPROVED_GPS_ID)});
+// The only new UI locale field is the keyboard skip-link label, checked in audit-ux-20261208.
+const withoutSafetyEdits = item => ({
+  ...item,
+  touristSpots: item.touristSpots.filter(s => !APPROVED_EDITORIAL_IDS.has(s.id) && s.id !== APPROVED_GPS_ID),
+  translations: Object.fromEntries(Object.entries(item.translations).map(([lang, dictionary]) => {
+    const {skipToMain, ...approvedDictionary} = dictionary;
+    return [lang, approvedDictionary];
+  }))
+});
 assert.deepEqual(current.touristSpots.map(s=>s.id),approved.touristSpots.map(s=>s.id),'all attraction ids and ordering preserved');
 assert.deepEqual(withoutSafetyEdits(current), withoutSafetyEdits(approved), 'Approved catalog and UI preserved except thirteen independently audited attraction entries');
 require('./audit-waterfall-safety.cjs');
