@@ -53,7 +53,8 @@ test.describe('Mobile navigation continuity across five languages', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 
-  test('Localized header trip opens in place without a reload', async ({page}) => {
+  test('Localized desktop header trip opens in place without a reload', async ({page}) => {
+    await page.setViewportSize({width: 1440, height: 900});
     await page.goto('/fr/', {waitUntil: 'domcontentloaded'});
     await page.waitForFunction(() => typeof openPlannerSummary === 'function');
     await expect(page.locator('header a[href="/fr/?view=trip"]')).toHaveCount(1);
