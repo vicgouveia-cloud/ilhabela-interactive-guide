@@ -61,7 +61,7 @@ for (const language of ['pt', 'en', 'es', 'fr', 'he']) {
       const balsaCard = ferryResults.filter({ has: page.locator('h2', { hasText: 'Travessia de Balsa São Sebastião–Ilhabela' }) });
       await expect(balsaCard).toHaveCount(1);
       await expect(balsaCard.locator('a[href="https://acquavias.com.br/sao-sebastiao-ilhabela/"]')).toBeVisible();
-      await expect(balsaCard.getByText(/catamarãs.*30 minutos/)).toBeVisible();
+      await expect(balsaCard.getByText(/AcquaVias.*30/)).toBeVisible();
       await expect(balsaCard.locator('a[href*="maps"]')).toHaveCount(1);
 
       // 1.4 Modality: Aquabus (1)
