@@ -1,6 +1,4 @@
 /* Ilhabela Interactive Guide - Custom Styles (v3.0 - Mobile First Redesign) */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700;800&family=Heebo:wght@400;500;700;800&display=swap');
-
 :root {
   --color-primary: #003345;
   --color-primary-container: #004b63;
@@ -15,6 +13,31 @@
   --header-height: 64px;
   --bottom-nav-height: 64px;
 }
+
+/* ===========================
+   ACCESSIBLE NAVIGATION / KEYBOARD
+   =========================== */
+.skip-to-main {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 12px;
+  z-index: 9999;
+  padding: 12px 18px;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  background: #003345;
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(0, 51, 69, .3);
+  transform: translateY(-180%);
+}
+.skip-to-main:focus { transform: translateY(0); }
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid #006b5f;
+  outline-offset: 3px;
+}
+#main-content:focus { outline: none; }
 
 /* ===========================
    BASE
@@ -888,9 +911,11 @@ h1, h2, h3, h4, h5, h6, .font-heading {
    REDUCED MOTION
    =========================== */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .pin-pulse { animation: none !important; }
   .custom-pin, .glass-card { transition: none !important; }
   .modal-sheet { animation: none !important; }
+  .skip-to-main { transition: none !important; }
 }
 
 /* ===========================

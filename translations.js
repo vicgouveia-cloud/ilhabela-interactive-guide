@@ -1,6 +1,7 @@
 // UI catalog: all five locales have identical keys.
 const translations = {
   "pt": {
+    "skipToMain": "Ir para o conteúdo principal",
     "choosePlaces": "Escolher lugares",
     "chooseMorePlaces": "Escolher mais lugares",
     "tripEmptyTitle": "Sua viagem começa aqui",
@@ -185,6 +186,7 @@ const translations = {
     "locationUnavailable": "Não foi possível obter sua localização. Você pode continuar usando o mapa normalmente."
   },
   "en": {
+    "skipToMain": "Skip to main content",
     "choosePlaces": "Choose places",
     "chooseMorePlaces": "Choose more places",
     "tripEmptyTitle": "Your trip starts here",
@@ -369,6 +371,7 @@ const translations = {
     "locationUnavailable": "We couldn't get your location. You can continue using the map normally."
   },
   "fr": {
+    "skipToMain": "Aller au contenu principal",
     "choosePlaces": "Choisir des lieux",
     "chooseMorePlaces": "Choisir d’autres lieux",
     "tripEmptyTitle": "Votre voyage commence ici",
@@ -553,6 +556,7 @@ const translations = {
     "locationUnavailable": "Impossible d’obtenir votre position. Vous pouvez continuer à utiliser la carte normalement."
   },
   "es": {
+    "skipToMain": "Ir al contenido principal",
     "choosePlaces": "Elegir lugares",
     "chooseMorePlaces": "Elegir más lugares",
     "tripEmptyTitle": "Tu viaje empieza aquí",
@@ -737,6 +741,7 @@ const translations = {
     "locationUnavailable": "No pudimos obtener tu ubicación. Puedes seguir usando el mapa normalmente."
   },
   "he": {
+    "skipToMain": "דילוג לתוכן הראשי",
     "choosePlaces": "בחירת מקומות",
     "chooseMorePlaces": "בחירת מקומות נוספים",
     "tripEmptyTitle": "הטיול שלכם מתחיל כאן",

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003345" />
   <title data-i18n="pageTitle">Ilhabela Trip • Guia Turístico Interativo</title>
   <meta name="description" content="Guia interativo de Ilhabela para descobrir praias, cachoeiras, trilhas, mirantes e montar sua viagem com informações de acesso, mapa e roteiro." />
   <link rel="canonical" href="https://ilhabelatrip.com/" />
@@ -44,6 +45,7 @@
   <link rel="stylesheet" href="styles.css?v=4.4" />
 </head>
 <body class="bg-[#fbf9f4] text-[#1b1c19] min-h-screen antialiased selection:bg-[#004b63] selection:text-white">
+  <a class="skip-to-main" href="#main-content" data-i18n="skipToMain">Ir para o conteúdo principal</a>
 
   <!-- TOP HEADER / NAV -->
   <header class="site-header compact-mobile-header fixed top-0 left-0 right-0 z-50 glass-panel border-b border-black/5 px-4 md:px-8 py-3.5 transition-all duration-300">
@@ -129,7 +131,7 @@
         </p>
 
         <p class="text-base sm:text-lg text-on-surface-variant font-normal leading-relaxed max-w-2xl" data-i18n="heroDescription">
-          Explore mais de 40 praias paradisíacas, cachoeiras com piscinas naturais infinitas, trilhas lendárias na Mata Atlântica e pontos de avistamento de baleias com nosso mapa interativo e guias locais credenciados.
+          Explore 50 lugares de Ilhabela entre praias, cachoeiras, trilhas, mirantes, cultura e experiências no mar, usando o mapa interativo para escolher e planejar sua viagem.
         </p>
 
 
@@ -282,7 +284,7 @@
   </section>
 
   <!-- INTERACTIVE MAP & EXPLORATION SECTION -->
-  <main class="home-explorer-main max-w-7xl mx-auto px-3 sm:px-4 md:px-8 py-5 md:py-8 space-y-10 md:space-y-12">
+  <main id="main-content" tabindex="-1" class="home-explorer-main max-w-7xl mx-auto px-3 sm:px-4 md:px-8 py-5 md:py-8 space-y-10 md:space-y-12">
     
     <!-- MAP CONTAINER -->
     <section id="map-section" class="space-y-4">
@@ -292,8 +294,8 @@
           <h2 class="map-section-title text-xl sm:text-2xl md:text-3xl font-extrabold text-primary font-heading" data-i18n="navMap">
             Mapa Interativo de Ilhabela
           </h2>
-          <p class="text-xs sm:text-sm text-on-surface-variant mt-0.5" id="results-text">
-            <span id="results-count-num">12</span> <span data-i18n="resultsCount">pontos turísticos encontrados</span>
+          <p class="text-xs sm:text-sm text-on-surface-variant mt-0.5" id="results-text" role="status" aria-live="polite" aria-atomic="true">
+            <span id="results-count-num">50</span> <span data-i18n="resultsCount">pontos turísticos encontrados</span>
           </p>
           <p class="map-section-bounds mt-1 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-secondary">
             <span class="material-symbols-outlined text-[13px]">lock</span>
