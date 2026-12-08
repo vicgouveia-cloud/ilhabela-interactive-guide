@@ -17,9 +17,13 @@ assert.match(generator, /a\.value==='\/\?view=trip'/);
 for (const lang of ['en', 'es', 'fr', 'he']) {
   for (const route of ['', 'servicos/']) {
     const page = read(lang + '/' + route + 'index.html');
-    assert(page.includes('href="/' + lang + '/?view=trip"'), lang + '/' + route + ': My Trip link did not preserve locale');
-    if (route === 'servicos/') {
+    // Only the Home header has a My Trip anchor. Services uses the shared
+    // mobile navigation built at runtime, so do not require a nonexistent link.
+    if (!route) {
+      assert(page.includes('href="/' + lang + '/?view=trip"'), lang + '/: My Trip link did not preserve locale');
+    } else {
       assert(page.includes('href="/' + lang + '/"'), lang + '/servicos: brand link did not preserve locale');
+      assert(page.includes('/bottom-nav.js'), lang + '/servicos: mobile navigation script missing');
     }
   }
 }
