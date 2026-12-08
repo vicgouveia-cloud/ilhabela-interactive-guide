@@ -6,8 +6,29 @@
     trip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM8.8 7h4.7a3.5 3.5 0 0 1 0 7H11v-2h2.5a1.5 1.5 0 0 0 0-3H8.8V7Z" fill="currentColor"/></svg>'
   };
 
-  function activeKey() {
+  // Shared navigation must treat /en/servicos/ exactly like /servicos/:
+  // otherwise international visitors lose their language and active tab.
+  const languages = ['pt', 'en', 'es', 'fr', 'he'];
+  function pageRoute() {
     const path = location.pathname.replace(/\/+$/, '') || '/';
+    const locale = path.match(/^\/(en|es|fr|he)(?=\/|$)/)?.[1] || '';
+    return { path: locale ? (path.slice(locale.length + 1) || '/') : path };
+  }
+  function preferredLanguage() {
+    const documentLang = document.documentElement.lang.toLowerCase().split('-')[0];
+    if (languages.includes(documentLang)) return documentLang;
+    const routeLocale = location.pathname.match(/^\/(en|es|fr|he)(?=\/|$)/)?.[1];
+    if (routeLocale) return routeLocale;
+    try {
+      const stored = localStorage.getItem('ilhabela_lang');
+      if (languages.includes(stored)) return stored;
+    } catch { /* Navigation works without storage. */ }
+    return 'pt';
+  }
+  const linkFor = (lang, path) => (lang === 'pt' ? '' : '/' + lang) + path;
+
+  function activeKey() {
+    const path = pageRoute().path;
     const params = new URLSearchParams(location.search);
     if (params.get('view') === 'trip') return 'trip';
     if (path === '/servicos') return 'services';
@@ -47,7 +68,7 @@
       ['trip','/?view=trip','navTrip']
     ];
     nav.innerHTML = items.map(([key,href,labelKey]) =>
-      `<a href="${href}" class="${active===key?'is-active':''}" ${active===key?'aria-current="page"':''}>${SVG[key]}<span data-i18n="${labelKey}"></span></a>`
+      `<a data-nav-key="${key}" href="${linkFor(preferredLanguage(), href)}" class="${active===key?'is-active':''}" ${active===key?'aria-current="page"':''}>${SVG[key]}<span data-i18n="${labelKey}"></span></a>`
     ).join('');
     document.body.appendChild(nav);
     // Pages without the full app still share the same five navigation labels.
@@ -59,8 +80,7 @@
       he: ['מפה', 'סיור', 'שירותים', 'הטיול שלי', 'ניווט ראשי']
     };
     function sync() {
-      let lang = document.documentElement.lang;
-      try { lang = localStorage.getItem('ilhabela_lang') || lang; } catch { /* Use document language. */ }
+      const lang = preferredLanguage();
       const copy = labels[lang] || labels.pt;
       nav.querySelectorAll('[data-i18n]').forEach((el, index) => {
         el.textContent = typeof t === 'function' ? t(el.dataset.i18n) : copy[index];
@@ -69,20 +89,26 @@
       const selected = document.body.classList.contains('planner-open') ? 'trip' : activeKey();
       nav.querySelectorAll('a').forEach((link, index) => {
         const selectedLink = items[index][0] === selected;
+        link.setAttribute('href', linkFor(lang, items[index][1]));
         link.classList.toggle('is-active', selectedLink);
         if (selectedLink) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
     }
-    // Keep the existing URLs for other pages; on home these actions preserve
-    // the current in-memory trip and close the overlay without reloading.
+    // Keep the in-memory trip when switching Map / My trip on any localized home.
+    // On directory and attraction pages, follow the localized destination normally.
     nav.addEventListener('click', event => {
       const link = event.target.closest('a');
-      if (!link || !nav.contains(link) || location.pathname !== '/' || typeof openPlannerSummary !== 'function') return;
-      if (link.getAttribute('href') === '/?view=trip') {
-        event.preventDefault(); openPlannerSummary(); sync();
-      } else if (link.getAttribute('href') === '/#map-section') {
-        event.preventDefault(); closePlanner(); setViewMode('map'); sync();
+      if (!link || !nav.contains(link) || pageRoute().path !== '/') return;
+      if (link.dataset.navKey === 'trip' && typeof openPlannerSummary === 'function') {
+        event.preventDefault();
+        openPlannerSummary();
+        sync();
+      } else if (link.dataset.navKey === 'map' && typeof setViewMode === 'function') {
+        event.preventDefault();
+        if (document.body.classList.contains('planner-open') && typeof closePlanner === 'function') closePlanner();
+        setViewMode('map');
+        sync();
       }
     });
     window.addEventListener('guide-language-change', sync);
