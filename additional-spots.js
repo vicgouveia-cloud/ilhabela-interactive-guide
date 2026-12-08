@@ -3352,7 +3352,7 @@ const servicesData = [
     baseLocation:{address:'Terminal da Balsa, Av. Princesa Isabel, s/n, Barra Velha, Ilhabela - SP'},
     serviceArea:{scope:'intercity-route',modes:['ferry']}, activities:['ferry','island-access'],
     presentation:'compact', serviceType:['ferry'],
-    url:'https://semil.sp.gov.br/travessias/'
+    url:'https://acquavias.com.br/sao-sebastiao-ilhabela/'
   },
   {
     id:'cit-barra-velha', category:'essentials', name:'Centro de Informações Turísticas — Barra Velha',
@@ -4464,11 +4464,11 @@ const serviceTranslations = {
     he:{type:"אוטובוס עירוני",description:"Expresso Fênix מפעילה תחבורה ציבורית באוטובוס בין אזורים שונים ב-Ilhabela. יש לבדוק קווים ולוחות זמנים מעודכנים בפורטל העירוני.",tags:["קווים עירוניים","לוחות זמנים","יצירת קשר ב-WhatsApp"]}
   },
   "Travessia de Balsa São Sebastião–Ilhabela": {
-    pt:{type:"Travessia estadual de balsa",description:"Travessia de pedestres, bicicletas e veículos entre São Sebastião e Ilhabela, operada pelo sistema estadual. Consulte na SEMIL as condições da travessia, filas, horários e agendamento.",tags:["São Sebastião ↔ Ilhabela","Consulta de filas","Informações oficiais"]},
-    en:{type:"State ferry crossing",description:"Ferry crossing for pedestrians, bicycles and vehicles between São Sebastião and Ilhabela, operated by the state system. Check conditions, queues, schedules and booking with SEMIL.",tags:["São Sebastião ↔ Ilhabela","Queue information","Official service"]},
-    fr:{type:"Traversée en ferry de l’État",description:"Traversée en ferry pour piétons, vélos et véhicules entre São Sebastião et Ilhabela, opérée par le système de l’État. Consultez la SEMIL pour les conditions, files d’attente, horaires et réservations.",tags:["São Sebastião ↔ Ilhabela","État des files","Service officiel"]},
-    es:{type:"Travesía estatal en ferry",description:"Travesía en ferry para peatones, bicicletas y vehículos entre São Sebastião e Ilhabela, operada por el sistema estatal. Consulta en SEMIL las condiciones, filas, horarios y reservas.",tags:["São Sebastião ↔ Ilhabela","Estado de las filas","Servicio oficial"]},
-    he:{type:"מעבורת של מדינת סאו פאולו",description:"מעבורת להולכי רגל, אופניים וכלי רכב בין São Sebastião ל-Ilhabela, המופעלת על ידי המדינה. יש לבדוק באתר SEMIL תנאי מעבר, תורים, לוחות זמנים והזמנות.",tags:["São Sebastião ↔ Ilhabela","מידע על התורים","שירות רשמי"]}
+    pt:{type:"Travessia estadual de balsa",description:"Na AcquaVias, consulte filas, tarifas e agendamento para veículos. Pedestres e ciclistas podem usar a balsa convencional ou os catamarãs, com saídas a cada 30 minutos, das 6h às 20h. Confira a operação antes de sair.",tags:["São Sebastião ↔ Ilhabela","Consulta de filas","Informações oficiais"]},
+    en:{type:"State ferry crossing",description:"Check AcquaVias for vehicle queues, fares and reservations. Pedestrians and cyclists can take the regular ferry or the catamarans, which depart every 30 minutes from 06:00 to 20:00. Check service conditions before you go.",tags:["São Sebastião ↔ Ilhabela","Queue information","Official service"]},
+    fr:{type:"Traversée en ferry de l’État",description:"Consultez AcquaVias pour les files d’attente, les tarifs et la réservation des véhicules. Les piétons et les cyclistes peuvent prendre le ferry classique ou les catamarans, qui partent toutes les 30 minutes de 6 h à 20 h. Vérifiez les conditions avant de partir.",tags:["São Sebastião ↔ Ilhabela","État des files","Service officiel"]},
+    es:{type:"Travesía estatal en ferry",description:"Consulta en AcquaVias las filas, tarifas y reservas para vehículos. Los peatones y ciclistas pueden usar el ferry convencional o los catamaranes, con salidas cada 30 minutos de 06:00 a 20:00. Comprueba el estado del servicio antes de salir.",tags:["São Sebastião ↔ Ilhabela","Estado de las filas","Servicio oficial"]},
+    he:{type:"מעבורת של מדינת סאו פאולו",description:"באתר AcquaVias אפשר לבדוק זמני המתנה, תעריפים והזמנות לכלי רכב. הולכי רגל ורוכבי אופניים יכולים לעלות למעבורת הרגילה או לקטמרנים, שיוצאים כל 30 דקות בין 06:00 ל־20:00. בדקו את מצב השירות לפני היציאה.",tags:["São Sebastião ↔ Ilhabela","מידע על התורים","שירות רשמי"]}
   },
   "Centro de Informações Turísticas — Barra Velha": {
     pt:{type:"Informações turísticas",description:"Centro municipal de atendimento ao visitante na Praça Vereador José Leite dos Passos, nº 14, em Barra Velha. Telefone: (12) 3895-7220. Confirme atendimento e informações no portal oficial.",tags:["Barra Velha","Atendimento ao visitante","Prefeitura de Ilhabela"]},

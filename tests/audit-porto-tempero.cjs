@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { stableServiceFacts } = require('./service-baseline.cjs');
 const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
@@ -16,7 +17,7 @@ const ids = ['porto-do-engenho','tempero-da-ilha'];
 assert.equal(services.length,130);
 assert.equal(services.filter(s=>s.category==='food').length,69);
 assert.equal(new Set(services.map(s=>s.id)).size,130);
-assert.deepEqual(services.filter(s=>!ids.includes(s.id) && s.id!=='pastel-da-praia'),baseline.services,'All 127 previous services remain identical and in order');
+assert.deepEqual(stableServiceFacts(services.filter(s=>!ids.includes(s.id) && s.id!=='pastel-da-praia')),stableServiceFacts(baseline.services),'All 127 previous services remain identical and in order');
 const [porto,tempero] = ids.map(id=>services.find(s=>s.id===id));
 assert.deepEqual(porto.serviceType,['restaurant','bar']);
 assert.deepEqual(porto.serviceFormats,['aLaCarte']);

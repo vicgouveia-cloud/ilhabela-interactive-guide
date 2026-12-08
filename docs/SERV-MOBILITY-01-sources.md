@@ -11,9 +11,8 @@ Estruturar o grupo de **Mobilidade e Transportes** dentro da categoria existente
 
 ## 3. Fontes Oficiais e Operadores Auditados
 1. **Travessia de Balsa São Sebastião–Ilhabela (`travessia-balsa-ilhabela`):**
-   - *Operador:* Secretaria de Meio Ambiente, Infraestrutura e Logística do Estado de SP (SEMIL) / Departamento Hidroviário (DH).
-   - *Canais Oficiais:* [semil.sp.gov.br/travessias/](https://semil.sp.gov.br/travessias/) | Telefone: 0800 77 33 711.
-   - *Informações Úteis:* Fila em tempo real, travessia de pedestres gratuita, veículos tarifados e agendamento "Hora Marcada".
+   - *Operadora:* AcquaVias SP. Na [página oficial da rota](https://acquavias.com.br/sao-sebastiao-ilhabela/) estão filas, tarifas e agendamento para veículos.
+   - *Catamarãs:* A [Prefeitura de Ilhabela (03/12/2026)](https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18690/travessia-sao-sebastiaoilhabela-passa-a-contar-com-lanchas-catamaras-a-cada-30-minutos) informa partidas a cada 30 minutos, das 6h às 20h, para pedestres e ciclistas. A balsa convencional continua disponível para ambos, de acordo com as condições operacionais e de segurança.
 
 2. **Ônibus Municipal — Expresso Fênix (`onibus-municipal-expresso-fenix`):**
    - *Concessionária:* Expresso Fênix Viação Ltda.
