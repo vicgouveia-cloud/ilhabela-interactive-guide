@@ -48,9 +48,14 @@ for (const spot of current.touristSpots) for (const lang of ['pt','en','es','fr'
 }
 const app=fs.readFileSync(path.join(ROOT,'app.js'),'utf8');
 assert(!app.includes('bg-amber-50 border border-amber-200 space-y-1'),'Removed global repellent warning must not return');
+// Only the shared, explicitly tested visual shell may differ in historic
+// attraction pages. All editorial markup and image attributions remain frozen.
+const withoutEditorialShell = html => html
+  .replace('<link rel="stylesheet" href="/editorial-ui.css?v=1"></head>', '</head>')
+  .replace('<body class="editorial-shell">', '<body>');
 for (const id of current.touristSpots.map(s => s.id)) {
   const file = `lugares/${id}/index.html`;
   const old = execFileSync('git', ['show', `6c48fd8:${file}`], { cwd: ROOT });
-  if (!APPROVED_EDITORIAL_IDS.has(id) && id!==APPROVED_GPS_ID) assert.equal(require('../scripts/seo-common.cjs').metadata(fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), require('../scripts/seo-common.cjs').metadata(old.toString().replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), `${id}: static page unchanged`);
+  if (!APPROVED_EDITORIAL_IDS.has(id) && id!==APPROVED_GPS_ID) assert.equal(require('../scripts/seo-common.cjs').metadata(withoutEditorialShell(fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n')), '/'+file.replace('index.html','')), require('../scripts/seo-common.cjs').metadata(old.toString().replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), `${id}: static editorial page unchanged apart from approved styling`);
 }
 console.log('Golden tips OK: 185 historic ecoTips and 36 original attraction pages unchanged; one approved GPS relocation preserved; 13 editorial attractions protected by dedicated audits.');
