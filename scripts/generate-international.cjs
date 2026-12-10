@@ -145,10 +145,10 @@ for (const lang of languages.filter(l=>l!=='pt')) {
   write(localized(lang,route),home);
   }
 }
-// Add a single shared visual shell to editorial-only pages, after generation.
-// Home and interactive Services are deliberately excluded. Source records,
+// Add a shared shell to category and itinerary pages after generation.
+// Home, interactive Services and historical attraction HTML are excluded. Source records,
 // routing, image credits and editorial HTML remain untouched.
-for (const route of paired.filter(route=>route!=='/'&&route!=='/servicos/')) {
+for (const route of paired.filter(route=>route!=='/'&&route!=='/servicos/'&&!route.startsWith('/lugares/'))) {
   for (const lang of languages) {
     const file=path.join(ROOT,localized(lang,route),'index.html');
     const source=fs.readFileSync(file,'utf8');
