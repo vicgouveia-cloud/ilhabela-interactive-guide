@@ -1,5 +1,6 @@
 const fs=require('node:fs');
 const path=require('node:path');
+const vilaParkingNotice=require('./vila-parking-notice.cjs');
 const ROOT=path.resolve(__dirname,'..');
 const OUT=path.resolve(ROOT,'public');
 // This is a generated directory owned by this build, never an input checkout.
@@ -11,7 +12,19 @@ const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).
 for(const route of routes){
   const relative=path.join(route.slice(1),'index.html'),target=path.join(OUT,relative);
   fs.mkdirSync(path.dirname(target),{recursive:true});
-  fs.copyFileSync(path.join(ROOT,relative),target);
+  const input=path.join(ROOT,relative);
+  const vila=route.match(/^\/(?:([a-z]{2})\/)?lugares\/centro-historico-vila\/$/);
+  if (!vila) {
+    fs.copyFileSync(input,target);
+  } else {
+    const html=fs.readFileSync(input,'utf8');
+    // Keep the reviewed attraction sources intact; enrich only the public output.
+    const cards=[...html.matchAll(/<section class="card"><h2>[^<]+<\/h2>[\s\S]*?<\/section>/g)];
+    const access=cards[1];
+    if (!access || !access[0].endsWith('</p></section>')) throw Error('Missing Vila access section: '+route);
+    const index=access.index+access[0].length-'</section>'.length;
+    fs.writeFileSync(target,html.slice(0,index)+vilaParkingNotice('centro-historico-vila',vila[1]||'pt')+html.slice(index));
+  }
 }
 for(const file of fs.readdirSync(ROOT).filter(f=>/\.(js|css)$/.test(f)))fs.copyFileSync(path.join(ROOT,file),path.join(OUT,file));
 for(const file of ['sitemap.xml','robots.txt'])fs.copyFileSync(path.join(ROOT,file),path.join(OUT,file));
