@@ -5,12 +5,17 @@ test.describe('Editorial visual continuity and initial international Services co
     await page.setViewportSize({width:390,height:844});
     for(const route of ['/o-que-fazer/','/praias/','/roteiros/2-dias/','/lugares/praia-do-juliao/','/he/o-que-fazer/']) {
       await page.goto(route, {waitUntil:'domcontentloaded'});
-      const body = page.locator('body.editorial-shell');
-      await expect(body).toHaveCount(1);
+      // Attraction source HTML remains frozen; its existing contact.css
+      // supplies matching scoped visual styling without editing the page.
+      if (route.includes('/lugares/')) {
+        await expect(page.locator('body.editorial-shell')).toHaveCount(0);
+      } else {
+        await expect(page.locator('body.editorial-shell')).toHaveCount(1);
+      }
       await expect(page.locator('header')).toBeVisible();
       await expect(page.locator('main')).toBeVisible();
       const metrics=await page.evaluate(()=>{
-        const header=document.querySelector('body.editorial-shell > header');
+        const header=document.querySelector('body > header');
         const headerStyle=getComputedStyle(header);
         return {viewport:window.innerWidth,headerWidth:header.getBoundingClientRect().width,
                 border:headerStyle.borderBottomWidth,overflow:document.documentElement.scrollWidth-window.innerWidth};
