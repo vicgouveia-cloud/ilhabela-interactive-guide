@@ -1,0 +1,126 @@
+/* Editorial shell shared by attraction, category and itinerary pages.
+   This complements the individual static-page styles, without changing
+   verified tourism content or the interactive Home/Services layouts. */
+.editorial-shell {
+  --editorial-primary: #003345;
+  --editorial-muted: #526066;
+  --editorial-border: #e4e5df;
+  background: #fbf9f4;
+  color: #1b1c19;
+}
+.editorial-shell > header {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 64px;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 8px;
+  margin: 0;
+  padding: 10px max(20px, calc((100vw - 1120px) / 2));
+  background: #fbf9f4;
+  border-bottom: 1px solid var(--editorial-border);
+  box-shadow: 0 2px 14px rgb(0 51 69 / .05);
+}
+.editorial-shell > header > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--editorial-primary);
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+.editorial-shell > header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.editorial-shell > header nav a,
+.editorial-shell > header > a:not(:first-child) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--editorial-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.editorial-shell > header nav a:hover,
+.editorial-shell > header > a:not(:first-child):hover {
+  background: #edf1ec;
+}
+.editorial-shell > main {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+.editorial-shell h1 { letter-spacing: -.03em; }
+.editorial-shell :is(.card, article) {
+  border-color: var(--editorial-border);
+  box-shadow: 0 5px 20px rgb(0 51 69 / .055);
+}
+.editorial-shell article { min-width: 0; }
+.editorial-shell :is(.cta, .jump a, a.trip, .actions a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.editorial-shell :is(a, button, select, input, textarea):focus-visible {
+  outline: 3px solid #006b5f;
+  outline-offset: 3px;
+}
+.editorial-shell .body,
+.editorial-shell .card,
+.editorial-shell article { overflow-wrap: anywhere; }
+.editorial-shell > footer {
+  box-sizing: border-box;
+  padding-bottom: 28px;
+  color: var(--editorial-muted);
+}
+@media (hover: hover) {
+  .editorial-shell article:hover {
+    border-color: #c3d4ca;
+    box-shadow: 0 9px 26px rgb(0 51 69 / .095);
+  }
+}
+@media (max-width: 700px) {
+  .editorial-shell > header {
+    padding-inline: 16px;
+    column-gap: 10px;
+  }
+  .editorial-shell > header nav {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .editorial-shell > header nav a {
+    white-space: nowrap;
+  }
+  .editorial-shell > main {
+    padding-top: 22px;
+  }
+  .editorial-shell :is(.cta, .jump a, a.trip, .actions a) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-shell *, .editorial-shell *::before, .editorial-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

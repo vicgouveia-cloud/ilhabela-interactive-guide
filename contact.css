@@ -15,3 +15,55 @@
 
 .contact-header-entry[data-contact-entry] { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 1px solid rgb(0 51 69 / .16); border-radius: 50%; color: #003345; text-decoration: none; }
 .contact-header-entry:hover { background: rgb(0 51 69 / .08); }
+
+
+/* Shared visual continuity for existing static attraction pages.
+   Scope by their unclassed document and hero image so the Home, Services,
+   contact modal and the frozen editorial HTML remain unaffected. */
+body:not([class]):has(main .hero) > header {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 64px;
+  padding: 10px max(20px, calc((100vw - 1120px) / 2));
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  background: #fbf9f4;
+  border-bottom: 1px solid #e4e5df;
+  box-shadow: 0 2px 14px rgb(0 51 69 / .05);
+}
+body:not([class]):has(main .hero) > header > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(19px,2vw,23px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+body:not([class]):has(main .hero) > header :is(a,nav a) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body:not([class]):has(main .hero) :is(.card, article) {
+  border-color: #e4e5df;
+  box-shadow: 0 5px 20px rgb(0 51 69 / .055);
+}
+body:not([class]):has(main .hero) :is(.cta, .actions a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+body:not([class]):has(main .hero) :is(a,button):focus-visible {
+  outline: 3px solid #006b5f;
+  outline-offset: 3px;
+}
+@media (max-width:700px) {
+  body:not([class]):has(main .hero) > header { padding-inline:16px; }
+}

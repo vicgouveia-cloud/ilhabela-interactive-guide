@@ -102,6 +102,37 @@ for (const lang of languages.filter(l=>l!=='pt')) {
     const grid=find(doc);
     const cards=services.map(service=>{const tr=service.translations[lang];if(!tr?.description)throw Error('Missing service translation '+service.id+'/'+lang);return '<article data-service-id="'+service.id+'"><h2>'+esc(service.name)+'</h2><p>'+esc(tr.type)+'</p><p>'+esc(tr.description)+'</p></article>';}).join('');
     grid.childNodes=parse5.parseFragment(cards).childNodes;for(const child of grid.childNodes)child.parentNode=grid;
+
+    // Translate visible, non-data-i18n shell text before JavaScript runs.
+    // Preserve the original filter controls and dynamic directory behavior.
+    const initialLabels = {
+      en: {prompt:'What are you looking for?', hint:'Refine only when the selected category has additional options.', title:'Refine your search', nearby:'Near me', distance:'Distance:', all:'All', upTo:'Up to', note:'Distances are approximate, calculated from each service’s editorial reference location.'},
+      es: {prompt:'¿Qué estás buscando?', hint:'Refina solo cuando la categoría tenga opciones adicionales.', title:'Refina tu búsqueda', nearby:'Cerca de mí', distance:'Distancia:', all:'Todos', upTo:'Hasta', note:'Las distancias son aproximadas y se calculan desde la ubicación editorial de referencia de cada servicio.'},
+      fr: {prompt:'Que recherchez-vous ?', hint:'Affinez uniquement lorsque la catégorie propose des options supplémentaires.', title:'Affinez votre recherche', nearby:'Près de moi', distance:'Distance :', all:'Tous', upTo:'Jusqu’à', note:'Les distances sont approximatives et calculées à partir du lieu de référence éditorial de chaque service.'},
+      he: {prompt:'מה אתם מחפשים?', hint:'סננו רק כאשר לקטגוריה יש אפשרויות נוספות.', title:'סינון נוסף', nearby:'קרוב אליי', distance:'מרחק:', all:'הכול', upTo:'עד', note:'המרחקים משוערים ומחושבים לפי מיקום הייחוס העריכתי של כל שירות.'}
+    }[lang];
+    const findId=(node,id)=>node.attrs?.some(a=>a.name==='id'&&a.value===id)
+      ? node : (node.childNodes||[]).map(child=>findId(child,id)).find(Boolean);
+    const replaceText=(node,value)=>{
+      if(!node)throw Error('Missing services shell node');
+      node.childNodes=[{nodeName:'#text',value,parentNode:node}];
+    };
+    for (const [id,key] of [
+      ['services-category-label','prompt'],
+      ['services-refinement-intro','hint'],
+      ['services-refinement-title','title'],
+      ['services-distance-label','distance'],
+      ['services-location-note','note']
+    ]) replaceText(findId(doc,id), initialLabels[key]);
+    const nearby=findId(doc,'services-nearby');
+    const nearbyText=nearby?.childNodes?.filter(child=>child.tagName==='span').at(-1);
+    replaceText(nearbyText,initialLabels.nearby);
+    const distance=findId(doc,'services-distance');
+    if(!distance)throw Error('Missing initial distance selector');
+    for(const option of distance.childNodes.filter(child=>child.tagName==='option')) {
+      const value=option.attrs.find(a=>a.name==='value')?.value;
+      replaceText(option,value==='all'?initialLabels.all:initialLabels.upTo+' '+value+' km');
+    }
   }
   let home=parse5.serialize(doc).replace(/(<link rel="canonical" href=")[^"]+/, '$1'+BASE+localized(lang,route)).replace(/(<meta property="og:url" content=")[^"]+/,'$1'+BASE+localized(lang,route));
   home=home.replace(/(<meta name="description" content=")[^"]+/,'$1'+esc(c.intro)).replace(/(<meta property="og:locale" content=")[^"]+/,'$1'+({en:'en_US',es:'es_ES',fr:'fr_FR',he:'he_IL'}[lang]));
@@ -112,6 +143,20 @@ for (const lang of languages.filter(l=>l!=='pt')) {
   home=home.replace('</head>',`<script type="application/ld+json">${json({'@context':'https://schema.org','@type':route==='/'?'WebSite':'CollectionPage',name:'Ilhabela Trip',url:BASE+localized(lang,route),inLanguage:lang})}</script></head>`);
   if(route==='/servicos/')home=metadata(home,route);
   write(localized(lang,route),home);
+  }
+}
+// Add a shared shell to category and itinerary pages after generation.
+// Home, interactive Services and historical attraction HTML are excluded. Source records,
+// routing, image credits and editorial HTML remain untouched.
+for (const route of paired.filter(route=>route!=='/'&&route!=='/servicos/'&&!route.startsWith('/lugares/'))) {
+  for (const lang of languages) {
+    const file=path.join(ROOT,localized(lang,route),'index.html');
+    const source=fs.readFileSync(file,'utf8');
+    if(!source.includes('<body>')||!source.includes('</head>')) throw Error('Editorial shell: malformed '+lang+route);
+    if(source.includes('editorial-ui.css')) throw Error('Editorial shell added twice: '+lang+route);
+    const decorated=source.replace('<body>','<body class="editorial-shell">')
+      .replace('</head>','<link rel="stylesheet" href="/editorial-ui.css?v=1"></head>');
+    fs.writeFileSync(file,decorated);
   }
 }
 // Sitemap contains only existing, indexable, self-canonical pages.
