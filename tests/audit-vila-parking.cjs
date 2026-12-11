@@ -3,7 +3,29 @@ const fs = require('node:fs');
 const notice = require('../scripts/vila-parking-notice.cjs');
 
 const id = 'centro-historico-vila';
-const source = 'https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18654/prefeitura-de-ilhabela-define-regras-da-zona-verde-azul-para-a-temporada-20262027';
+const source = 'https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18734/ilhabela-regulamenta-estacionamento-rotativo-zona-verde-azul-para-a-temporada-20262027/';
+const terms = {
+  "pt": [
+    "24 de dezembro",
+    "R$ 5 por hora"
+  ],
+  "en": [
+    "December 24",
+    "R$ 5 per hour"
+  ],
+  "es": [
+    "24 de diciembre",
+    "R$ 5 por hora"
+  ],
+  "fr": [
+    "24 décembre",
+    "R$ 5 par heure"
+  ],
+  "he": [
+    "24 בדצמבר",
+    "5 ריאל לשעה"
+  ]
+};
 const marker = 'data-vila-parking-season="2026-2027"';
 for (const lang of ['pt', 'en', 'es', 'fr', 'he']) {
   const file = (lang === 'pt' ? '' : lang + '/') + 'lugares/' + id + '/index.html';
@@ -12,6 +34,7 @@ for (const lang of ['pt', 'en', 'es', 'fr', 'he']) {
   const copy = notice(id, lang);
   assert.equal(html.split(marker).length, 2, lang + ': exactly one seasonal note');
   assert(copy.includes(source), lang + ': municipal reference missing');
+  for (const term of terms[lang]) assert(copy.includes(term), lang + ': missing updated detail: ' + term);
   assert.match(copy, /2026.*2027.*4/);
   const accessSection = [...html.matchAll(/<section class="card">[\s\S]*?<\/section>/g)][1];
   assert(accessSection?.[0].includes(copy), lang + ': notice must appear in the access section');
