@@ -7,8 +7,8 @@ assert.equal(urls.length,290);
 let checked=0;
 function compare(relative){assert(fs.readFileSync(path.join(ROOT,relative)).equals(fs.readFileSync(path.join(OUT,relative))),relative+' published bytes differ');checked++;}
 for(const route of urls){
-  const vila=/^\/(?:[a-z]{2}\/)?lugares\/centro-historico-vila\/$/.test(route);
-  // These five deliberately enriched pages have full byte checks in audit-vila-parking.cjs.
+  const vila=/^\/(?:[a-z]{2}\/)?(?:lugares\/centro-historico-vila|roteiros\/[23]-dias)\/$/.test(route);
+  // These 15 deliberately enriched pages have full byte checks in audit-vila-parking.cjs.
   if(!vila)compare(path.join(route.slice(1),'index.html'));
 }
 for(const file of fs.readdirSync(ROOT).filter(f=>/\.(js|css)$/.test(f)))compare(file);
