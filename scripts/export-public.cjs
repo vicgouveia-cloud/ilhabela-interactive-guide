@@ -14,9 +14,17 @@ for(const route of routes){
   fs.mkdirSync(path.dirname(target),{recursive:true});
   const input=path.join(ROOT,relative);
   const vila=route.match(/^\/(?:([a-z]{2})\/)?lugares\/centro-historico-vila\/$/);
-  if (!vila) {
-    fs.copyFileSync(input,target);
-  } else {
+  const itinerary=route.match(/^\/(?:([a-z]{2})\/)?roteiros\/[23]-dias\/$/);
+  if (itinerary) {
+    const html=fs.readFileSync(input,'utf8');
+    const prefix=itinerary[1] ? '/'+itinerary[1] : '';
+    const vilaLink='href="'+prefix+'/lugares/centro-historico-vila/"';
+    const cards=[...html.matchAll(/<article(?:\s[^>]*)?>[\s\S]*?<\/article>/g)].filter(card=>card[0].includes(vilaLink));
+    const body=cards[0]?.[0].match(/<div class="body">[\s\S]*?<\/p>/);
+    if (cards.length!==1 || !body) throw Error('Missing or ambiguous Vila itinerary card: '+route);
+    const index=cards[0].index+body.index+body[0].length;
+    fs.writeFileSync(target,html.slice(0,index)+vilaParkingNotice('centro-historico-vila',itinerary[1]||'pt')+html.slice(index));
+  } else if (vila) {
     const html=fs.readFileSync(input,'utf8');
     // Keep the reviewed attraction sources intact; enrich only the public output.
     const cards=[...html.matchAll(/<section class="card"><h2>[^<]+<\/h2>[\s\S]*?<\/section>/g)];
@@ -24,6 +32,8 @@ for(const route of routes){
     if (!access || !access[0].endsWith('</p></section>')) throw Error('Missing Vila access section: '+route);
     const index=access.index+access[0].length-'</section>'.length;
     fs.writeFileSync(target,html.slice(0,index)+vilaParkingNotice('centro-historico-vila',vila[1]||'pt')+html.slice(index));
+  } else {
+    fs.copyFileSync(input,target);
   }
 }
 for(const file of fs.readdirSync(ROOT).filter(f=>/\.(js|css)$/.test(f)))fs.copyFileSync(path.join(ROOT,file),path.join(OUT,file));

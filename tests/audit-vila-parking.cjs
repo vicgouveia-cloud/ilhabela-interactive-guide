@@ -39,6 +39,17 @@ for (const lang of ['pt', 'en', 'es', 'fr', 'he']) {
   const accessSection = [...html.matchAll(/<section class="card">[\s\S]*?<\/section>/g)][1];
   assert(accessSection?.[0].includes(copy), lang + ': notice must appear in the access section');
   assert.equal(html.replace(copy, ''), before, lang + ': all other attraction content is preserved');
+  for (const days of [2, 3]) {
+    const prefix = lang === 'pt' ? '' : lang + '/';
+    const itinerary = prefix + 'roteiros/' + days + '-dias/index.html';
+    const page = fs.readFileSync('public/' + itinerary, 'utf8');
+    const original = fs.readFileSync(itinerary, 'utf8');
+    assert.equal(page.split(marker).length, 2, itinerary + ': exactly one seasonal note');
+    const card = [...page.matchAll(/<article(?:\s[^>]*)?>[\s\S]*?<\/article>/g)]
+      .find(entry => entry[0].includes('href="/' + prefix + 'lugares/' + id + '/"'));
+    assert(card?.[0].includes('</p>' + copy), itinerary + ': show the notice inside the Vila card');
+    assert.equal(page.replace(copy, ''), original, itinerary + ': preserve the entire rest of the itinerary');
+  }
 }
 assert.equal(notice('praia-do-curral', 'pt'), '');
-console.log('Vila seasonal parking: approved access content preserved in all five languages.');
+console.log('Vila seasonal parking: attraction and both itineraries verified in all five languages.');
