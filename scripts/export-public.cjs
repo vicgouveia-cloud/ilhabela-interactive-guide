@@ -1,6 +1,9 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const vilaParkingNotice=require('./vila-parking-notice.cjs');
+const southParking=require('./south-parking-notice.cjs');
+const vilaId='centro-historico-vila';
+const parkingNotice=(id,lang)=>vilaParkingNotice(id,lang)||southParking.notice(id,lang);
 const ROOT=path.resolve(__dirname,'..');
 const OUT=path.resolve(ROOT,'public');
 // This is a generated directory owned by this build, never an input checkout.
@@ -13,25 +16,33 @@ for(const route of routes){
   const relative=path.join(route.slice(1),'index.html'),target=path.join(OUT,relative);
   fs.mkdirSync(path.dirname(target),{recursive:true});
   const input=path.join(ROOT,relative);
-  const vila=route.match(/^\/(?:([a-z]{2})\/)?lugares\/centro-historico-vila\/$/);
+  const attraction=route.match(/^\/(?:([a-z]{2})\/)?lugares\/([^/]+)\/$/);
   const itinerary=route.match(/^\/(?:([a-z]{2})\/)?roteiros\/[23]-dias\/$/);
   if (itinerary) {
     const html=fs.readFileSync(input,'utf8');
+    const lang=itinerary[1]||'pt';
     const prefix=itinerary[1] ? '/'+itinerary[1] : '';
-    const vilaLink='href="'+prefix+'/lugares/centro-historico-vila/"';
-    const cards=[...html.matchAll(/<article(?:\s[^>]*)?>[\s\S]*?<\/article>/g)].filter(card=>card[0].includes(vilaLink));
-    const body=cards[0]?.[0].match(/<div class="body">[\s\S]*?<\/p>/);
-    if (cards.length!==1 || !body) throw Error('Missing or ambiguous Vila itinerary card: '+route);
-    const index=cards[0].index+body.index+body[0].length;
-    fs.writeFileSync(target,html.slice(0,index)+vilaParkingNotice('centro-historico-vila',itinerary[1]||'pt')+html.slice(index));
-  } else if (vila) {
+    const articles=[...html.matchAll(/<article(?:\s[^>]*)?>[\s\S]*?<\/article>/g)];
+    const insertions=[];
+    for (const id of [vilaId,...southParking.ids]) {
+      const link='href="'+prefix+'/lugares/'+id+'/"';
+      const cards=articles.filter(card=>card[0].includes(link));
+      if(!cards.length && id!==vilaId) continue;
+      const body=cards[0]?.[0].match(/<div class="body">[\s\S]*?<\/p>/);
+      if (cards.length!==1 || !body) throw Error('Missing or ambiguous parking itinerary card: '+route+' '+id);
+      insertions.push([cards[0].index+body.index+body[0].length,parkingNotice(id,lang)]);
+    }
+    let enriched=html;
+    for (const [index,copy] of insertions.sort((a,b)=>b[0]-a[0])) enriched=enriched.slice(0,index)+copy+enriched.slice(index);
+    fs.writeFileSync(target,enriched);
+  } else if (attraction && (attraction[2]===vilaId||southParking.ids.has(attraction[2]))) {
     const html=fs.readFileSync(input,'utf8');
-    // Keep the reviewed attraction sources intact; enrich only the public output.
+    // Enrich the access section only; the generated attraction source stays unchanged.
     const cards=[...html.matchAll(/<section class="card"><h2>[^<]+<\/h2>[\s\S]*?<\/section>/g)];
     const access=cards[1];
-    if (!access || !access[0].endsWith('</p></section>')) throw Error('Missing Vila access section: '+route);
+    if (!access || !access[0].endsWith('</p></section>')) throw Error('Missing parking access section: '+route);
     const index=access.index+access[0].length-'</section>'.length;
-    fs.writeFileSync(target,html.slice(0,index)+vilaParkingNotice('centro-historico-vila',vila[1]||'pt')+html.slice(index));
+    fs.writeFileSync(target,html.slice(0,index)+parkingNotice(attraction[2],attraction[1]||'pt')+html.slice(index));
   } else {
     fs.copyFileSync(input,target);
   }
