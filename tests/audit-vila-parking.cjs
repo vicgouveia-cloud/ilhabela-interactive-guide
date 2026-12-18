@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const notice = require('../scripts/vila-parking-notice.cjs');
+const south = require('../scripts/south-parking-notice.cjs');
 
 const id = 'centro-historico-vila';
 const source = 'https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18734/ilhabela-regulamenta-estacionamento-rotativo-zona-verde-azul-para-a-temporada-20262027/';
@@ -48,7 +49,7 @@ for (const lang of ['pt', 'en', 'es', 'fr', 'he']) {
     const card = [...page.matchAll(/<article(?:\s[^>]*)?>[\s\S]*?<\/article>/g)]
       .find(entry => entry[0].includes('href="/' + prefix + 'lugares/' + id + '/"'));
     assert(card?.[0].includes('</p>' + copy), itinerary + ': show the notice inside the Vila card');
-    assert.equal(page.replace(copy, ''), original, itinerary + ': preserve the entire rest of the itinerary');
+    assert.equal(page.replace(copy, '').replaceAll(south.notice('mirante-do-piuva', lang), ''), original, itinerary + ': preserve the entire rest of the itinerary');
   }
 }
 assert.equal(notice('praia-do-curral', 'pt'), '');
