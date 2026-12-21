@@ -2,6 +2,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vilaParkingNotice=require('./vila-parking-notice.cjs');
 const southParking=require('./south-parking-notice.cjs');
+const seasonalVisit=require('./seasonal-visit.cjs');
 const vilaId='centro-historico-vila';
 const parkingNotice=(id,lang)=>vilaParkingNotice(id,lang)||southParking.notice(id,lang);
 const ROOT=path.resolve(__dirname,'..');
@@ -35,6 +36,12 @@ for(const route of routes){
     let enriched=html;
     for (const [index,copy] of insertions.sort((a,b)=>b[0]-a[0])) enriched=enriched.slice(0,index)+copy+enriched.slice(index);
     fs.writeFileSync(target,enriched);
+  } else if (attraction && attraction[2]===seasonalVisit.id) {
+    const html=fs.readFileSync(input,'utf8');
+    const intro=html.match(/<h1>[^<]+<\/h1><p>[^<]+<\/p>/);
+    if(!intro) throw Error('Missing seasonal notice anchor: '+route);
+    const index=intro.index+intro[0].length;
+    fs.writeFileSync(target,html.slice(0,index)+seasonalVisit.notice(attraction[2],attraction[1]||'pt')+html.slice(index));
   } else if (attraction && (attraction[2]===vilaId||southParking.ids.has(attraction[2]))) {
     const html=fs.readFileSync(input,'utf8');
     // Enrich the access section only; the generated attraction source stays unchanged.

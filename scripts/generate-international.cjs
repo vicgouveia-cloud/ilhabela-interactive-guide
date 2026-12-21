@@ -11,6 +11,7 @@ for (const file of ['translations.js','data.js','additional-spots.js','attractio
 const spots = vm.runInContext('touristSpots',context);
 const translations = vm.runInContext('translations',context);
 const services = vm.runInContext('servicesData',context);
+const ferryFee = vm.runInContext('ilhabelaFerryFee',context);
 const copy = {
   en: {explore:'Explore',heading:'Things to do in Ilhabela',details:'Details and access',highlights:'Highlights',access:'How to get there',tips:'Responsible travel',guide:'Open in Guide',trip:'Add to My Trip',contact:'Questions & suggestions',photo:'Photo',categories:{praias:'Beaches',cachoeiras:'Waterfalls',trilhas:'Trails and natural pools'},intro:'Explore Ilhabela by experience. Check the access information and local conditions before traveling.'},
   es: {explore:'Explorar',heading:'Qué hacer en Ilhabela',details:'Detalles y acceso',highlights:'Lo más destacado',access:'Acceso',tips:'Turismo responsable',guide:'Abrir en la guía',trip:'Añadir a Mi Viaje',contact:'Preguntas y sugerencias',photo:'Foto',categories:{praias:'Playas',cachoeiras:'Cascadas',trilhas:'Senderos y piscinas naturales'},intro:'Explora Ilhabela por tipo de experiencia. Consulta la información de acceso y las condiciones locales antes de viajar.'},
@@ -100,7 +101,13 @@ for (const lang of languages.filter(l=>l!=='pt')) {
   if(route==='/servicos/') {
     const find=n=>n.attrs?.some(a=>a.name==='id'&&a.value==='services-page-grid')?n:(n.childNodes||[]).map(find).find(Boolean);
     const grid=find(doc);
-    const cards=services.map(service=>{const tr=service.translations[lang];if(!tr?.description)throw Error('Missing service translation '+service.id+'/'+lang);return '<article data-service-id="'+service.id+'"><h2>'+esc(service.name)+'</h2><p>'+esc(tr.type)+'</p><p>'+esc(tr.description)+'</p></article>';}).join('');
+    const cards=services.map(service=>{
+      const tr=service.translations[lang];
+      if(!tr?.description)throw Error('Missing service translation '+service.id+'/'+lang);
+      const fee=service.id===ferryFee.serviceId ? ferryFee.copy[lang] : null;
+      const notice=fee ? '<p data-ferry-fee><strong>'+esc(fee[0])+':</strong> '+esc(fee[1])+' <a href="'+esc(ferryFee.url)+'">'+esc(fee[2])+'</a></p>' : '';
+      return '<article data-service-id="'+service.id+'"><h2>'+esc(service.name)+'</h2><p>'+esc(tr.type)+'</p><p>'+esc(tr.description)+'</p>'+notice+'</article>';
+    }).join('');
     grid.childNodes=parse5.parseFragment(cards).childNodes;for(const child of grid.childNodes)child.parentNode=grid;
 
     // Translate visible, non-data-i18n shell text before JavaScript runs.

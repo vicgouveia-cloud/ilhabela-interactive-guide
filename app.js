@@ -826,6 +826,9 @@ function openSpotModal(spotId, options = {}) {
   currentModalImageIndex = 0;
 
   const tr = getSpotTranslation(spot);
+  const seasonalEvent = spot.id === ilhabelaSeasonalVisit.spotId ? ilhabelaSeasonalVisit : null;
+  const seasonalCopy = seasonalEvent && Date.now() < Date.parse(seasonalEvent.expiresAt)
+    ? seasonalEvent.copy[currentLang] : null;
   const modal = document.getElementById('spot-modal');
   const content = document.getElementById('spot-modal-content');
   if (!modal || !content) return;
@@ -924,6 +927,12 @@ function openSpotModal(spotId, options = {}) {
         </div>
       ` : ''}
     </div>
+
+    ${seasonalCopy ? `<section data-seasonal-visit class="p-4 rounded-2xl bg-surface-container/80 border border-black/5 space-y-2">
+      <h4 class="font-bold text-primary">${seasonalEvent.title}</h4>
+      <p class="text-sm text-on-surface-variant">${seasonalCopy[0]}</p>
+      <a class="text-sm font-bold text-primary underline" href="${seasonalEvent.url}">${seasonalCopy[1]}</a>
+    </section>` : ''}
 
     <!-- TECHNICAL SPECS GRID -->
     <div class="p-5 rounded-2xl bg-surface-container/80 border border-black/5 space-y-3">
