@@ -400,6 +400,10 @@
 
     grid.innerHTML = rows.map(({ service, distance }) => {
       const tr = getServiceTranslation(service);
+      const feeCopy = service.id === ilhabelaFerryFee.serviceId ? ilhabelaFerryFee.copy[currentLang] : null;
+      const feeInfo = feeCopy
+        ? `<p data-ferry-fee class="text-xs text-on-surface-variant leading-relaxed"><strong class="text-primary">${feeCopy[0]}:</strong> ${feeCopy[1]} <a class="text-primary underline" href="${ilhabelaFerryFee.url}">${feeCopy[2]}</a></p>`
+        : '';
       const activityLabels = {
         'car-rental': { pt: 'Aluguel de carro', en: 'Car rental', fr: 'Location de voiture', es: 'Alquiler de auto', he: 'השכרת רכב' },
         'motorcycle-rental': { pt: 'Aluguel de motos', en: 'Motorcycle rental', fr: 'Location de motos', es: 'Alquiler de motos', he: 'השכרת אופנועים' },
@@ -460,7 +464,7 @@
       const featured = service.presentation === 'featured';
       const imageHeight = featured ? 'h-56' : 'h-28';
       const cardTitle = featured ? 'text-xl' : 'text-base';
-      return `<article class="glass-card rounded-2xl overflow-hidden border border-black/5 shadow-sm flex flex-col ${featured ? 'md:col-span-2' : ''}"><div class="${imageHeight} relative overflow-hidden bg-surface-container">${image}<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[10px] font-extrabold text-primary uppercase">${tr.type || getServiceCategoryLabel(service.category)}</span>${recommendedBadge}</div><div class="${featured ? 'p-5' : 'p-4'} flex flex-col flex-1 gap-2.5"><div><h2 class="${cardTitle} font-bold text-primary font-heading">${service.name}</h2>${distance !== null ? `<p class="text-xs font-bold text-secondary mt-1"><span class="material-symbols-outlined text-[14px] align-middle">near_me</span> ${distance.toFixed(1)} km</p>` : ''}</div><p class="text-xs text-on-surface-variant leading-relaxed">${tr.description}</p>${details.length ? `<div class="flex flex-wrap gap-1.5">${details.slice(0,4).map(item => `<span class="px-2 py-1 rounded-md bg-surface-container text-[10px] font-semibold text-on-surface-variant">${item}</span>`).join('')}</div>` : ''}<div class="grid grid-cols-2 gap-2 mt-auto pt-1">${serviceActions}</div></div></article>`;
+      return `<article class="glass-card rounded-2xl overflow-hidden border border-black/5 shadow-sm flex flex-col ${featured ? 'md:col-span-2' : ''}"><div class="${imageHeight} relative overflow-hidden bg-surface-container">${image}<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[10px] font-extrabold text-primary uppercase">${tr.type || getServiceCategoryLabel(service.category)}</span>${recommendedBadge}</div><div class="${featured ? 'p-5' : 'p-4'} flex flex-col flex-1 gap-2.5"><div><h2 class="${cardTitle} font-bold text-primary font-heading">${service.name}</h2>${distance !== null ? `<p class="text-xs font-bold text-secondary mt-1"><span class="material-symbols-outlined text-[14px] align-middle">near_me</span> ${distance.toFixed(1)} km</p>` : ''}</div><p class="text-xs text-on-surface-variant leading-relaxed">${tr.description}</p>${feeInfo}${details.length ? `<div class="flex flex-wrap gap-1.5">${details.slice(0,4).map(item => `<span class="px-2 py-1 rounded-md bg-surface-container text-[10px] font-semibold text-on-surface-variant">${item}</span>`).join('')}</div>` : ''}<div class="grid grid-cols-2 gap-2 mt-auto pt-1">${serviceActions}</div></div></article>`;
     }).join('');
   };
 

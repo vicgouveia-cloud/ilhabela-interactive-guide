@@ -4627,3 +4627,64 @@ servicesData.forEach(service => {
   service.translations = serviceTranslations[service.name];
 });
 
+
+// Visitor notices are separate from the frozen catalog records and hours.
+const ilhabelaSeasonalVisit = {
+  "spotId": "fazenda-engenho-dagua",
+  "title": "Natal Luz 2026/2027",
+  "expiresAt": "2027-01-18T00:00:00-03:00",
+  "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18796/5-natal-luz-de-ilhabela-recebe-cerca-de-10-mil-visitantes-na-semana-de-estreia/",
+  "copy": {
+    "pt": [
+      "Entrada gratuita, das 19h às 23h, até 17 de janeiro de 2027. Não há visitação em 24 e 31 de dezembro de 2026.",
+      "Programação da Prefeitura"
+    ],
+    "en": [
+      "Free admission, 19:00–23:00, through 17 January 2027. No visits on 24 or 31 December 2026.",
+      "Official event programme"
+    ],
+    "es": [
+      "Entrada gratuita, de 19:00 a 23:00, hasta el 17 de enero de 2027. No hay visitas el 24 ni el 31 de diciembre de 2026.",
+      "Programa oficial"
+    ],
+    "fr": [
+      "Entrée gratuite, de 19 h à 23 h, jusqu’au 17 janvier 2027. Pas de visite les 24 et 31 décembre 2026.",
+      "Programme officiel"
+    ],
+    "he": [
+      "הכניסה חופשית, בשעות 19:00–23:00, עד 17 בינואר 2027. אין ביקורים ב־24 וב־31 בדצמבר 2026.",
+      "התוכנית הרשמית"
+    ]
+  }
+};
+const ilhabelaFerryFee = {
+  "serviceId": "travessia-balsa-ilhabela",
+  "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18785/ilhabela-divulga-as-principais-regras-e-orientacoes-para-temporada-de-verao-20262027",
+  "copy": {
+    "pt": [
+      "Taxa ambiental (TPA)",
+      "R$ 48 por entrada em Ilhabela para carros de passeio não isentos, além da tarifa da balsa. Veículos emplacados em Ilhabela ou São Sebastião são isentos. Sem tag, consulte e pague pelo canal oficial em até 30 dias.",
+      "Orientações da Prefeitura"
+    ],
+    "en": [
+      "Environmental fee (TPA)",
+      "Non-exempt passenger cars pay R$ 48 each time they enter Ilhabela, separate from the ferry fare. Vehicles registered in Ilhabela or São Sebastião are exempt. Without a toll tag, use the official portal to check and pay within 30 days.",
+      "Official fee information"
+    ],
+    "fr": [
+      "Taxe environnementale (TPA)",
+      "Les voitures non exonérées paient 48 R$ à chaque entrée à Ilhabela, en plus du tarif du ferry. Les véhicules immatriculés à Ilhabela ou São Sebastião sont exonérés. Sans badge de télépéage, consultez et payez le montant dû sur le portail officiel dans les 30 jours.",
+      "Informations officielles sur la taxe"
+    ],
+    "es": [
+      "Tasa ambiental (TPA)",
+      "Los turismos no exentos pagan R$ 48 cada vez que entran en Ilhabela, aparte de la tarifa del ferry. Los vehículos matriculados en Ilhabela o São Sebastião están exentos. Sin dispositivo de telepeaje, consulta y paga en el portal oficial en un máximo de 30 días.",
+      "Información oficial sobre la tasa"
+    ],
+    "he": [
+      "אגרה סביבתית (TPA)",
+      "רכב פרטי שאינו פטור מחויב ב־48 ריאל בכל כניסה לאיליאבלה, בנפרד ממחיר המעבורת. כלי רכב הרשומים באיליאבלה או בסאו סבסטיאו פטורים. ללא תג לתשלום אוטומטי, יש לבדוק ולשלם באתר הרשמי בתוך 30 יום.",
+      "מידע רשמי על האגרה"
+    ]
+  }
+};
