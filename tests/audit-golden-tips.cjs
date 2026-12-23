@@ -16,7 +16,8 @@ const current = load(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const previous = load(f => execFileSync('git', ['show', `${BASE}:${f}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 10e6 }));
 const approved = load(f => execFileSync('git', ['show', '6c48fd8:' + f], {cwd:ROOT, encoding:'utf8', maxBuffer:10e6}));
 // Only the fourteen explicitly reviewed attraction records may differ from the approved catalog.
-// Every other attraction, all guides and the historic UI locale dictionary remain exact; skipToMain is independently validated.
+// Every other attraction and all guides remain exact. Only the audited retirement
+// of the obsolete booking screen and the guide-directory copy may change the UI dictionary.
 // A previously published GPS correction moved Ilha das Cabras to its verified islet position.
 const APPROVED_GPS_ID='santuario-ilha-das-cabras';
 const oldSanctuary=approved.touristSpots.find(s=>s.id===APPROVED_GPS_ID);
@@ -24,17 +25,25 @@ const currentSanctuary=current.touristSpots.find(s=>s.id===APPROVED_GPS_ID);
 assert(oldSanctuary&&currentSanctuary,'sanctuary must exist');
 assert.deepEqual({...currentSanctuary,coords:oldSanctuary.coords},oldSanctuary,'sanctuary attributes except approved GPS preserved');
 assert.deepEqual(currentSanctuary.coords,[-23.8294,-45.39263],'approved islet GPS must not regress');
-// The only new UI locale field is the keyboard skip-link label, checked in audit-ux-20261208.
+// Explicitly allow the guide-inquiry change only; all other dictionary keys remain protected.
+const removedBookingKeys=new Set(['modalBookingTitle','modalBookingDesc','labelGuide','labelTour','labelDate','labelShift','shiftMorning','shiftAfternoon','shiftFullDay','labelParticipants','labelPhysicalLevel','levelSedentary','levelActive','levelAdrenaline','labelObservations','obsPlaceholder','estimatedTotal','btnSendWhatsApp','bookingSuccess','directBooking','bookingRequest','bookingAvailability','tour0','tour1','tour2','tour3','tour4','tour5','tour6','bookThisTour','btnBookGuide']);
+const introducedGuideKeys=new Set(['mandatoryMonitoringTitle','mandatoryMonitoringBody','officialTrailRules','browseLocalGuides','guideConsultationNote']);
+const approvedDirectoryLabels={pt:'Passeios e guias',en:'Tours and guides',fr:'Excursions et guides',es:'Paseos y guías',he:'סיורים ומדריכים'};
+for(const [lang,dictionary] of Object.entries(current.translations)){
+  for(const key of removedBookingKeys) assert.ok(!(key in dictionary),lang+' removed '+key);
+  for(const key of introducedGuideKeys) assert.ok(typeof dictionary[key]==='string'&&dictionary[key].trim(),lang+' '+key);
+  assert.equal(dictionary.servicesTours,approvedDirectoryLabels[lang]);
+}
 const withoutSafetyEdits = item => ({
   ...item,
   touristSpots: item.touristSpots.filter(s => !APPROVED_EDITORIAL_IDS.has(s.id) && s.id !== APPROVED_GPS_ID),
   translations: Object.fromEntries(Object.entries(item.translations).map(([lang, dictionary]) => {
-    const {skipToMain, ...approvedDictionary} = dictionary;
-    return [lang, approvedDictionary];
+    const allowed = new Set([...removedBookingKeys,...introducedGuideKeys,'servicesTours','skipToMain']);
+    return [lang, Object.fromEntries(Object.entries(dictionary).filter(([key])=>!allowed.has(key)))];
   }))
 });
 assert.deepEqual(current.touristSpots.map(s=>s.id),approved.touristSpots.map(s=>s.id),'all attraction ids and ordering preserved');
-assert.deepEqual(withoutSafetyEdits(current), withoutSafetyEdits(approved), 'Approved catalog and UI preserved except fourteen independently audited attraction entries');
+assert.deepEqual(withoutSafetyEdits(current), withoutSafetyEdits(approved), 'Approved catalog and UI preserved except independently audited attraction and guide-navigation changes');
 require('./audit-waterfall-safety.cjs');
 require('./audit-waterfall-factual-02.cjs');
 require('./audit-trails-factual-01.cjs');

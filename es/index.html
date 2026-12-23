@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="es" dir="ltr"><head><base href="/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003345">
   <title data-i18n="pageTitle">Ilhabela Trip • Guía turística interactiva</title>
   <meta name="description" content="Explora Ilhabela por tipo de experiencia. Consulta la información de acceso y las condiciones locales antes de viajar.">
   <link rel="canonical" href="https://ilhabelatrip.com/es/">
@@ -42,6 +43,7 @@
   <link rel="stylesheet" href="/styles.css?v=4.4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ilhabela Trip","url":"https://ilhabelatrip.com/es/","inLanguage":"es"}</script></head>
 <body class="bg-[#fbf9f4] text-[#1b1c19] min-h-screen antialiased selection:bg-[#004b63] selection:text-white">
+  <a class="skip-to-main" href="/es/#main-content" data-i18n="skipToMain">Ir al contenido principal</a>
 
   <!-- TOP HEADER / NAV -->
   <header class="site-header compact-mobile-header fixed top-0 left-0 right-0 z-50 glass-panel border-b border-black/5 px-4 md:px-8 py-3.5 transition-all duration-300">
@@ -63,7 +65,7 @@
         <a href="/es/#map-section" class="hover:text-primary transition-colors" data-i18n="navMap">Mapa Interactivo</a>
         <a href="/es/o-que-fazer/" class="hover:text-primary transition-colors" data-i18n="navExplore">Explorar</a>
         <a href="/es/servicos/" class="hover:text-primary transition-colors" data-i18n="navServices">Servicios</a>
-        <a href="/?view=trip" class="hover:text-primary transition-colors" data-i18n="navTrip">Mi viaje</a>
+        <a href="/es/?view=trip" class="hover:text-primary transition-colors" data-i18n="navTrip">Mi viaje</a>
       </nav>
 
       <!-- Right Controls: Search, Lang, Saved -->
@@ -267,7 +269,7 @@
   </section>
 
   <!-- INTERACTIVE MAP & EXPLORATION SECTION -->
-  <main class="home-explorer-main max-w-7xl mx-auto px-3 sm:px-4 md:px-8 py-5 md:py-8 space-y-10 md:space-y-12">
+  <main id="main-content" tabindex="-1" class="home-explorer-main max-w-7xl mx-auto px-3 sm:px-4 md:px-8 py-5 md:py-8 space-y-10 md:space-y-12">
 
     <!-- MAP CONTAINER -->
     <section id="map-section" class="space-y-4">
@@ -275,8 +277,8 @@
       <div class="map-section-header flex items-start sm:items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 class="map-section-title text-xl sm:text-2xl md:text-3xl font-extrabold text-primary font-heading" data-i18n="navMap">Mapa Interactivo</h2>
-          <p class="text-xs sm:text-sm text-on-surface-variant mt-0.5" id="results-text">
-            <span id="results-count-num">12</span> <span data-i18n="resultsCount">puntos turísticos encontrados</span>
+          <p class="text-xs sm:text-sm text-on-surface-variant mt-0.5" id="results-text" role="status" aria-live="polite" aria-atomic="true">
+            <span id="results-count-num">50</span> <span data-i18n="resultsCount">puntos turísticos encontrados</span>
           </p>
           <p class="map-section-bounds mt-1 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-secondary">
             <span class="material-symbols-outlined text-[13px]">lock</span>
@@ -401,110 +403,6 @@
 
       <!-- Modal Content Injected via JS -->
       <div id="spot-modal-content" class="space-y-5"></div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: GUIDE BOOKING MODAL -->
-  <div id="booking-modal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-sheet" style="max-width: min(100%, 520px); margin-inline: auto;">
-      <span class="modal-drag-handle" aria-hidden="true"></span>
-      <select data-language-select="" data-i18n-aria-label="chooseLanguage" onchange="setLanguage(this.value)" class="modal-language-select">
-        <option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="he">HE</option>
-      </select>
-      <!-- Close Button -->
-      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/8 hover:bg-black/12 flex items-center justify-center text-primary transition-colors z-10" aria-label="Cerrar" data-i18n-aria-label="closeModal">
-        <span class="material-symbols-outlined text-[20px]">close</span>
-      </button>
-
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-1 text-xs font-bold text-secondary uppercase">
-          <span class="material-symbols-outlined text-[16px]">calendar_month</span>
-          <span data-i18n="directBooking">Reserva directa</span>
-        </div>
-        <h3 class="text-2xl font-bold text-primary font-heading" data-i18n="modalBookingTitle">Reserva tu Aventura en Ilhabela</h3>
-        <p class="text-xs text-on-surface-variant" data-i18n="modalBookingDesc">Selecciona tu guía, el itinerario deseado y obtén un presupuesto instantáneo para confirmar directamente por WhatsApp.</p>
-      </div>
-
-      <!-- Booking Form -->
-      <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4 text-xs font-semibold text-primary">
-
-        <!-- Guide Select -->
-        <div>
-          <label class="block mb-1.5" data-i18n="labelGuide">Guía Seleccionado</label>
-          <select id="booking-guide" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium" onchange="updateBookingEstimate()">
-            <!-- Injected via JS -->
-          </select>
-        </div>
-
-        <!-- Tour Select -->
-        <div>
-          <label class="block mb-1.5" data-i18n="labelTour">Itinerario / Experiencia</label>
-          <select id="booking-tour" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium" onchange="updateBookingEstimate()">
-            <option value="tour-0" data-i18n="tour0">Sendero del Pico do Baepi (1.048 m)</option>
-            <option value="tour-1" data-i18n="tour1">Travesía del sendero de Bonete (12 km)</option>
-            <option value="tour-2" data-i18n="tour2">Expedición 4x4 a Baía de Castelhanos</option>
-            <option value="tour-3" data-i18n="tour3">Circuito de cascadas y piscina infinita (Paquetá)</option>
-            <option value="tour-4" data-i18n="tour4">Paseo en barco: avistamiento de ballenas y delfines</option>
-            <option value="tour-5" data-i18n="tour5">Buceo en el santuario Ilha das Cabras y naufragio</option>
-            <option value="tour-6" data-i18n="tour6">Observación de aves y Mata Atlántica</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Date -->
-          <div>
-            <label class="block mb-1.5" data-i18n="labelDate">Fecha Deseada</label>
-            <input type="date" id="booking-date" required="" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium">
-          </div>
-
-          <!-- Shift Window -->
-          <div>
-            <label class="block mb-1.5" data-i18n="labelShift">Horario</label>
-            <select id="booking-shift" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium" onchange="updateBookingEstimate()">
-              <option value="Manhã" data-i18n="shiftMorning">Mañana (08:00 a 13:00)</option>
-              <option value="Tarde" data-i18n="shiftAfternoon">Tarde / Atardecer (13:00 a 18:00)</option>
-              <option value="Dia Inteiro" data-i18n="shiftFullDay">Día Completo (08:00 a 17:00)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Participants -->
-          <div>
-            <label class="block mb-1.5" data-i18n="labelParticipants">Número de Personas</label>
-            <input type="number" id="booking-participants" min="1" max="20" value="2" required="" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium" onchange="updateBookingEstimate()">
-          </div>
-
-          <!-- Physical Level -->
-          <div>
-            <label class="block mb-1.5" data-i18n="labelPhysicalLevel">Nivel Físico del Grupo</label>
-            <select id="booking-level" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium">
-              <option value="Iniciante / Família" data-i18n="levelSedentary">Principiante / Familias con Niños</option>
-              <option value="Ativo / Moderado" data-i18n="levelActive">Activo / Caminatas Moderadas</option>
-              <option value="Avançado / Alta Resistência" data-i18n="levelAdrenaline">Avanzado / Gran Resistencia</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Notes -->
-        <div>
-          <label class="block mb-1.5" data-i18n="labelObservations">Observaciones o Preferencias</label>
-          <textarea id="booking-notes" rows="2" placeholder="Ej: Viajamos con niños, nos interesa la fotografía marina..." data-i18n-placeholder="obsPlaceholder" class="w-full px-4 py-2.5 rounded-xl bg-white border border-black/10 focus:ring-2 focus:ring-primary text-sm font-medium"></textarea>
-        </div>
-
-        <!-- Price Estimate Card -->
-        <div class="p-4 rounded-2xl bg-primary-container/10 border border-primary/20 flex items-center justify-between">
-          <span class="text-xs font-semibold text-primary" data-i18n="estimatedTotal">Precio Estimado:</span>
-          <span class="text-xl font-bold text-primary" id="booking-price-display">R$ 520,00</span>
-        </div>
-
-        <!-- Submit Button -->
-        <button type="submit" class="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold shadow-lg flex items-center justify-center gap-2 transition-all">
-          <span class="material-symbols-outlined text-[20px]">chat</span>
-          <span data-i18n="btnSendWhatsApp">Enviar Solicitud por WhatsApp</span>
-        </button>
-
-      </form>
     </div>
   </div>
 
