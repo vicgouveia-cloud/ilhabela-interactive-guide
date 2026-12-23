@@ -4,13 +4,14 @@
   const foodFilters = document.getElementById('services-food-filters');
   if (!grid || !filters) return;
 
-  let category = 'all';
+  const initialFilters = new URLSearchParams(window.location.search);
+  let category = initialFilters.get('category') === 'tour' ? 'tour' : 'all';
   let directoryLocation = null;
   let locationNoteState = null;
   let locationRequestId = 0;
   let practicalFilter = 'all';
   let mobilityFilter = 'all';
-  let tourFilter = 'all';
+  let tourFilter = category === 'tour' && initialFilters.get('tour') === 'guided-hiking' ? 'guided-hiking' : 'all';
   let stayFilter = 'all';
   let experienceFilter = 'all';
   const foodFilterState = { type: 'all', format: 'all', specialty: 'all', occasion: 'all' };
@@ -295,6 +296,7 @@
     });
 
     renderFoodFilters();
+    document.getElementById('services-tour-note')?.classList.toggle('hidden', category !== 'tour');
     const refinementWrap = document.getElementById('services-refinement-wrap');
     const hasRefinements = ['food', 'tour', 'mobility', 'essentials', 'stay', 'experience'].includes(category);
     refinementWrap?.classList.toggle('hidden', !hasRefinements);

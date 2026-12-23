@@ -61,8 +61,14 @@ test('detail preserves gallery and links on locale changes and hides unvalidated
   return failures;
  });
  expect(failures).toEqual([]);
- await page.evaluate(()=>openSpotModal('praia-do-bonete'));
- await page.locator('#spot-modal button[onclick*="openBookingForSpot"]').click();
- await expect(page.locator('#booking-modal')).toBeVisible();
- await expect(page.locator('#booking-tour')).toHaveValue('praia-do-bonete');
+ // Beaches and lookouts do not imply the need to hire a guide.
+ for(const id of ['praia-do-bonete','mirante-do-piuva','mirante-do-baepi','praia-do-curral']){
+  await page.evaluate(id=>openSpotModal(id),id);
+  await expect(page.locator('#spot-modal [data-guide-directory]')).toHaveCount(0);
+  await expect(page.locator('#spot-modal .spot-trip-toggle')).toBeVisible();
+ }
+ await expect(page.locator('#booking-modal')).toHaveCount(0);
+ await page.evaluate(()=>openSpotModal('cachoeira-da-friagem'));
+ await expect(page.locator('#spot-modal [data-guide-directory]')).toHaveAttribute('href','/he/servicos/?category=tour&tour=guided-hiking');
+ await expect(page.locator('#spot-modal [data-guide-access] a').first()).toHaveAttribute('href','https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-da-friagem/');
 });

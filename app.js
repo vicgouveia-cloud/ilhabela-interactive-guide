@@ -23,9 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('map')) initMap();
   renderCategoryCounts();
   renderSpotsGrid();
-  renderGuides();
   renderServicesDirectory();
-  populateBookingGuides();
   initFilterCarousel();
 
   const initialParams = new URLSearchParams(window.location.search);
@@ -38,14 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     openPlannerSummary();
   });
 
-  // Set default booking date to tomorrow
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const dateInput = document.getElementById('booking-date');
-  if (dateInput) {
-    dateInput.value = tomorrow.toISOString().split('T')[0];
-    dateInput.min = new Date().toISOString().split('T')[0];
-  }
 });
 
 // --- I18N SYSTEM ---
@@ -83,7 +73,6 @@ function resolveTranslation(catalog, language, context) {
 }
 function t(key) { return resolveTranslation(translations[currentLang], key, `ui.${currentLang}`); }
 function getSpotTranslation(spot) { return resolveTranslation(spot.translations, currentLang, spot.id); }
-function getGuideTranslation(guide) { return resolveTranslation(guide.translations, currentLang, guide.id); }
 function getServiceTranslation(service) {
   return resolveTranslation(service.translations, currentLang, service.id);
 }
@@ -108,7 +97,7 @@ function initI18n() {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (menu && !menu.hidden) { closeLanguageMenu(true); return; }
-      closeBookingModal(); closeSpotModal(); hideMapQuickCard();
+      closeSpotModal(); hideMapQuickCard();
     }
   });
   selector?.addEventListener('focusout', event => {
@@ -151,11 +140,8 @@ function setLanguage(lang, rerender = true) {
     if (currentPlannerView === 'summary') renderSummary();
     else { renderPlannerFilters(); renderDeckCard(); }
   }
-  document.querySelectorAll('[data-spot-id]').forEach(el => {
-    el.textContent = getSpotTranslation(touristSpots.find(s => s.id === el.dataset.spotId)).title;
-  });
   if (rerender) {
-    renderSpotsGrid(); renderGuides(); renderServicesDirectory(); rerenderServicesPage(); updateMapMarkers(); populateBookingGuides(); updateBookingEstimate();
+    renderSpotsGrid(); renderServicesDirectory(); rerenderServicesPage(); updateMapMarkers();
     window.dispatchEvent(new Event('resize'));
     if (quickCardSpotId && !document.getElementById('map-quick-card')?.classList.contains('hidden')) {
       showMapQuickCard(touristSpots.find(s => s.id === quickCardSpotId));
@@ -971,6 +957,8 @@ function openSpotModal(spotId, options = {}) {
 
     ${renderLocalRecommendations(spot.id)}
 
+    ${renderRequiredGuideAccess(spot.id)}
+
     <a href="/lugares/${spot.id}/" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline">
       <span class="material-symbols-outlined text-[17px]">article</span>
       <span>${t('attractionPageLink')}</span>
@@ -986,10 +974,7 @@ function openSpotModal(spotId, options = {}) {
         </a>` : '';
       })()}
 
-      <button onclick="closeSpotModal(); openBookingForSpot('${spot.id}')" class="flex-1 py-3.5 rounded-xl bg-primary text-white hover:bg-primary-container text-xs font-bold shadow-lg flex items-center justify-center gap-2 transition-colors">
-        <span class="material-symbols-outlined text-[18px]">person_pin</span>
-        <span>${t('bookThisTour')}</span>
-      </button>
+
     </div>
   `;
 
@@ -1208,167 +1193,24 @@ function renderServicesDirectory() {
   }).join('');
 }
 
-// --- CERTIFIED LOCAL GUIDES RENDERER ---
-function renderGuides() {
-  const grid = document.getElementById('guides-grid');
-  if (!grid) return;
-
-  grid.innerHTML = guidesData.map(guide => {
-    const tr = getGuideTranslation(guide);
-
-    return `
-      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-        
-        <!-- Profile Header -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-3">
-            ${guide.photo ? `<img src="${guide.photo}" alt="${guide.name}" class="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-white flex-shrink-0" />` : `<div class="w-16 h-16 rounded-2xl bg-secondary-container text-secondary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-3xl">hiking</span></div>`}
-            <div>
-              <div class="flex items-center gap-1">
-                <h3 class="text-base font-bold text-primary font-heading">${guide.name}</h3>
-                ${guide.verification ? `<span class="material-symbols-outlined text-secondary text-[16px]" title="${guide.verification.label}">verified</span>` : ''}
-              </div>
-              <p class="text-xs font-bold text-secondary">${tr.role}</p>
-              ${guide.rating != null && guide.reviewsCount != null ? `<div class="text-[11px] text-on-surface-variant/80 flex items-center gap-1 mt-0.5"><span class="text-amber-500">★</span> ${guide.rating} (${guide.reviewsCount})</div>` : ''}
-            </div>
-          </div>
-
-          <!-- Bio -->
-          <p class="text-xs text-on-surface-variant line-clamp-3 leading-relaxed">${tr.bio}</p>
-
-          <!-- Specialties Badges -->
-          <div class="flex flex-wrap gap-1.5">
-            ${tr.specialties.map(spec => `
-              <span class="px-2 py-0.5 rounded-md bg-surface-container text-[10px] font-semibold text-primary">
-                ${spec}
-              </span>
-            `).join('')}
-          </div>
-
-          <!-- Languages Spoken -->
-          <div class="text-[11px] text-on-surface-variant font-medium pt-1">
-            <strong class="text-primary">${t('languagesSpoken')}</strong> ${guide.languagesList.map(code => new Intl.DisplayNames([currentLang], {type: 'language'}).of(code)).join(', ')}
-          </div>
-        </div>
-
-        <!-- Footer: Price & Hire CTA -->
-        <div class="pt-3 border-t border-black/5 space-y-2">
-          ${guide.pricePerDay ? `<div class="flex items-center justify-between"><span class="text-xs text-on-surface-variant">${t('dailyFrom')}</span><strong class="text-base font-bold text-primary">R$ ${guide.pricePerDay}<span class="text-xs font-normal text-on-surface-variant">${t('guidePricePerDay')}</span></strong></div>` : ''}
-          ${guide.pricePerDay ? `<button onclick="openBookingModal('${guide.id}')" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold shadow-md transition-colors flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[16px]">calendar_add_on</span><span>${t('bookNow')}</span></button>` : `<a href="https://wa.me/${guide.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(guide.whatsappText || '')}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold shadow-md transition-colors flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[16px]">chat</span><span>${t('bookNow')}</span></a>`}
-        </div>
-
-      </div>
-    `;
-  }).join('');
-}
-
-// --- BOOKING MODAL LOGIC ---
-function populateBookingGuides() {
-  const select = document.getElementById('booking-guide');
-  if (!select) return;
-
-  const selected = select.value;
-  select.innerHTML = guidesData.map(g => `
-    <option value="${g.id}">
-      ${g.name}${Number.isFinite(Number(g.pricePerDay)) ? ` • ${t(g.specialtyKey)} (R$ ${g.pricePerDay}${t('guidePricePerDay')})` : ''}
-    </option>
-  `).join('');
-  if (selected && guidesData.some(g => g.id === selected)) select.value = selected;
-}
-
-function openBookingModal(guideId = null) {
-  const modal = document.getElementById('booking-modal');
-  if (!modal) return;
-
-  if (guideId) {
-    const select = document.getElementById('booking-guide');
-    if (select) select.value = guideId;
-  }
-
-  updateBookingEstimate();
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-}
-
-function openBookingForSpot(spotId) {
-  const spot = touristSpots.find(item => item.id === spotId);
-  const select = document.getElementById('booking-tour');
-  if (spot && select) {
-    let option = Array.from(select.options).find(item => item.value === spotId);
-    if (!option) { option = new Option('', spotId); option.dataset.spotId = spotId; select.add(option); }
-    option.textContent = getSpotTranslation(spot).title;
-    select.value = spotId;
-  }
-  openBookingModal();
-}
-
-function closeBookingModal() {
-  const modal = document.getElementById('booking-modal');
-  if (modal) {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-}
-
-function updateBookingEstimate() {
-  const guideSelect = document.getElementById('booking-guide');
-  const shiftSelect = document.getElementById('booking-shift');
-  const participantsInput = document.getElementById('booking-participants');
-  const priceDisplay = document.getElementById('booking-price-display');
-
-  if (!guideSelect || !shiftSelect || !participantsInput || !priceDisplay) return;
-
-  const guide = guidesData.find(g => g.id === guideSelect.value) || guidesData[0];
-  const basePrice = Number(guide?.pricePerDay);
-  if (!Number.isFinite(basePrice)) {
-    priceDisplay.innerText = 'A confirmar';
-    return;
-  }
-
-  const participants = parseInt(participantsInput.value, 10) || 1;
-  const shift = shiftSelect.value;
-
-  let multiplier = 1.0;
-  if (shift === 'Dia Inteiro') multiplier = 1.4;
-  if (participants > 4) multiplier += (participants - 4) * 0.15;
-
-  const estimated = Math.round(basePrice * multiplier);
-  priceDisplay.innerText = `R$ ${estimated},00`;
-}
-
-function submitBooking(event) {
-  event.preventDefault();
-
-  const guideSelect = document.getElementById('booking-guide');
-  const tourSelect = document.getElementById('booking-tour');
-  const dateInput = document.getElementById('booking-date');
-  const shiftSelect = document.getElementById('booking-shift');
-  const participantsInput = document.getElementById('booking-participants');
-  const levelSelect = document.getElementById('booking-level');
-  const notesInput = document.getElementById('booking-notes');
-  const priceDisplay = document.getElementById('booking-price-display');
-
-  const guide = guidesData.find(g => g.id === guideSelect.value) || guidesData[0];
-  const date = dateInput.value;
-  const tour = tourSelect.selectedOptions[0]?.textContent.trim();
-  const shift = shiftSelect.selectedOptions[0]?.textContent.trim();
-  const participants = participantsInput.value;
-  const level = levelSelect.selectedOptions[0]?.textContent.trim();
-  const notes = notesInput.value;
-  const price = priceDisplay.innerText;
-
-  // Format WhatsApp text based on current language
-  let message = '🌿 *' + t('bookingRequest') + '*\n\n';
-  for (const [key, value] of [['labelGuide', guide.name + (guide.verification?.label ? ' (' + guide.verification.label + ')' : '')], ['labelTour', tour], ['labelDate', date], ['labelShift', shift], ['labelParticipants', participants], ['labelPhysicalLevel', level], ['labelObservations', notes], ['estimatedTotal', price]]) {
-    if (value) message += '*' + t(key) + '*: ' + value + '\n';
-  }
-  message += '\n' + t('bookingAvailability');
-
-  const encodedUrl = `https://wa.me/${guide.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
-  
-  // Open WhatsApp in new tab
-  window.open(encodedUrl, '_blank');
-  closeBookingModal();
+// Only routes with independently confirmed mandatory monitoring are highlighted.
+const requiredMonitorSources = Object.freeze({
+  'pico-do-baepi': 'https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-pico-do-baepi/',
+  'cachoeira-da-friagem': 'https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-da-friagem/',
+  'cachoeira-dos-tres-tombos': 'https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-da-cachoeira-pancada-dagua/'
+});
+function renderRequiredGuideAccess(spotId) {
+  const source = requiredMonitorSources[spotId];
+  if (!source) return '';
+  const directory = (currentLang === 'pt' ? '' : '/' + currentLang) + '/servicos/?category=tour&amp;tour=guided-hiking';
+  return `<section data-guide-access class="p-4 rounded-2xl bg-surface-container/80 border border-black/5 space-y-2">
+    <h4 class="font-bold text-primary">${t('mandatoryMonitoringTitle')}</h4>
+    <p class="text-sm text-on-surface-variant">${t('mandatoryMonitoringBody')}</p>
+    <div class="flex flex-wrap gap-3 text-xs font-bold text-primary">
+      <a href="${source}" target="_blank" rel="noopener noreferrer" class="underline">${t('officialTrailRules')}</a>
+      <a data-guide-directory href="${directory}" class="underline">${t('browseLocalGuides')}</a>
+    </div>
+  </section>`;
 }
 function renderLocalRecommendations(spotId) {
     const contextualServices = servicesData.filter(service => service.contextSpotIds?.includes(spotId));

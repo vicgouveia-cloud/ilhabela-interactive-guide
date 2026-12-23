@@ -92,7 +92,10 @@ for (const width of [390,1440]) for (const lang of locales) {
       const text=await page.locator('#spot-modal-content').textContent();
       for (const value of [spot.tr.description,spot.tr.ecoTip,...spot.tr.highlights,...Object.entries(spot.tr.specs).filter(([key])=>['access','sea','structure'].includes(key)).map(([,value])=>value)]) expect(text).toContain(value);
       expect(text).toContain(data.ui.technicalSpecs);
-      expect(text).toContain(data.ui.bookThisTour);
+      const monitoringRequired = ['pico-do-baepi','cachoeira-da-friagem','cachoeira-dos-tres-tombos'].includes(spot.id);
+      await expect(page.locator('#spot-modal [data-guide-access]')).toHaveCount(monitoringRequired ? 1 : 0);
+      if (monitoringRequired) expect(text).toContain(data.ui.browseLocalGuides);
+      await expect(page.locator('#booking-modal')).toHaveCount(0);
       expect(text).not.toMatch(/undefined|\[object Object\]|Missing translation/);
       const overflow=await page.locator('#spot-modal .modal-sheet').evaluate(el=>el.scrollWidth>el.clientWidth+1);
       expect(overflow,spot.id+' modal overflow').toBe(false);
@@ -182,7 +185,7 @@ test('small mobile and tablet layouts, including RTL category scrolling',async({
   }
   expect(faults.get(page)).toEqual([]);
 });
-test('open modal language switches preserve gallery, booking choices and drafts',async({page})=>{
+test('gallery and mandatory-guide directory links stay localized without an automatic booking',async({page})=>{
   await ready(page);
   await page.locator('#spots-grid .glass-card').first().click();
   await page.evaluate(()=>setModalImage(1));
@@ -190,28 +193,29 @@ test('open modal language switches preserve gallery, booking choices and drafts'
     await page.locator('#spot-modal [data-language-select]').selectOption(lang);
     expect(await page.evaluate(()=>currentModalImageIndex)).toBe(1);
     await expect(page.locator('#spot-modal-title')).toHaveText(await page.evaluate(()=>getSpotTranslation(touristSpots[0]).title));
+    await expect(page.locator('#spot-modal [data-guide-directory]')).toHaveCount(0);
   }
-  await page.locator('#spot-modal button[onclick*="openBookingForSpot"]').click();
-  await expect(page.locator('#booking-tour')).toHaveValue('praia-do-bonete');
-  await page.locator('#booking-guide').selectOption('guide-trilhabela');
-  await page.locator('#booking-shift').selectOption('Dia Inteiro');
-  await page.locator('#booking-notes').fill('Family request');
-  for(const lang of locales){
-    await page.locator('#booking-modal [data-language-select]').selectOption(lang);
-    await expect(page.locator('#booking-guide')).toHaveValue('guide-trilhabela');
-    await expect(page.locator('#booking-tour')).toHaveValue('praia-do-bonete');
-    await expect(page.locator('#booking-notes')).toHaveValue('Family request');
-    const result=await page.evaluate(()=>{
-      let url;const previous=window.open;window.open=value=>{url=value;};
-      submitBooking({preventDefault(){}});window.open=previous;openBookingModal();
-      return {url,shift:document.getElementById('booking-shift').selectedOptions[0].textContent,heading:t('bookingRequest')};
-    });
-    const message=new URL(result.url).searchParams.get('text');
-    expect(message).toContain(result.heading);expect(message).toContain(result.shift);expect(message).toContain('Family request');
+  await page.evaluate(()=>openSpotModal('pico-do-baepi'));
+  for(const lang of locales) {
+    await page.locator('#spot-modal [data-language-select]').selectOption(lang);
+    const link=page.locator('#spot-modal [data-guide-directory]');
+    await expect(link).toHaveText(await page.evaluate(()=>t('browseLocalGuides')));
+    await expect(link).toHaveAttribute('href',(lang==='pt'?'':'/'+lang)+'/servicos/?category=tour&tour=guided-hiking');
+    await expect(page.locator('#spot-modal [data-guide-access] a').first()).toHaveAttribute('href','https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-pico-do-baepi/');
   }
-  await page.keyboard.press('Escape');
-  await language(page,'en');
-  await expect(page.locator('#spot-modal')).toBeHidden();
+  await page.locator('#spot-modal [data-guide-directory]').click();
+  await expect(page.locator('#services-category-select')).toHaveValue('tour');
+  await expect(page.locator('#services-tour-filter')).toHaveValue('guided-hiking');
+  await expect(page.locator('#services-tour-note')).toBeVisible();
+  const trilhabela=page.locator('#services-page-grid article').filter({has:page.getByRole('heading',{name:'Trilhabela Turismo',exact:true})});
+  await expect(trilhabela).toHaveCount(1);
+  await expect(trilhabela.locator('a[href^="https://wa.me/"]')).toHaveAttribute('href',/^https:\/\/wa\.me\/5512991226986\?text=/);
+  await expect(page.locator('#booking-modal')).toHaveCount(0);
+  // The same directory remains useful for visitors who want a guide at any time.
+  await page.locator('#services-tour-filter').selectOption('all');
+  for(const name of ['Trilhabela Turismo','Pato Guia Ilhabela','Vivaventura Ecoturismo','Castelhanos Turismo']) {
+    await expect(page.locator('#services-page-grid').getByRole('heading',{name,exact:true})).toBeVisible();
+  }
   expect(faults.get(page)).toEqual([]);
 });
 test('trip selection and filters survive language change and storage reload',async({page})=>{

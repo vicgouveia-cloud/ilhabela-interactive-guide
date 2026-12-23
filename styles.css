@@ -1070,7 +1070,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
   .planner-open .site-header { visibility: hidden; }
-  .planner-open #spot-modal, .planner-open #booking-modal {
+  .planner-open #spot-modal {
     bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
   .planner-open .modal-sheet {
