@@ -53,6 +53,7 @@ function render(spot) {
     ? `<p><small>${esc(spot.photoCaption.pt)}</small></p>`
     : '';
   const description = tr.description.replace(/\s+/g, ' ').trim().slice(0, 220);
+  const pageTitle = spot.id === 'mirante-do-baepi' ? 'Mirante do Baepi em Ilhabela: como chegar e trilha' : tr.title + ' em Ilhabela';
   const hreflangs = VALIDATED_EN_SPOTS.has(spot.id)
     ? `\n<link rel="alternate" hreflang="pt" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${BASE_URL}/en/lugares/${spot.id}/">
@@ -66,11 +67,11 @@ function render(spot) {
   }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(tr.title)} em Ilhabela | Ilhabela Trip</title>
+<title>${esc(pageTitle)} | Ilhabela Trip</title>
 <meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}">${hreflangs}
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Ilhabela Trip">
-<meta property="og:title" content="${esc(tr.title)} em Ilhabela"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(image)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(tr.title)} em Ilhabela"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
+<meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
 <script type="application/ld+json">${schema}</script>
 <style>body{margin:0;background:#faf7f0;color:#1b1c19;font:17px/1.6 system-ui,-apple-system,sans-serif}header,main,footer{max-width:820px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}a{color:#003345}header a{text-decoration:none;font-weight:800}.hero{width:100%;max-height:470px;object-fit:cover;border-radius:20px}h1,h2{color:#003345;line-height:1.2}.sub{font-size:1.15rem;color:#405057}.card{background:#fff;border:1px solid #ddd8ce;border-radius:18px;padding:18px;margin:20px 0}.cta{display:inline-block;background:#003345;color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:14px;margin:4px 6px 4px 0}.cta.secondary{background:#fff;color:#003345;border:2px solid #003345}ul{padding-left:22px}footer{font-size:14px;color:#52656b}</style><link rel="stylesheet" href="/contact.css"></head><body>
 <header><a href="/">Ilhabela Trip</a><a href="/o-que-fazer/">Explorar</a></header><main>
