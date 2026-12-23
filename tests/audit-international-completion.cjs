@@ -20,7 +20,8 @@ for(const s of spots){
     :'5a9f0f085dc0c4c1c45787779f1f6cbbd9ddab1f';
   const before=execFileSync('git',['show',reference+':'+file],{cwd:ROOT,encoding:'utf8'}).replace(/\r\n/g,'\n');
   const after=fs.readFileSync(path.join(ROOT,file),'utf8').replace(/\r\n/g,'\n');
-  assert.equal(metadata(after,route),metadata(before,route),s.id+' approved Portuguese HTML preserved except audited hreflang');
+  if(s.id==='mirante-do-baepi') require('./audit-mirante-baepi-editorial.cjs');
+  else assert.equal(metadata(after,route),metadata(before,route),s.id+' approved Portuguese HTML preserved except audited hreflang');
 }
 
 const sitemap=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');

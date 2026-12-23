@@ -460,11 +460,11 @@
     }
   },
   "mirante-do-baepi": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.802132860104887, -45.35514446231041); o trecho final continua a pé ou por trilha conforme a atração. Entrada da Trilha do Baepi; trecho final a pé",
+    "copy": "Vá até o final da Rua Morro da Cruz, em Itaguaçu. A partir da entrada da trilha, caminhe cerca de 400 m (20 minutos de subida íngreme) até o mirante. A subida completa ao Pico do Baepi é outro passeio, de 5h30 a 6h, com monitoria obrigatória e agendamento. Confirme com o Parque Estadual as condições de acesso apenas ao mirante antes de sair.",
     "provenance": {
       "kind": "preserved-editorial-copy",
-      "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/mirante-do-baepi/index.html",
-      "verification": "not-revalidated",
+      "reference": "https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-pico-do-baepi/",
+      "verification": "2026-12-23: state park trail description and municipal lookout article (https://www.ilhabela.sp.gov.br/portal/noticias/0/3/15401/10-mirantes-de-ilhabela-para-apreciar-a-vista-do-arquipelago); separate lookout visit rules not confirmed; routing gateway unchanged",
       "pendingEmbarkation": false,
       "pendingAccess": false
     }

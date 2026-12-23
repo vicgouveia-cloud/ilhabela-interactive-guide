@@ -72,9 +72,10 @@ const baepi=fresh.find(x=>x.id==='pico-do-baepi');
 assert(baepi.translations.pt.description.includes('monitoria obrigatória'));
 assert(!baepi.translations.pt.highlights.some(x=>/pôr do sol/i.test(x)));
 assert(baepi.translations.pt.description.includes('400 metros'));
-for(const id of ['trilha-da-cabecuda-farol','piscinas-naturais-do-sul','mirante-do-baepi']){
+for(const id of ['trilha-da-cabecuda-farol','piscinas-naturais-do-sul']){
  const now=fresh.find(x=>x.id===id),prev=historical.find(x=>x.id===id);
  assert.deepEqual(now,prev,id+' unexpectedly edited');
  assert.equal(require('../scripts/seo-common.cjs').metadata(read('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),require('../scripts/seo-common.cjs').metadata(old('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),id+' static unexpectedly edited');
 }
-console.log('TRAIL-FACTUAL-01 PASS: 3 factual attractions × 5 languages, source, SEO, routing/media and 3 untouched neighbors.');
+require('./audit-mirante-baepi-editorial.cjs');
+console.log('TRAIL-FACTUAL-01 PASS: 3 factual attractions × 5 languages, source, SEO, routing/media and 2 untouched neighbors.');

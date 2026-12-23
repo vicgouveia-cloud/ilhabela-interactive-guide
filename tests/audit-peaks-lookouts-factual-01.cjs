@@ -11,7 +11,7 @@ const parse=(text,name)=>{const m='const '+name+' = ',i=text.indexOf(m),e=text.i
 const primary=parse(read('data.js'),'touristSpots'),oldPrimary=parse(historical('data.js'),'touristSpots');
 const supplementary=parse(read('additional-spots.js'),'additionalTouristSpots');
 const supplementaryOld=parse(historical('additional-spots.js'),'additionalTouristSpots');
-assert.deepEqual(supplementary,supplementaryOld,'Additional tourist spots must remain unchanged');
+assert.deepEqual(supplementary.filter(s=>s.id!=='mirante-do-baepi'),supplementaryOld.filter(s=>s.id!=='mirante-do-baepi'),'Additional tourist spots except separately audited Baepi lookout unchanged');
 assert.equal(primary.length,28);
 const affected=['pico-de-sao-sebastiao','mirante-do-coracao'];
 for(const previous of oldPrimary){
@@ -38,7 +38,7 @@ for(const previous of oldPrimary){
 const access=JSON.parse(read('scripts/attraction-access-copy.json'));
 const approvedAccess=JSON.parse(historical('scripts/attraction-access-copy.json'));
 assert.deepEqual(Object.keys(access),Object.keys(approvedAccess));
-for(const id of Object.keys(approvedAccess))if(!affected.includes(id))assert.deepEqual(access[id],approvedAccess[id],id+' access unexpectedly altered');
+for(const id of Object.keys(approvedAccess))if(!affected.includes(id)&&id!=='mirante-do-baepi')assert.deepEqual(access[id],approvedAccess[id],id+' access unexpectedly altered');
 const expected={
  'pico-de-sao-sebastiao':{
   reference:'https://guiadeareasprotegidas.sp.gov.br/ap/parque-estadual-ilhabela/',
@@ -81,7 +81,7 @@ for(const [id,pin] of Object.entries(expected)){
 assert.equal(primary.find(x=>x.id==='pico-de-sao-sebastiao').attributes.isSunset,false);
 assert.equal(access['pico-de-sao-sebastiao'].provenance.pendingAccess,true);
 assert.equal(access['mirante-do-coracao'].provenance.pendingEmbarkation,true);
-const other=['mirante-do-baepi','mirante-do-piuva','mirante-do-morro-da-cruz','mirante-dos-barreiros','pico-do-baepi'];
+const other=['mirante-do-piuva','mirante-do-morro-da-cruz','mirante-dos-barreiros','pico-do-baepi'];
 for(const id of other){
  assert.equal(require('../scripts/seo-common.cjs').metadata(read('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),require('../scripts/seo-common.cjs').metadata(historical('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),id+' static neighbor changed');
 }
@@ -96,4 +96,5 @@ assert(englishPage.includes('<h2>How to get there</h2><p>Summit access has not b
 assert(englishGenerator.includes('Summit access has not been verified by this guide'),'EN generator still has unverified routing promise');
 assert(!englishPage.includes('An accredited State Park guide is mandatory'),'EN inherited mandatory-guide claim must not return');
 assert(read('en/o-que-fazer/index.html').includes(escape(en.subtitle)),'EN discovery hub stale');
+require('./audit-mirante-baepi-editorial.cjs');
 console.log('PEAKS-LOOKOUTS-FACTUAL-01 PASS: 2 records × 5 languages, SEO/access/source, safety filters and 48 attractions preserved.');
