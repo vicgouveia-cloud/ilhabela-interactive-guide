@@ -1778,113 +1778,123 @@ const touristSpots = [
     },
     "specs": {
       "difficulty": "easy",
-      "distance": "Trecho interno de visitação; confirmar no local",
-      "duration": "Tempo de visita variável; confirmar com a administração",
+      "distance": "Trecho de visitação na fazenda; confirme no local",
+      "duration": "1h30 a 3h, conforme a visita",
       "elevation": "Fácil",
-      "access": "Fazenda da Toca, início da Estrada de Castelhanos; propriedade particular, confirme visitação e ingresso",
-      "sea": "Não se aplica (Tobogã de pedra e duchas naturais)",
-      "structure": "Estrutura de visitação privada; disponibilidade e taxa devem ser confirmadas"
+      "access": "Estrada da Toca, 1000, perto do início da Estrada de Castelhanos. Chegue de carro até a recepção e siga a pé pelas trilhas sinalizadas. Entrada paga; horário habitual das 9h às 17h, sujeito ao tempo. Confirme valor e funcionamento em feriados no site oficial.",
+      "sea": "Banhos de água doce; siga as orientações da equipe.",
+      "structure": "Estacionamento, sanitários, guarda-volumes e coletes salva-vidas."
     },
     "translations": {
       "pt": {
         "title": "Cachoeira da Toca",
         "subtitle": "Gruta, tobogã natural e engenho em propriedade privada",
-        "description": "A Cachoeira da Toca fica na Fazenda da Toca, propriedade particular próxima ao início da Estrada de Castelhanos. É conhecida pela gruta e pelo escorregador natural de pedra, citado com cerca de 50 metros. O local pode cobrar entrada e oferecer serviços, sujeitos a confirmação com a administração. Pedras molhadas, poços profundos e correnteza exigem cuidado; não há garantia de uso seguro do tobogã.",
+        "description": "Na Fazenda da Toca, o passeio reúne gruta, piscinas naturais, duchas e um tobogã de pedra de cerca de 50 m. A propriedade particular cobra ingresso e abriga um engenho histórico ainda em funcionamento. Pedras molhadas e correntezas pedem atenção.",
         "highlights": [
-          "Cachoeira e gruta na Fazenda da Toca",
-          "Escorregador natural de pedra: avalie os riscos",
-          "Propriedade privada com possível cobrança de ingresso",
-          "Confirme funcionamento e serviços antes da visita"
+          "Gruta e piscinas naturais",
+          "Tobogã de pedra de cerca de 50 m",
+          "Engenho histórico em funcionamento",
+          "Percurso sinalizado com equipe no local"
         ],
-        "ecoTip": "Evite o tobogã e os poços quando não houver condições seguras; siga as orientações do responsável pelo local.",
+        "ecoTip": "Use calçado com aderência, leve repelente e siga as orientações da equipe. Não entre na água quando houver correnteza forte ou interdição.",
         "specs": {
           "distance": "Trecho de visitação na fazenda; confirme no local",
-          "duration": "Tempo variável conforme a visita",
+          "duration": "1h30 a 3h, conforme a visita",
           "elevation": "Fácil",
-          "access": "Fazenda da Toca, início da Estrada de Castelhanos; entrada particular",
-          "sea": "Não se aplica (Tobogã de pedra e duchas naturais)",
-          "structure": "Estrutura e taxa de entrada sujeitas à confirmação com o local"
-        }
+          "access": "Estrada da Toca, 1000, perto do início da Estrada de Castelhanos. Chegue de carro até a recepção e siga a pé pelas trilhas sinalizadas. Entrada paga; horário habitual das 9h às 17h, sujeito ao tempo. Confirme valor e funcionamento em feriados no site oficial.",
+          "sea": "Banhos de água doce; siga as orientações da equipe.",
+          "structure": "Estacionamento, sanitários, guarda-volumes e coletes salva-vidas."
+        },
+        "seoTitle": "Cachoeira da Toca em Ilhabela: ingresso e como chegar",
+        "visitLinkLabel": "Consultar ingresso e horários no site oficial"
       },
       "en": {
         "title": "Toca Waterfall (Cachoeira da Toca)",
         "subtitle": "Grotto, natural rock slide and historic private estate",
-        "description": "Toca Waterfall lies on the privately owned Fazenda da Toca near the start of the Castelhanos road. It is known for a grotto and a natural rock slide reportedly about 50 meters long. Admission and visitor facilities may be available; confirm current arrangements with the operator. Wet rocks, deep pools and currents pose risks, and the slide should never be assumed safe to use.",
+        "description": "At Fazenda da Toca, explore a grotto, natural pools, waterfall showers and a natural rock slide about 50 m long. The privately owned estate charges admission and has a historic mill that is still operating. Take care on wet rocks and in currents.",
         "highlights": [
-          "Grotto at the historic Fazenda da Toca",
-          "Natural rock slide: assess safety first",
-          "Private property; admission may be charged",
-          "Confirm opening and facilities in advance"
+          "Grotto and natural pools",
+          "Natural rock slide about 50 m long",
+          "Working historic mill",
+          "Marked paths with staff on site"
         ],
-        "ecoTip": "Avoid the slide and pools when conditions are unsafe; follow the site's staff instructions.",
+        "ecoTip": "Wear shoes with good grip, bring insect repellent and follow staff instructions. Stay out of the water during strong currents or closures.",
         "specs": {
           "distance": "Short estate visit; confirm on site",
-          "duration": "Variable, depending on your visit",
+          "duration": "1.5 to 3 hours, depending on your visit",
           "elevation": "Easy",
-          "access": "Fazenda da Toca, start of Castelhanos road; privately managed entry",
-          "sea": "Not applicable (rock slide and natural showers)",
-          "structure": "Facilities and admission subject to confirmation"
-        }
+          "access": "Estrada da Toca, 1000, near the start of the Castelhanos road. Drive to reception, then follow the marked paths on foot. Paid admission; usual hours 9 am to 5 pm, weather permitting. Check current prices and holiday hours on the official website.",
+          "sea": "Freshwater bathing; follow staff instructions.",
+          "structure": "Parking, restrooms, lockers and life jackets."
+        },
+        "seoTitle": "Toca Waterfall in Ilhabela: tickets and how to get there",
+        "visitLinkLabel": "Check tickets and hours on the official website"
       },
       "fr": {
         "title": "Cascade da Toca",
         "subtitle": "Grotte, glissade rocheuse naturelle et ancienne exploitation privée",
-        "description": "La cascade da Toca se situe sur la propriété privée Fazenda da Toca, près du début de la route de Castelhanos. On y trouve une grotte et une glissade naturelle sur roche d'environ 50 mètres selon les descriptions locales. L'entrée et les installations peuvent être payantes : renseignez-vous auprès de l'exploitant. Rochers humides, bassins profonds et courant présentent des risques ; la glissade n'est pas garantie sûre.",
+        "description": "À la Fazenda da Toca, découvrez une grotte, des bassins naturels, des cascades et un toboggan rocheux naturel d’environ 50 m. Cette propriété privée propose une entrée payante et abrite un moulin historique toujours en activité. Attention aux roches mouillées et au courant.",
         "highlights": [
-          "Grotte de la Fazenda da Toca",
-          "Glissade rocheuse : vérifier les risques",
-          "Propriété privée, entrée possiblement payante",
-          "Confirmer les horaires et services"
+          "Grotte et bassins naturels",
+          "Toboggan rocheux d’environ 50 m",
+          "Moulin historique en activité",
+          "Sentiers balisés avec personnel sur place"
         ],
-        "ecoTip": "Évitez les bassins et la glissade si les conditions sont dangereuses ; suivez les consignes du site.",
+        "ecoTip": "Portez des chaussures antidérapantes, emportez du répulsif et suivez les consignes du personnel. N’entrez pas dans l’eau en cas de fort courant ou de fermeture.",
         "specs": {
           "distance": "Visite sur la propriété ; à confirmer sur place",
-          "duration": "Durée variable selon la visite",
+          "duration": "1 h 30 à 3 h, selon la visite",
           "elevation": "Facile",
-          "access": "Fazenda da Toca, début de la route de Castelhanos ; accès privé",
-          "sea": "Sans objet (toboggan rocheux et douches naturelles)",
-          "structure": "Services et tarif à confirmer auprès de l'exploitant"
-        }
+          "access": "Estrada da Toca, 1000, près du début de la route de Castelhanos. Rejoignez l’accueil en voiture, puis suivez les sentiers balisés à pied. Entrée payante ; horaires habituels de 9 h à 17 h selon la météo. Vérifiez le tarif et les horaires des jours fériés sur le site officiel.",
+          "sea": "Baignade en eau douce ; suivez les consignes du personnel.",
+          "structure": "Parking, sanitaires, casiers et gilets de sauvetage."
+        },
+        "seoTitle": "Cascade da Toca à Ilhabela : billets et accès",
+        "visitLinkLabel": "Consulter les tarifs et horaires sur le site officiel"
       },
       "es": {
         "title": "Cascada da Toca",
         "subtitle": "Gruta, tobogán natural y antigua hacienda privada",
-        "description": "La cascada da Toca está en la propiedad privada Fazenda da Toca, cerca del inicio de la carretera a Castelhanos. Es conocida por una gruta y un tobogán natural de roca de unos 50 metros según referencias locales. Puede cobrarse entrada y haber servicios; confirma las condiciones con la administración. Las rocas mojadas, las pozas profundas y la corriente implican riesgos; no supongas que el tobogán es seguro.",
+        "description": "En la Fazenda da Toca encontrarás una gruta, pozas naturales, duchas de agua y un tobogán natural de roca de unos 50 m. La propiedad privada cobra entrada y conserva un ingenio histórico en funcionamiento. Ten cuidado con las rocas mojadas y las corrientes.",
         "highlights": [
-          "Gruta de la histórica Fazenda da Toca",
-          "Tobogán de piedra: comprobar riesgos",
-          "Propiedad privada con posible entrada de pago",
-          "Confirmar horarios y servicios antes de ir"
+          "Gruta y pozas naturales",
+          "Tobogán de roca de unos 50 m",
+          "Ingenio histórico en funcionamiento",
+          "Senderos señalizados con personal en el lugar"
         ],
-        "ecoTip": "Evita los toboganes y pozas si no hay condiciones seguras; sigue las indicaciones del personal.",
+        "ecoTip": "Usa calzado con buen agarre, lleva repelente y sigue las indicaciones del personal. No entres al agua con corrientes fuertes o si el acceso está cerrado.",
         "specs": {
           "distance": "Recorrido dentro de la finca; confirmar",
-          "duration": "Duración variable de visita",
+          "duration": "De 1,5 a 3 horas, según la visita",
           "elevation": "Fácil",
-          "access": "Fazenda da Toca, inicio de la carretera de Castelhanos; acceso privado",
-          "sea": "No corresponde (tobogán de piedra y duchas naturales)",
-          "structure": "Servicios y tarifa sujetos a confirmación"
-        }
+          "access": "Estrada da Toca, 1000, cerca del inicio de la carretera a Castelhanos. Llega en coche hasta la recepción y continúa a pie por los senderos señalizados. Entrada de pago; horario habitual de 9 a 17 h, según el tiempo. Confirma el precio y el horario en festivos en el sitio oficial.",
+          "sea": "Baño en agua dulce; sigue las indicaciones del personal.",
+          "structure": "Aparcamiento, baños, taquillas y chalecos salvavidas."
+        },
+        "seoTitle": "Cascada da Toca en Ilhabela: entrada y cómo llegar",
+        "visitLinkLabel": "Consultar entradas y horarios en el sitio oficial"
       },
       "he": {
         "title": "מפל טוקה (Cachoeira da Toca)",
         "subtitle": "מערה, מגלשת סלע טבעית ואתר היסטורי בשטח פרטי",
-        "description": "מפל טוקה נמצא בחוות טוקה הפרטית סמוך לתחילת הדרך לקסטליאנוס. המקום ידוע במערה ובמגלשת סלע טבעית שאורכה לפי תיאורים מקומיים כ־50 מטר. ייתכנו דמי כניסה ושירותים למבקרים, ויש לברר מראש עם המפעיל. סלעים רטובים, בריכות עמוקות וזרם חזק מסוכנים; אין להניח שהשימוש במגלשה בטוח.",
+        "description": "בחוות טוקה תוכלו לבקר במערה, בבריכות טבעיות, במפלי מים ובמגלשת סלע טבעית באורך כ־50 מטר. הכניסה לחווה הפרטית בתשלום, ובה פועל גם מפעל היסטורי לעיבוד קנה סוכר. היזהרו מסלעים רטובים ומזרמים.",
         "highlights": [
-          "מערה בחוות טוקה ההיסטורית",
-          "מגלשת סלע טבעית: יש להעריך סיכונים",
-          "שטח פרטי, ייתכן תשלום בכניסה",
-          "בדקו שעות פתיחה ושירותים מראש"
+          "מערה ובריכות טבעיות",
+          "מגלשת סלע טבעית באורך כ־50 מטר",
+          "מפעל היסטורי שעדיין פעיל",
+          "שבילים מסומנים וצוות במקום"
         ],
-        "ecoTip": "הימנעו ממגלשת הסלע ומהבריכות בתנאים מסוכנים ופעלו לפי הוראות צוות המקום.",
+        "ecoTip": "נעלו נעליים בעלות אחיזה טובה, הצטיידו בדוחה חרקים ופעלו לפי הוראות הצוות. אל תיכנסו למים בזרם חזק או כשהגישה סגורה.",
         "specs": {
           "distance": "מסלול בתוך החווה; יש לברר במקום",
-          "duration": "משך ביקור משתנה",
+          "duration": "כשעה וחצי עד שלוש שעות, בהתאם לביקור",
           "elevation": "קל",
-          "access": "חוות טוקה בתחילת דרך קסטליאנוס; כניסה לשטח פרטי",
-          "sea": "לא רלוונטי (מגלשת סלע ומקלחות טבעיות)",
-          "structure": "שירותים ומחיר כניסה טעונים אישור מהמפעיל"
-        }
+          "access": "Estrada da Toca, 1000, סמוך לתחילת הדרך לקסטליאנוס. מגיעים ברכב לקבלה וממשיכים ברגל בשבילים המסומנים. הכניסה בתשלום; שעות הפעילות הרגילות 9:00–17:00, בהתאם למזג האוויר. בדקו מחיר ושעות בחגים באתר הרשמי.",
+          "sea": "רחצה במים מתוקים; פעלו לפי הוראות הצוות.",
+          "structure": "חניה, שירותים, תאי אחסון ואפודי הצלה."
+        },
+        "seoTitle": "מפל טוקה באיליאבלה: כרטיסים ודרכי הגעה",
+        "visitLinkLabel": "בדקו כרטיסים ושעות באתר הרשמי"
       }
     },
     "images": [
