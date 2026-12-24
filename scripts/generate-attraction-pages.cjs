@@ -53,7 +53,7 @@ function render(spot) {
     ? `<p><small>${esc(spot.photoCaption.pt)}</small></p>`
     : '';
   const description = tr.description.replace(/\s+/g, ' ').trim().slice(0, 220);
-  const pageTitle = spot.id === 'mirante-do-baepi' ? 'Mirante do Baepi em Ilhabela: como chegar e trilha' : tr.title + ' em Ilhabela';
+  const pageTitle = tr.seoTitle || (spot.id === 'mirante-do-baepi' ? 'Mirante do Baepi em Ilhabela: como chegar e trilha' : tr.title + ' em Ilhabela');
   const hreflangs = VALIDATED_EN_SPOTS.has(spot.id)
     ? `\n<link rel="alternate" hreflang="pt" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${BASE_URL}/en/lugares/${spot.id}/">
@@ -77,7 +77,7 @@ function render(spot) {
 <header><a href="/">Ilhabela Trip</a><a href="/o-que-fazer/">Explorar</a></header><main>
 <img class="hero" src="/${esc(imagePath)}"${responsiveImageAttrs(imagePath, '(max-width: 860px) calc(100vw - 40px), 820px')}${spot.id === 'pico-de-sao-sebastiao' ? ' style="object-position:center bottom"' : ''} alt="${esc(spot.photoCaption?.pt || tr.title)}">${photoCredit}${photoCaption}<p class="sub">${esc(tr.subtitle)}</p><h1>${esc(tr.title)}</h1><p>${esc(tr.description)}</p>
 <section class="card"><h2>Destaques</h2><ul>${(tr.highlights || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>
-<section class="card"><h2>Como chegar</h2><p>${esc(accessCopy(spot))}</p></section>
+<section class="card"><h2>Como chegar</h2><p>${esc(accessCopy(spot))}</p>${spot.id === 'praia-do-jabaquara' ? `<p>${esc(tr.specs.sea)} ${esc(tr.ecoTip)}</p><p><small><a href="https://www.ilhabela.sp.gov.br/portal/noticias/0/3/16344/onde-ver-o-nascer-do-sol-em-ilhabela-veja-3-dicas/">Orientações da Prefeitura de Ilhabela</a></small></p>` : ''}</section>
 <section class="card"><h2>Planeje esta parada</h2><p>Abra a ficha interativa para ver todos os detalhes ou leve este lugar diretamente para Minha Viagem.</p><a class="cta" data-analytics="open_guide" href="/?spot=${encodeURIComponent(spot.id)}">Abrir no Guia</a> <a class="cta secondary" data-analytics="add_trip" href="/?spot=${encodeURIComponent(spot.id)}&amp;add=trip">Adicionar à Minha Viagem</a></section>
 </main><footer>Ilhabela Trip · Informações de planejamento e acesso. Confira condições locais antes do deslocamento.<button type="button" data-contact-entry data-contact-type="attraction" data-contact-id="${esc(spot.id)}" data-contact-name="${esc(tr.title)}">Dúvidas e sugestões</button></footer><script defer src="/contact.js"></script><script>
 window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};

@@ -31,113 +31,118 @@ const additionalTouristSpots = [
     },
     "specs": {
       "difficulty": "easy",
-      "distance": "18 km da balsa",
-      "duration": "45 min de carro",
+      "distance": "Cerca de 22,5 km da balsa",
+      "duration": "Varia conforme o trânsito e a estrada",
       "elevation": "Nível do mar",
-      "access": "Estrada asfaltada e trecho final de terra",
-      "sea": "Águas claras; atenção às condições do dia",
-      "structure": "Quiosques, restaurantes e estacionamento limitado"
+      "access": "Siga pela costa norte. São cerca de 22,5 km desde a balsa, com aproximadamente 8 km de estrada de terra no fim. Em condições normais, carro de passeio chega sem tração 4×4. Após chuvas fortes, confira as condições da via. Há estacionamentos privados próximos à praia; siga a pé até a areia.",
+      "sea": "Mar aberto, sujeito a ondas mais fortes; observe as condições antes de entrar.",
+      "structure": "Restaurantes, quiosques e estacionamentos privados"
     },
     "translations": {
       "pt": {
         "title": "Praia do Jabaquara",
         "subtitle": "A última grande praia do norte acessível por estrada",
-        "description": "Uma das praias mais preservadas e fotogênicas de Ilhabela, com areia clara, dois riachos e um mirante panorâmico antes da descida.",
+        "description": "No extremo norte de Ilhabela, a Praia do Jabaquara reúne uma ampla faixa de areia clara, dois riachos e um mirante na estrada. Há restaurantes e quiosques junto à praia.",
         "highlights": [
           "Mirante na estrada",
           "Riachos junto à praia",
           "Boa opção para famílias",
           "Paisagem preservada"
         ],
-        "ecoTip": "Não estacione sobre a vegetação e leve seu lixo de volta.",
+        "ecoTip": "Leve repelente, recolha seu lixo e não estacione sobre a vegetação.",
         "specs": {
-          "distance": "18 km da balsa",
-          "duration": "45 min de carro",
+          "distance": "Cerca de 22,5 km da balsa",
+          "duration": "Varia conforme o trânsito e a estrada",
           "elevation": "Nível do mar",
-          "access": "Estrada asfaltada e trecho final de terra",
-          "sea": "Águas claras; atenção às condições do dia",
-          "structure": "Quiosques, restaurantes e estacionamento limitado"
-        }
+          "access": "Siga pela costa norte. São cerca de 22,5 km desde a balsa, com aproximadamente 8 km de estrada de terra no fim. Em condições normais, carro de passeio chega sem tração 4×4. Após chuvas fortes, confira as condições da via. Há estacionamentos privados próximos à praia; siga a pé até a areia.",
+          "sea": "Mar aberto, sujeito a ondas mais fortes; observe as condições antes de entrar.",
+          "structure": "Restaurantes, quiosques e estacionamentos privados"
+        },
+        "seoTitle": "Praia do Jabaquara em Ilhabela: acesso e estacionamento"
       },
       "en": {
         "title": "Praia do Jabaquara",
         "subtitle": "The last large northern beach accessible by road",
-        "description": "One of Ilhabela’s most preserved and photogenic beaches, with pale sand, two streams and a panoramic viewpoint before the descent.",
+        "description": "On Ilhabela’s northern tip, Jabaquara Beach has a wide stretch of pale sand, two streams and a scenic roadside lookout. Restaurants and beach kiosks serve visitors.",
         "highlights": [
           "Roadside viewpoint",
           "Streams beside the beach",
           "Good choice for families",
           "Preserved scenery"
         ],
-        "ecoTip": "Do not park on vegetation and take your rubbish back with you.",
+        "ecoTip": "Bring insect repellent, take your rubbish away and avoid parking on vegetation.",
         "specs": {
-          "distance": "18 km from the ferry",
-          "duration": "45 min by car",
+          "distance": "About 22.5 km from the ferry",
+          "duration": "Depends on traffic and road conditions",
           "elevation": "Sea level",
-          "access": "Paved road with a final dirt section",
-          "sea": "Clear waters; check the day’s conditions",
-          "structure": "Kiosks, restaurants and limited parking"
-        }
+          "access": "Follow the north coast for about 22.5 km from the ferry, including roughly 8 km of unpaved road at the end. In normal conditions a regular passenger car can make the journey without four-wheel drive. Check road conditions after heavy rain. Private car parks are near the beach; continue on foot to the sand.",
+          "sea": "Open sea with potentially stronger waves; check conditions before entering.",
+          "structure": "Restaurants, beach kiosks and private car parks"
+        },
+        "seoTitle": "Praia do Jabaquara in Ilhabela: driving and parking"
       },
       "fr": {
         "title": "Praia do Jabaquara",
         "subtitle": "La dernière grande plage du nord accessible par la route",
-        "description": "L’une des plages les mieux préservées et les plus photogéniques d’Ilhabela, avec du sable clair, deux ruisseaux et un belvédère panoramique avant la descente.",
+        "description": "À la pointe nord d’Ilhabela, la plage de Jabaquara offre une large étendue de sable clair, deux ruisseaux et un belvédère au bord de la route. Restaurants et kiosques accueillent les visiteurs.",
         "highlights": [
           "Belvédère routier",
           "Ruisseaux près de la plage",
           "Bonne option pour les familles",
           "Paysage préservé"
         ],
-        "ecoTip": "Ne stationnez pas sur la végétation et remportez vos déchets.",
+        "ecoTip": "Prévoyez un répulsif, remportez vos déchets et ne stationnez pas sur la végétation.",
         "specs": {
-          "distance": "18 km du ferry",
-          "duration": "45 min en voiture",
+          "distance": "Environ 22,5 km du ferry",
+          "duration": "Selon la circulation et l’état de la route",
           "elevation": "Niveau de la mer",
-          "access": "Route goudronnée avec dernière portion en terre",
-          "sea": "Eaux claires ; vérifier les conditions du jour",
-          "structure": "Kiosques, restaurants et parking limité"
-        }
+          "access": "Suivez la côte nord sur environ 22,5 km depuis le ferry, dont quelque 8 km de piste non goudronnée à la fin du trajet. En conditions normales, une voiture classique suffit, sans 4×4. Vérifiez l’état de la route après de fortes pluies. Des parkings privés se trouvent près de la plage ; poursuivez à pied jusqu’au sable.",
+          "sea": "Mer ouverte, vagues parfois plus fortes ; vérifiez les conditions avant de vous baigner.",
+          "structure": "Restaurants, kiosques et parkings privés"
+        },
+        "seoTitle": "Praia do Jabaquara à Ilhabela : accès et stationnement"
       },
       "es": {
         "title": "Praia do Jabaquara",
         "subtitle": "La última gran playa del norte accesible por carretera",
-        "description": "Una de las playas más conservadas y fotogénicas de Ilhabela, con arena clara, dos arroyos y un mirador panorámico antes del descenso.",
+        "description": "En el extremo norte de Ilhabela, la playa de Jabaquara tiene una amplia franja de arena clara, dos arroyos y un mirador junto a la carretera. Hay restaurantes y quioscos en la playa.",
         "highlights": [
           "Mirador en la carretera",
           "Arroyos junto a la playa",
           "Buena opción para familias",
           "Paisaje conservado"
         ],
-        "ecoTip": "No estaciones sobre la vegetación y lleva tu basura de regreso.",
+        "ecoTip": "Lleva repelente, recoge tus residuos y no estaciones sobre la vegetación.",
         "specs": {
-          "distance": "18 km del ferry",
-          "duration": "45 min en coche",
+          "distance": "Unos 22,5 km desde el ferry",
+          "duration": "Depende del tráfico y del estado de la carretera",
           "elevation": "Nivel del mar",
-          "access": "Carretera asfaltada y tramo final de tierra",
-          "sea": "Aguas claras; comprobar las condiciones del día",
-          "structure": "Quioscos, restaurantes y estacionamiento limitado"
-        }
+          "access": "Sigue la costa norte durante unos 22,5 km desde el ferry, incluidos aproximadamente 8 km de camino de tierra al final. En condiciones normales se puede llegar en un coche convencional, sin tracción 4×4. Comprueba el estado de la vía después de lluvias fuertes. Hay aparcamientos privados cerca de la playa; continúa a pie hasta la arena.",
+          "sea": "Mar abierto con posibles olas más fuertes; comprueba las condiciones antes de entrar.",
+          "structure": "Restaurantes, quioscos y aparcamientos privados"
+        },
+        "seoTitle": "Praia do Jabaquara en Ilhabela: acceso y aparcamiento"
       },
       "he": {
         "title": "Praia do Jabaquara",
         "subtitle": "החוף הגדול האחרון בצפון הנגיש בכביש",
-        "description": "אחד החופים השמורים והפוטוגניים ביותר של Ilhabela, עם חול בהיר, שני נחלים ותצפית פנורמית לפני הירידה.",
+        "description": "בחוף Jabaquara שבקצה הצפוני של איליאבלה יש רצועת חול בהירה ורחבה, שני נחלים ותצפית לצד הכביש. בחוף פועלים מסעדות וקיוסקים.",
         "highlights": [
           "תצפית מהכביש",
           "נחלים לצד החוף",
           "אפשרות טובה למשפחות",
           "נוף שמור"
         ],
-        "ecoTip": "אל תחנו על הצמחייה וקחו את האשפה איתכם בחזרה.",
+        "ecoTip": "הביאו דוחה חרקים, קחו את האשפה איתכם ואל תחנו על הצמחייה.",
         "specs": {
-          "distance": "18 ק״מ מהמעבורת",
-          "duration": "45 דקות ברכב",
+          "distance": "כ־22.5 ק״מ מהמעבורת",
+          "duration": "תלוי בתנועה ובמצב הדרך",
           "elevation": "גובה פני הים",
-          "access": "כביש סלול וקטע עפר בסוף",
-          "sea": "מים צלולים; בדקו את תנאי היום",
-          "structure": "קיוסקים, מסעדות וחניה מוגבלת"
-        }
+          "access": "סעו לאורך החוף הצפוני כ־22.5 ק״מ מהמעבורת, כולל כ־8 ק״מ של דרך עפר בסוף המסלול. בתנאים רגילים ניתן להגיע ברכב פרטי ללא הנעה כפולה. בדקו את מצב הדרך לאחר גשמים חזקים. יש חניונים פרטיים ליד החוף; המשיכו ברגל עד לחול.",
+          "sea": "ים פתוח עם גלים שעלולים להיות חזקים יותר; בדקו את התנאים לפני הכניסה.",
+          "structure": "מסעדות, קיוסקים וחניונים פרטיים"
+        },
+        "seoTitle": "Praia do Jabaquara באיליאבלה: הגעה וחניה"
       }
     }
   },

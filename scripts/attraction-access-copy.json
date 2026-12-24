@@ -280,11 +280,11 @@
     }
   },
   "praia-do-jabaquara": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.736889822090436, -45.29377785097268); o trecho final continua a pé ou por trilha conforme a atração. Estrada asfaltada e trecho final de terra",
+    "copy": "Siga pela costa norte. São cerca de 22,5 km desde a balsa, com aproximadamente 8 km de estrada de terra no fim. Em condições normais, carro de passeio chega sem tração 4×4. Após chuvas fortes, confira as condições da via. Há estacionamentos privados próximos à praia; siga a pé até a areia.",
     "provenance": {
-      "kind": "preserved-editorial-copy",
-      "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-do-jabaquara/index.html",
-      "verification": "not-revalidated",
+      "kind": "official-municipal-source-review",
+      "reference": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/16344/onde-ver-o-nascer-do-sol-em-ilhabela-veja-3-dicas/",
+      "verification": "Tourism guidance cross-checked 2026-12-24 with municipal infrastructure article 16549, beaches article 15452 and road maintenance article 16995; operational gateway unchanged and not newly revalidated; current road conditions not guaranteed.",
       "pendingEmbarkation": false,
       "pendingAccess": false
     }
