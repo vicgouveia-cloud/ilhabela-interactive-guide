@@ -939,6 +939,8 @@ function openSpotModal(spotId, options = {}) {
           <strong class="text-primary">${t('infrastructure')}:</strong>
           <span class="text-on-surface-variant ml-1">${tr.specs.structure}</span>
         </div>
+        ${spot.id === 'cachoeira-da-toca' ? `<a class="block mt-2 font-bold text-primary underline" href="https://www.cachoeiradatoca.com/contato" target="_blank" rel="noopener noreferrer">${tr.visitLinkLabel}</a>` : ''}
+
       </div>
     </div>
 

@@ -1,0 +1,4 @@
+# Cachoeira da Toca — editorial review, 24 December 2026
+- Operator: https://www.cachoeiradatoca.com/about (paid visit, farm, working historic mill); https://www.cachoeiradatoca.com/seguranca (staff instructions and steps); https://www.cachoeiradatoca.com/contato (public operator contact and directions).
+- State tourism experience guide https://plataforma.turismo.sp.gov.br/publico/include/download.php?file=1703#page=73 (self-guided visit, four bathing points, approximately 50 m rock slide, usual 9–17 opening subject to weather, 1.5–3 h visit, amenities). State guide https://plataforma.turismo.sp.gov.br/publico/include/download.php?file=1317#page=81 confirms Estrada da Toca 1000.
+- No current holiday-specific schedule or admission price verified; refer to official operator. Existing attraction and road navigation coordinates, photos, filters, and planner unchanged. Existing on-site staff are not a required private guide booking.

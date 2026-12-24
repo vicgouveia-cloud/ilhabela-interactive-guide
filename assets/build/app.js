@@ -175,6 +175,8 @@ let map=null,mapLayers={},currentMapLayerKey="satellite",mapMarkers=[],mapMarker
           <strong class="text-primary">${t("infrastructure")}:</strong>
           <span class="text-on-surface-variant ml-1">${n.specs.structure}</span>
         </div>
+        ${a.id==="cachoeira-da-toca"?`<a class="block mt-2 font-bold text-primary underline" href="https://www.cachoeiradatoca.com/contato" target="_blank" rel="noopener noreferrer">${n.visitLinkLabel}</a>`:""}
+
       </div>
     </div>
 

@@ -14,7 +14,7 @@ function load(reader){
   return JSON.parse(vm.runInContext('JSON.stringify(touristSpots)',c));
 }
 const before=load(old),after=load(read);
-assert.deepEqual(after.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara'),before.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara'),'other attraction records unchanged');
+assert.deepEqual(after.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca'),before.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca'),'other attraction records unchanged');
 const a=after.find(s=>s.id===ID),b=before.find(s=>s.id===ID);
 assert(a&&b);
 const stable=s=>{const {translations,specs,attributes,...rest}=s;return {...rest,attributes:{...attributes,isSunset:false}}};
@@ -23,7 +23,7 @@ assert.equal(a.attributes.isSunset,false,'do not encourage sunset visits where a
 assert.equal(a.specs.difficulty,'moderate');
 const access=JSON.parse(read('scripts/attraction-access-copy.json'));
 const priorAccess=JSON.parse(old('scripts/attraction-access-copy.json'));
-for(const id of Object.keys(priorAccess))if(id!==ID && id!=='praia-do-jabaquara')assert.deepEqual(access[id],priorAccess[id],id+' access unchanged');
+for(const id of Object.keys(priorAccess))if(id!==ID && id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca')assert.deepEqual(access[id],priorAccess[id],id+' access unchanged');
 assert.equal(access[ID].provenance.reference,'https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-pico-do-baepi/');
 assert(access[ID].provenance.verification.includes('15401'));
 assert(access[ID].copy.includes('5h30 a 6h')&&access[ID].copy.includes('monitoria obrigatória')&&access[ID].copy.includes('Confirme'));
@@ -50,3 +50,5 @@ assert(pt.includes(esc(access[ID].copy)));
 console.log('Baepi lookout: 5 languages, verified steep 400 m approach, distinct summit hike, SEO and planner links, unchanged routing and neighbors.');
 
 require('./audit-jabaquara-editorial.cjs');
+
+require('./audit-toca-editorial.cjs');

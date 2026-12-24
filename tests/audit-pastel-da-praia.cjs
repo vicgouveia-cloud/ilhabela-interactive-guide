@@ -23,7 +23,7 @@ assert.equal(current.services.filter(s=>s.category==='food').length,69,'one food
 assert.equal(new Set(current.services.map(s=>s.id)).size,130,'no duplicate IDs');
 assert.deepEqual(stableServiceFacts(current.services.filter(s=>s.id!==ID)),stableServiceFacts(baseline.services),'original 129 services unmodified');
 assert.deepEqual(current.taxonomy,baseline.taxonomy,'taxonomy remains unchanged');
-assert.deepEqual(current.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara'),baseline.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara'),'attractions unaffected except independently audited Baepi and Jabaquara updates');
+assert.deepEqual(current.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca'),baseline.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca'),'attractions unaffected except independently audited Baepi and Jabaquara updates');
 require('./audit-mirante-baepi-editorial.cjs');
 require('./audit-jabaquara-editorial.cjs');
 const s=current.services.find(x=>x.id===ID);
@@ -51,3 +51,5 @@ assert(src.includes("const phone = service.phone ?"),'standard phone action pres
 const provenance=fs.readFileSync(path.join(ROOT,'docs/SERV-PASTEL-DA-PRAIA.md'),'utf8');
 assert(provenance.includes('5987')&&provenance.includes('Festival da Tainha'),'provenance must document identity');
 console.log('SERV-PASTEL-DA-PRAIA PASS: 130 services, 69 food, 129 originals, 5 locales, exact address, no unlicensed image.');
+
+require('./audit-toca-editorial.cjs');
