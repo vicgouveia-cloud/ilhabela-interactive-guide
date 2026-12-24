@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASE = 'f66a6fbcce8cbeb4b09400604ce7e41e274c55f2';
 const files = ['data.js', 'additional-spots.js', 'translations.js'];
-const APPROVED_EDITORIAL_IDS = new Set(['cachoeira-do-gato','cachoeira-da-friagem','cachoeira-dos-tres-tombos','cachoeira-da-laje','cachoeira-da-toca','cachoeira-do-paqueta','poco-do-furado','cachoeira-do-poco-fundo','trilha-da-agua-branca','trilha-do-bonete','pico-do-baepi','pico-de-sao-sebastiao','mirante-do-coracao','mirante-do-baepi']);
+const APPROVED_EDITORIAL_IDS = new Set(['cachoeira-do-gato','cachoeira-da-friagem','cachoeira-dos-tres-tombos','cachoeira-da-laje','cachoeira-da-toca','cachoeira-do-paqueta','poco-do-furado','cachoeira-do-poco-fundo','trilha-da-agua-branca','trilha-do-bonete','pico-do-baepi','pico-de-sao-sebastiao','mirante-do-coracao','mirante-do-baepi','praia-do-jabaquara']);
 function load(read) {
   const c = vm.createContext({ console, document: { addEventListener() {} } });
   for (const file of files) vm.runInContext(read(file), c);
@@ -49,6 +49,7 @@ require('./audit-waterfall-factual-02.cjs');
 require('./audit-trails-factual-01.cjs');
 require('./audit-peaks-lookouts-factual-01.cjs');
 require('./audit-mirante-baepi-editorial.cjs');
+require('./audit-jabaquara-editorial.cjs');
 const originalEcoTips = items => items.filter(s=>!APPROVED_EDITORIAL_IDS.has(s.id)).map(s=>[s.id,...['pt','en','es','fr','he'].map(lang=>s.translations[lang].ecoTip)]);
 assert.deepEqual(originalEcoTips(current.touristSpots),originalEcoTips(previous.touristSpots),'180 historic ecoTips preserved; eight waterfalls, three trails and two peaks/lookouts covered by dedicated audits');
 assert.equal(current.touristSpots.length, 50);

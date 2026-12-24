@@ -21,6 +21,7 @@ for(const s of spots){
   const before=execFileSync('git',['show',reference+':'+file],{cwd:ROOT,encoding:'utf8'}).replace(/\r\n/g,'\n');
   const after=fs.readFileSync(path.join(ROOT,file),'utf8').replace(/\r\n/g,'\n');
   if(s.id==='mirante-do-baepi') require('./audit-mirante-baepi-editorial.cjs');
+  else if(s.id==='praia-do-jabaquara') require('./audit-jabaquara-editorial.cjs');
   else assert.equal(metadata(after,route),metadata(before,route),s.id+' approved Portuguese HTML preserved except audited hreflang');
 }
 
