@@ -1,3 +1,4 @@
+const {normalizeAccessRecord,normalizeAccessHtml}=require('./access-copy-reference.cjs');
 // WATERFALL-FACTUAL-02: five authorized attractions, independent of PR34 facts.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -69,10 +70,10 @@ const marker='const touristSpots = ',from=baseData.indexOf(marker),to=baseData.i
 const oldVeloso=JSON.parse(baseData.slice(from+marker.length,to+1)).find(s=>s.id==='cachoeira-do-veloso');
 assert.deepEqual(raw.find(s=>s.id==='cachoeira-do-veloso'),oldVeloso,'Veloso must remain identical to main');
 for(const path of ['lugares/cachoeira-do-veloso/index.html']){
- assert.equal(require('../scripts/seo-common.cjs').metadata(read(path), '/'+(path).replace('index.html','')),require('../scripts/seo-common.cjs').metadata(execFileSync('git',['show',BASE+':'+path],{cwd:ROOT,encoding:'utf8'}), '/'+(path).replace('index.html','')),'Veloso static page must remain unchanged');
+ assert.equal(normalizeAccessHtml(require('../scripts/seo-common.cjs').metadata(read(path), '/'+(path).replace('index.html','')),'cachoeira-do-veloso'),normalizeAccessHtml(require('../scripts/seo-common.cjs').metadata(execFileSync('git',['show',BASE+':'+path],{cwd:ROOT,encoding:'utf8'}), '/'+(path).replace('index.html','')),'cachoeira-do-veloso'),'Veloso static page unchanged except reviewed access copy');
 }
 const baseAccess=JSON.parse(execFileSync('git',['show',BASE+':scripts/attraction-access-copy.json'],{cwd:ROOT,encoding:'utf8'}));
-assert.deepEqual(access['cachoeira-do-veloso'],baseAccess['cachoeira-do-veloso'],'Veloso access unchanged');
+assert.deepEqual(normalizeAccessRecord(access['cachoeira-do-veloso'],'cachoeira-do-veloso'),baseAccess['cachoeira-do-veloso'],'Veloso access unchanged');
 const paqueta=raw.find(s=>s.id==='cachoeira-do-paqueta');
 assert(paqueta.translations.pt.subtitle.includes('acidentes graves'));
 assert(paqueta.specs.structure.includes('segurança'));

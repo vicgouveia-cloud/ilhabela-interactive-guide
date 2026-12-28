@@ -1,5 +1,6 @@
 // CETESB Appendix C (Praias de Ilhabela), p.3, cross-checked 28 Dec 2026.
 // Only these four reference pins changed. Road gateways remain separate.
+const {normalizeAccessHtml}=require('./access-copy-reference.cjs');
 const beachGps={
   "praia-da-armacao": {
     "old": [
@@ -55,6 +56,7 @@ function normalizeBeachSpot(spot){
  return hasBeachGps(spot.id)?{...spot,coords:beachGps[spot.id].old}:spot;
 }
 function normalizeBeachHtml(html,id){
+ html=normalizeAccessHtml(html,id);
  if(!hasBeachGps(id))return html;
  const r=beachGps[id];
  // The generator reformats a changed page. Normalize only line breaks between tags,

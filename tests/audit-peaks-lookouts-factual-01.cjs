@@ -1,3 +1,4 @@
+const {normalizeAccessRecord,normalizeAccessHtml}=require('./access-copy-reference.cjs');
 const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 // PEAKS-LOOKOUTS-FACTUAL-01 — Two officially reviewed records; all other records and media preserved.
 const assert=require('node:assert/strict');
@@ -41,7 +42,7 @@ for(const previous of oldPrimary){
 const access=JSON.parse(read('scripts/attraction-access-copy.json'));
 const approvedAccess=JSON.parse(historical('scripts/attraction-access-copy.json'));
 assert.deepEqual(Object.keys(access),Object.keys(approvedAccess));
-for(const id of Object.keys(approvedAccess))if(!affected.includes(id)&&id!=='mirante-do-baepi'&&id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca'&&id!=='praia-do-curral')assert.deepEqual(access[id],approvedAccess[id],id+' access unexpectedly altered');
+for(const id of Object.keys(approvedAccess))if(!affected.includes(id)&&id!=='mirante-do-baepi'&&id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca'&&id!=='praia-do-curral')assert.deepEqual(normalizeAccessRecord(access[id],id),approvedAccess[id],id+' access unexpectedly altered');
 const expected={
  'pico-de-sao-sebastiao':{
   reference:'https://guiadeareasprotegidas.sp.gov.br/ap/parque-estadual-ilhabela/',
@@ -86,7 +87,7 @@ assert.equal(access['pico-de-sao-sebastiao'].provenance.pendingAccess,true);
 assert.equal(access['mirante-do-coracao'].provenance.pendingEmbarkation,true);
 const other=['mirante-do-piuva','mirante-do-morro-da-cruz','mirante-dos-barreiros','pico-do-baepi'];
 for(const id of other){
- assert.equal(require('../scripts/seo-common.cjs').metadata(read('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),require('../scripts/seo-common.cjs').metadata(historical('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),id+' static neighbor changed');
+ assert.equal(normalizeAccessHtml(require('../scripts/seo-common.cjs').metadata(read('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),id),normalizeAccessHtml(require('../scripts/seo-common.cjs').metadata(historical('lugares/'+id+'/index.html'), '/'+('lugares/'+id+'/index.html').replace('index.html','')),id),id+' static neighbor unchanged except reviewed access copy');
 }
 // EN pilot page must align with current translated data and generator rather than old summit promises.
 const en=primary.find(x=>x.id==='pico-de-sao-sebastiao').translations.en;

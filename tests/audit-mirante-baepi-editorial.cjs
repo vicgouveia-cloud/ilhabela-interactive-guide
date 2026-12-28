@@ -1,3 +1,4 @@
+const {normalizeAccessRecord,normalizeAccessHtml}=require('./access-copy-reference.cjs');
 const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -24,7 +25,7 @@ assert.equal(a.attributes.isSunset,false,'do not encourage sunset visits where a
 assert.equal(a.specs.difficulty,'moderate');
 const access=JSON.parse(read('scripts/attraction-access-copy.json'));
 const priorAccess=JSON.parse(old('scripts/attraction-access-copy.json'));
-for(const id of Object.keys(priorAccess))if(id!==ID && id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca'&&id!=='praia-do-curral')assert.deepEqual(access[id],priorAccess[id],id+' access unchanged');
+for(const id of Object.keys(priorAccess))if(id!==ID && id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca'&&id!=='praia-do-curral')assert.deepEqual(normalizeAccessRecord(access[id],id),priorAccess[id],id+' access unchanged');
 assert.equal(access[ID].provenance.reference,'https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-pico-do-baepi/');
 assert(access[ID].provenance.verification.includes('15401'));
 assert(access[ID].copy.includes('5h30 a 6h')&&access[ID].copy.includes('monitoria obrigatória')&&access[ID].copy.includes('Confirme'));
