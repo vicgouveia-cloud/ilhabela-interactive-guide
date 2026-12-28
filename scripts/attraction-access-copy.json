@@ -40,11 +40,11 @@
     }
   },
   "praia-do-curral": {
-    "copy": "Carro, ônibus urbano ou táxi pela Av. José Pacheco do Nascimento",
+    "copy": "Siga pela avenida costeira rumo ao sul, pela Av. José Pacheco do Nascimento. É possível chegar de carro, ônibus urbano (parada próxima) ou táxi. Há estacionamentos privados; confira preços e vagas, sobretudo na alta temporada.",
     "provenance": {
-      "kind": "preserved-editorial-copy",
-      "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-do-curral/index.html",
-      "verification": "not-revalidated",
+      "kind": "official-municipal-source-review",
+      "reference": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/15452/conheca-42-praias-de-ilhabela",
+      "verification": "2026-12-28: municipal tourism articles 15452 and 16549 confirm bus/private parking and beach structure; CETESB Appendix C p.3 gives mid-beach reference 23°52'0.21\"S,45°25'55.50\"W. Marker corrected, not an identified parking or road entrance; route mode unchanged.",
       "pendingEmbarkation": false,
       "pendingAccess": false
     }

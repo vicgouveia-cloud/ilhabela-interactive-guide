@@ -130,7 +130,8 @@ test('invalid coordinates are rejected at save and never leak into Maps URLs', a
     for (const url of row.urls) {
       const params = new URL(url).searchParams;
       expect(params.has('origin')).toBe(false);
-      expect(params.get('destination')).toBe('-23.8625,-45.4294');
+      // Curral's official mid-beach reference was corrected from the historical pin.
+      expect(params.get('destination')).toBe('-23.866725,-45.43208333333333');
       expect(decodeURIComponent(url)).not.toMatch(/(?:null|NaN|undefined|Infinity|origin=,)/);
     }
   }

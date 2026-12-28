@@ -775,8 +775,8 @@ const touristSpots = [
     "id": "praia-do-curral",
     "category": "praias",
     "coords": [
-      -23.8625,
-      -45.4294
+      -23.866725,
+      -45.43208333333333
     ],
     "rating": null,
     "reviews": 0,
@@ -798,113 +798,118 @@ const touristSpots = [
     },
     "specs": {
       "difficulty": "easy",
-      "distance": "0 km (beira da estrada)",
-      "duration": "Acesso direto por carro / transporte",
+      "distance": "Acesso pela avenida costeira",
+      "duration": "Acesso por carro, ônibus ou táxi",
       "elevation": "Nível do mar",
-      "access": "Carro, ônibus urbano ou táxi pela Av. José Pacheco do Nascimento",
-      "sea": "Águas calmas e límpidas com tons esmeralda, ótimo para nado e caiaque",
-      "structure": "Quiosques premium com música ao vivo, banheiros, duchas e alta gastronomia"
+      "access": "Siga pela avenida costeira rumo ao sul, pela Av. José Pacheco do Nascimento. É possível chegar de carro, ônibus urbano (parada próxima) ou táxi. Há estacionamentos privados; confira preços e vagas, sobretudo na alta temporada.",
+      "sea": "Mar geralmente tranquilo; consulte as condições de banho da CETESB e respeite a sinalização e as embarcações.",
+      "structure": "Restaurantes e quiosques, banheiros e duchas em estabelecimentos, aluguel de equipamentos náuticos e estacionamento privado próximo."
     },
     "translations": {
       "pt": {
         "title": "Praia do Curral",
-        "subtitle": "O ponto de encontro mais badalado e o pôr do sol mais famoso da ilha",
-        "description": "A praia mais famosa pelo conforto e sofisticação em Ilhabela. Combina areias douradas, mar calmo de águas mornas, excelente estrutura de quiosques e um pôr do sol inesquecível.",
+        "subtitle": "Praia movimentada no sul de Ilhabela, com restaurantes e lazer",
+        "description": "A Praia do Curral fica no sul de Ilhabela, com quiosques, restaurantes e uma ampla faixa de areia. É movimentada no verão, tem acesso por carro ou ônibus e estacionamentos privados nas proximidades.",
         "highlights": [
-          "Pôr do sol cinematográfico no canal",
-          "Beach clubs e gastronomia de alto padrão",
-          "Águas ideais para stand up paddle e nado",
-          "Capelinha histórica à beira-mar"
+          "Pôr do sol sobre o canal",
+          "Restaurantes e quiosques à beira-mar",
+          "Aluguel de equipamentos para esportes náuticos",
+          "Capela de Santa Cruz no canto da praia"
         ],
         "ecoTip": "Utilize protetor solar amigo dos corais e descarte o lixo nos pontos de coleta.",
         "specs": {
-          "distance": "0 km (beira da estrada)",
-          "duration": "Acesso direto por carro / transporte",
+          "distance": "Acesso pela avenida costeira",
+          "duration": "Acesso por carro, ônibus ou táxi",
           "elevation": "Nível do mar",
-          "access": "Carro, ônibus urbano ou táxi pela Av. José Pacheco do Nascimento",
-          "sea": "Águas calmas e límpidas com tons esmeralda, ótimo para nado e caiaque",
-          "structure": "Quiosques premium com música ao vivo, banheiros, duchas e alta gastronomia"
-        }
+          "access": "Siga pela avenida costeira rumo ao sul, pela Av. José Pacheco do Nascimento. É possível chegar de carro, ônibus urbano (parada próxima) ou táxi. Há estacionamentos privados; confira preços e vagas, sobretudo na alta temporada.",
+          "sea": "Mar geralmente tranquilo; consulte as condições de banho da CETESB e respeite a sinalização e as embarcações.",
+          "structure": "Restaurantes e quiosques, banheiros e duchas em estabelecimentos, aluguel de equipamentos náuticos e estacionamento privado próximo."
+        },
+        "seoTitle": "Praia do Curral em Ilhabela: como chegar e estacionamento"
       },
       "en": {
         "title": "Curral Beach",
-        "subtitle": "Vibrant beach clubs and legendary sunset views",
-        "description": "The most famous beach on the island for leisure and comfort. Features upscale beach lounges, gentle emerald waters, and Ilhabela most celebrated sunset scene.",
+        "subtitle": "A lively beach on Ilhabela’s south coast with restaurants and water sports",
+        "description": "Curral Beach lies on Ilhabela’s south coast, with beach kiosks, restaurants and a wide sandy shore. It gets busy in summer and is accessible by car or bus, with private parking nearby.",
         "highlights": [
-          "Spectacular sunsets over the channel",
-          "Refined beach clubs & live music",
-          "Calm waters for swimming & SUP",
-          "Charming seaside chapel"
+          "Sunsets over the channel",
+          "Beachfront restaurants and kiosks",
+          "Water sports equipment rentals",
+          "Santa Cruz Chapel at one end of the beach"
         ],
         "ecoTip": "Dispose of waste in recycling bins and use reef-safe sunscreen.",
         "specs": {
-          "distance": "0 km (roadside)",
-          "duration": "Direct access by car / transport",
+          "distance": "Access from the coastal avenue",
+          "duration": "Access by car, bus or taxi",
           "elevation": "Sea level",
-          "access": "Car, city bus or taxi via Av. José Pacheco do Nascimento",
-          "sea": "Calm, clear emerald water, great for swimming and kayaking",
-          "structure": "Premium kiosks with live music, toilets, showers and fine dining"
-        }
+          "access": "Follow the coastal avenue south along Av. José Pacheco do Nascimento. Arrive by car, city bus (nearby stop) or taxi. Private parking is available nearby; check prices and space, especially in high season.",
+          "sea": "Usually calm water; check CETESB’s bathing water conditions and follow safety signs, keeping clear of boats.",
+          "structure": "Restaurants, beach kiosks, toilets and showers at establishments, water sports equipment rentals and private parking nearby."
+        },
+        "seoTitle": "Curral Beach in Ilhabela: access and parking"
       },
       "fr": {
         "title": "Plage do Curral",
-        "subtitle": "Ambiance branchée et coucher de soleil légendaire",
-        "description": "La plage la plus animée et confortable d Ilhabela. Réputée pour ses beach clubs élégants, ses eaux calmes et son coucher de soleil somptueux.",
+        "subtitle": "Plage animée du sud d’Ilhabela, restaurants et activités nautiques",
+        "description": "La plage do Curral, au sud d’Ilhabela, offre une large bande de sable, des kiosques et des restaurants. Très fréquentée en été, elle est accessible en voiture ou en bus, avec des parkings privés à proximité.",
         "highlights": [
-          "Coucher de soleil spectaculaire",
-          "Beach clubs chics avec musique",
-          "Eaux paisibles propices au paddle",
-          "Petite chapelle historique"
+          "Couchers de soleil sur le canal",
+          "Restaurants et kiosques en bord de mer",
+          "Location de matériel nautique",
+          "Chapelle Santa Cruz à une extrémité de la plage"
         ],
         "ecoTip": "Privilégiez les contenants réutilisables sur le sable.",
         "specs": {
-          "distance": "0 km (bord de route)",
-          "duration": "Accès direct en voiture / transport",
+          "distance": "Accès depuis l’avenue côtière",
+          "duration": "Accès en voiture, bus ou taxi",
           "elevation": "Niveau de la mer",
-          "access": "Voiture, bus urbain ou taxi par Av. José Pacheco do Nascimento",
-          "sea": "Eaux calmes et limpides couleur émeraude, idéales pour nager et faire du kayak",
-          "structure": "Kiosques haut de gamme avec musique, toilettes, douches et gastronomie"
-        }
+          "access": "Suivez l’avenue côtière vers le sud, Av. José Pacheco do Nascimento. Accès en voiture, bus urbain (arrêt à proximité) ou taxi. Des parkings privés sont disponibles : vérifiez tarifs et places, surtout en haute saison.",
+          "sea": "Mer généralement calme ; consultez la qualité des eaux de baignade de la CETESB et respectez la signalisation et les zones de navigation.",
+          "structure": "Restaurants, kiosques, toilettes et douches dans les établissements, location de matériel nautique et parkings privés proches."
+        },
+        "seoTitle": "Plage do Curral à Ilhabela : accès et stationnement"
       },
       "es": {
         "title": "Playa do Curral",
-        "subtitle": "El punto de encuentro más vibrante y mejor puesta de sol",
-        "description": "La playa con mejor infraestructura de la isla. Combina chiringuitos de lujo, aguas tranquilas de color esmeralda y el atardecer más famoso del canal.",
+        "subtitle": "Una playa animada al sur de Ilhabela, con restaurantes y deportes acuáticos",
+        "description": "La playa do Curral está al sur de Ilhabela, con restaurantes, chiringuitos y una amplia zona de arena. Es muy concurrida en verano; se llega en coche o autobús y hay estacionamientos privados cerca.",
         "highlights": [
-          "Atardecer cinematográfico",
-          "Beach clubs y música en vivo",
-          "Aguas perfectas para nadar y SUP",
-          "Capilla histórica frente al mar"
+          "Atardecer sobre el canal",
+          "Restaurantes y chiringuitos frente al mar",
+          "Alquiler de equipos para deportes acuáticos",
+          "Capilla de Santa Cruz en un extremo de la playa"
         ],
         "ecoTip": "Usa los puntos de reciclaje y cuida la limpieza de la playa.",
         "specs": {
-          "distance": "0 km (junto a la carretera)",
-          "duration": "Acceso directo en coche / transporte",
+          "distance": "Acceso desde la avenida costera",
+          "duration": "Acceso en coche, autobús o taxi",
           "elevation": "Nivel del mar",
-          "access": "Coche, autobús urbano o taxi por Av. José Pacheco do Nascimento",
-          "sea": "Aguas tranquilas y claras de color esmeralda, ideales para nadar y kayak",
-          "structure": "Quioscos de alta gama con música en vivo, baños, duchas y alta gastronomía"
-        }
+          "access": "Sigue la avenida costera hacia el sur, por Av. José Pacheco do Nascimento. Se llega en coche, autobús urbano (parada cercana) o taxi. Hay estacionamientos privados; consulta precios y disponibilidad, especialmente en temporada alta.",
+          "sea": "Mar generalmente tranquilo; consulta la calidad del agua para el baño en la CETESB y respeta la señalización y las zonas de embarcaciones.",
+          "structure": "Restaurantes, chiringuitos, baños y duchas en establecimientos, alquiler de equipos náuticos y estacionamientos privados cercanos."
+        },
+        "seoTitle": "Playa do Curral en Ilhabela: cómo llegar y estacionamiento"
       },
       "he": {
         "title": "חוף קוראל (Praia do Curral)",
-        "subtitle": "החוף התוסס ביותר ושקיעות מרהיבות",
-        "description": "החוף המאורגן והפופולרי ביותר באי. מציע שילוב של מועדוני חוף יוקרתיים, מי ים צלולים ורגועים ואת מראה השקיעה המפורסם ביותר באיליאבלה.",
+        "subtitle": "חוף תוסס בדרום איליאבלה עם מסעדות ופעילויות מים",
+        "description": "חוף קוראל נמצא בדרום איליאבלה. רצועת חול רחבה, מסעדות וקיוסקים לאורך החוף מושכים מבקרים רבים בקיץ. אפשר להגיע ברכב או באוטובוס, ויש חניונים פרטיים בקרבת מקום.",
         "highlights": [
-          "שקיעות עוצרות נשימה מעל המים",
-          "ביץ׳ קלאבס ומסעדות שף",
-          "מים רגועים לשחייה וסאפ",
-          "כנסייה היסטורית על קו החוף"
+          "שקיעות מעל התעלה",
+          "מסעדות וקיוסקים לאורך החוף",
+          "השכרת ציוד לספורט ימי",
+          "קפלת סנטה קרוז בקצה החוף"
         ],
         "ecoTip": "הקפידו לזרוק אשפה לפחים ומנעו שימוש בפלסטיק חד פעמי.",
         "specs": {
-          "distance": "0 ק״מ (לצד הכביש)",
-          "duration": "גישה ישירה ברכב / תחבורה",
+          "distance": "גישה מהשדרה החופית",
+          "duration": "גישה ברכב, באוטובוס או במונית",
           "elevation": "גובה פני הים",
-          "access": "רכב, אוטובוס עירוני או מונית דרך Av. José Pacheco do Nascimento",
-          "sea": "מים רגועים וצלולים בצבע אזמרגד, מתאימים לשחייה ולקיאקים",
-          "structure": "קיוסקים יוקרתיים עם מוזיקה חיה, שירותים, מקלחות ואוכל משובח"
-        }
+          "access": "סעו דרומה לאורך השדרה החופית Av. José Pacheco do Nascimento. ניתן להגיע ברכב, באוטובוס עירוני (תחנה קרובה) או במונית. יש חניונים פרטיים; מומלץ לבדוק מחירים וזמינות, במיוחד בעונת השיא.",
+          "sea": "הים בדרך כלל רגוע; בדקו את איכות מי הרחצה באתר CETESB, כבדו שילוט ושמרו מרחק מכלי שיט.",
+          "structure": "מסעדות וקיוסקים, שירותים ומקלחות בבתי העסק, השכרת ציוד ימי וחניונים פרטיים בקרבת מקום."
+        },
+        "seoTitle": "חוף קוראל באיליאבלה: הגעה וחניה"
       }
     },
     "images": [
