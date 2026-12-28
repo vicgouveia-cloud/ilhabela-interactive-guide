@@ -18,7 +18,34 @@ const copy = {
   fr: {explore:'Explorer',heading:'Que faire à Ilhabela',details:'Détails et accès',highlights:'Points forts',access:'Accès',tips:'Voyage responsable',guide:'Ouvrir dans le guide',trip:'Ajouter à Mon Voyage',contact:'Questions et suggestions',photo:'Photo',categories:{praias:'Plages',cachoeiras:'Cascades',trilhas:'Sentiers et piscines naturelles'},intro:'Explorez Ilhabela par type d’expérience. Consultez les informations d’accès et les conditions locales avant de partir.'},
   he: {explore:'סיור',heading:'מה לעשות באיליאבלה',details:'פרטים ודרכי הגעה',highlights:'נקודות עניין',access:'דרכי הגעה',tips:'תיירות אחראית',guide:'פתיחה במדריך',trip:'הוספה לטיול שלי',contact:'שאלות והצעות',photo:'צילום',categories:{praias:'חופים',cachoeiras:'מפלים',trilhas:'מסלולים ובריכות טבעיות'},intro:'גלו את איליאבלה לפי סוג החוויה. בדקו את דרכי ההגעה ואת התנאים המקומיים לפני היציאה.'}
 };
-// The discovery hub follows the Portuguese catalog taxonomy; category and itinerary pages stay unchanged.
+// The discovery hub follows the Portuguese catalog taxonomy.
+// Beach categories have tailored copy and an entry into the existing filtered map.
+const beachCopy = {
+  "en": {
+    "heading": "Ilhabela beaches",
+    "seo": "Ilhabela beaches: map and how to get there",
+    "map": "See beaches on the map",
+    "intro": "Explore {count} beaches in Ilhabela, from the urban coast to remote beaches. Compare access information, find each beach on the interactive map and add your favorites to My Trip."
+  },
+  "es": {
+    "heading": "Playas de Ilhabela",
+    "seo": "Playas de Ilhabela: mapa y cómo llegar",
+    "map": "Ver las playas en el mapa",
+    "intro": "Explora {count} playas de Ilhabela, desde la costa urbana hasta las playas remotas. Consulta los accesos, ubícalas en el mapa interactivo y añade tus favoritas a Mi Viaje."
+  },
+  "fr": {
+    "heading": "Plages d’Ilhabela",
+    "seo": "Plages d’Ilhabela : carte et accès",
+    "map": "Voir les plages sur la carte",
+    "intro": "Découvrez {count} plages d’Ilhabela, du littoral urbain aux plages isolées. Consultez les accès, repérez-les sur la carte interactive et ajoutez vos favoris à Mon Voyage."
+  },
+  "he": {
+    "heading": "חופים באיליאבלה",
+    "seo": "חופים באיליאבלה: מפה ודרכי הגעה",
+    "map": "הצגת החופים במפה",
+    "intro": "גלו {count} חופים באיליאבלה, מחופי העיר ועד לחופים מבודדים. בדקו את דרכי ההגעה, אתרו את החופים במפה האינטראקטיבית והוסיפו את המועדפים לטיול שלי."
+  }
+};
 const discoveryGroups = ['praias','cachoeiras','trilhas','picos','mirantes','mergulho','baleias','cultura'];
 const discoveryCopy = {
   en: {
@@ -84,15 +111,16 @@ for (const lang of languages.filter(l=>l!=='pt')) {
     write(localized(lang,route),shell(lang,route,tr.seoTitle || tr.title,tr.description,body,[schema,breadcrumb(lang,route,tr.title,c.explore)]));
   }
   for (const [slug,label] of [['o-que-fazer',c.heading],...Object.entries(c.categories)]) {
-    const isDiscovery=slug==='o-que-fazer',route=`/${slug}/`;
-    const d=discoveryCopy[lang];
+    const isDiscovery=slug==='o-que-fazer',isBeach=slug==='praias',route=`/${slug}/`;
+    const d=discoveryCopy[lang],b=beachCopy[lang];
     const groups=isDiscovery?discoveryGroups.map((id,i)=>({id,label:d.groups[i],items:spots.filter(s=>s.category===id)})):[];
     const selected=isDiscovery?groups.flatMap(g=>g.items):spots.filter(s=>s.category===slug);
     if(isDiscovery&&(selected.length!==spots.length||new Set(selected.map(s=>s.id)).size!==spots.length))throw Error('Discovery grouping differs from catalog: '+lang);
-    const schema={'@context':'https://schema.org','@type':'ItemList',name:label,url:BASE+localized(lang,route),numberOfItems:selected.length,itemListElement:selected.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.translations[lang].title,url:BASE+localized(lang,`/lugares/${s.id}/`)}))};
+    const beachIntro=isBeach?b.intro.replace('{count}',String(selected.length)):'';
+    const schema={'@context':'https://schema.org','@type':'ItemList',name:isBeach?b.heading:label,url:BASE+localized(lang,route),numberOfItems:selected.length,itemListElement:selected.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.translations[lang].title,url:BASE+localized(lang,`/lugares/${s.id}/`)}))};
     const body=isDiscovery?`<h1>${esc(label)}</h1><p>${esc(d.intro)}</p><p>${esc(d.plan)} <a href="/${lang}/roteiros/2-dias/">${esc(d.itinerary)}</a>.</p><nav class="jump" aria-label="${esc(d.navigation)}">${groups.map(g=>`<a href="#${g.id}">${esc(g.label)} · ${g.items.length}</a>`).join('')}</nav>${groups.map(g=>`<section id="${g.id}" aria-labelledby="heading-${g.id}"><h2 id="heading-${g.id}">${esc(g.label)} · ${g.items.length} ${esc(d.places)}</h2>${c.categories[g.id]?`<p><a href="/${lang}/${g.id}/">${esc(d.all)}: ${esc(c.categories[g.id])}</a></p>`:''}<div class="grid">${g.items.map(s=>card(s,lang).replace('<h2>','<h3>').replace('</h2>','</h3>')).join('')}</div></section>`).join('')}`:
-      `<h1>${esc(label)}</h1><p>${c.intro}</p><nav>${Object.entries(c.categories).map(([id,text])=>`<a href="/${lang}/${id}/">${text}</a>`).join('')}</nav><div class="grid">${selected.map(s=>card(s,lang)).join('')}</div>`;
-    write(localized(lang,route),shell(lang,route,isDiscovery?d.seo:label,isDiscovery?d.intro:c.intro,body,[schema]));
+      `<h1>${esc(isBeach?b.heading:label)}</h1><p>${esc(isBeach?beachIntro:c.intro)}</p>${isBeach?`<p><a class="cta" data-analytics="open_beach_map" href="/${lang}/?view=map&amp;category=praias">${esc(b.map)}</a></p>`:''}<nav>${Object.entries(c.categories).map(([id,text])=>`<a href="/${lang}/${id}/">${text}</a>`).join('')}</nav><div class="grid">${selected.map(s=>card(s,lang)).join('')}</div>`;
+    write(localized(lang,route),shell(lang,route,isDiscovery?d.seo:isBeach?b.seo:label,isDiscovery?d.intro:isBeach?beachIntro:c.intro,body,[schema]));
   }
   for (const days of [2,3]) {
     const route='/roteiros/'+days+'-dias/';
