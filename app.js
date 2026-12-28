@@ -28,6 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const initialParams = new URLSearchParams(window.location.search);
   const initialSpotId = initialParams.get('spot');
+  // Direct entry from the beach guide: reuse the existing map and category filter.
+  if (!initialSpotId && initialParams.get('view') === 'map' && initialParams.get('category') === 'praias' && map) {
+    filterCategory('praias');
+    setViewMode('map');
+  }
   if (initialSpotId && touristSpots.some(spot => spot.id === initialSpotId)) {
     openSpotModal(initialSpotId, { updateUrl: false });
   }
@@ -46,6 +51,9 @@ const supportedLanguages = ['pt', 'en', 'fr', 'es', 'he'];
 function detectInitialLanguage() {
   const pathMatch = typeof window !== 'undefined' && window.location?.pathname?.match(/^\/(en|es|fr|he)\b/);
   if (pathMatch && supportedLanguages.includes(pathMatch[1])) return pathMatch[1];
+  // A Portuguese beach-guide link is explicit even if a different language was saved.
+  const mapEntry = new URLSearchParams(typeof window !== 'undefined' ? window.location?.search : '');
+  if (mapEntry.get('view') === 'map' && mapEntry.get('category') === 'praias' && mapEntry.get('lang') === 'pt') return 'pt';
   if (supportedLanguages.includes(currentLang)) return currentLang;
   let browserLanguages = [];
   try {
