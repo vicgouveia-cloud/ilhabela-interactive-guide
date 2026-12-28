@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 // PEAKS-LOOKOUTS-FACTUAL-01 — Two officially reviewed records; all other records and media preserved.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -24,7 +25,7 @@ for(const previous of oldPrimary){
  }
  if(previous.id==='praia-do-curral'){require('./audit-curral-editorial.cjs');continue;}
  if(previous.id==='cachoeira-da-toca'){require('./audit-toca-editorial.cjs');continue;}
- if(!affected.includes(previous.id)){assert.deepEqual(actual,previous,previous.id+' unexpectedly modified');continue;}
+ if(!affected.includes(previous.id)){assert.deepEqual(normalizeBeachSpot(actual),normalizeBeachSpot(previous),previous.id+' unexpectedly modified');continue;}
  for(const key of Object.keys(previous).filter(k=>!['specs','translations','tags','attributes'].includes(k))){
   assert.deepEqual(actual[key],previous[key],previous.id+' media/coords/routing changed: '+key);
  }
