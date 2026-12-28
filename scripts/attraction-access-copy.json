@@ -1,6 +1,6 @@
 {
   "praia-do-bonete": {
-    "copy": "Por terra, a navegação de veículo termina em Ponta da Sepituba (-23.936275064037446, -45.42730164154816); dali o acesso continua por trilha. Alternativa por barco: o ponto de embarque ainda deve ser confirmado diretamente com o operador.",
+    "copy": "Não há acesso de carro à praia. Vá até a Ponta da Sepituba e continue pela Trilha do Bonete. Também é possível chegar de barco; combine o ponto de embarque com o operador antes de sair.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-do-bonete/index.html",
@@ -10,7 +10,7 @@
     }
   },
   "baia-de-castelhanos": {
-    "copy": "Com carro comum, a navegação termina na Entrada do Parque (-23.839249751545807, -45.36002116037754) e a continuação exige 4x4. Com veículo 4x4, a rota pode seguir até Castelhanos. Alternativa por barco: o ponto de embarque ainda deve ser confirmado diretamente com o operador.",
+    "copy": "De carro comum, vá até a entrada do Parque Estadual. Para seguir até Castelhanos pela estrada, é necessário um veículo 4x4 autorizado. Se preferir ir de barco, confirme o ponto de embarque com o operador.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/baia-de-castelhanos/index.html",
@@ -30,7 +30,7 @@
     }
   },
   "praia-do-juliao": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.853583875006763, -45.41239561211879); o trecho final continua a pé ou por trilha conforme a atração. Trilha calçada e sombreada a partir da Av. José Pacheco do Nascimento",
+    "copy": "Chegue pela Av. José Pacheco do Nascimento, no sul da ilha. A partir da avenida, siga a pé pela trilha calçada e sombreada até a praia.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-do-juliao/index.html",
@@ -100,7 +100,7 @@
     }
   },
   "cachoeira-da-laje": {
-    "copy": "A navegação terrestre termina no acesso já validado em Sepituba (-23.936275064037446, -45.42730164154816). Continue a pé pela Trilha do Bonete: o Parque Estadual informa 4,6 km de ida e volta somente até a Laje. Confira o agendamento e as condições das travessias.",
+    "copy": "Vá até a Ponta da Sepituba e siga a pé pela Trilha do Bonete. Segundo o Parque Estadual, são 4,6 km de ida e volta até a Laje. Confira o agendamento e as condições das travessias antes de sair.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-bonete/",
@@ -120,7 +120,7 @@
     }
   },
   "cachoeira-do-veloso": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.876020628872798, -45.43576108900807); o trecho final continua a pé ou por trilha conforme a atração. Trilha sombreada a partir do bairro do Veloso (lado sul)",
+    "copy": "Chegue ao bairro do Veloso, no sul da ilha. O último trecho até a cachoeira é feito a pé por uma trilha sombreada.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/cachoeira-do-veloso/index.html",
@@ -130,7 +130,7 @@
     }
   },
   "cachoeira-do-paqueta": {
-    "copy": "Na região do Bexiga, a navegação terrestre termina no ponto previamente validado (-23.869517499616304, -45.423931160172216), não necessariamente na entrada da trilha. A Prefeitura alertou para risco de acidentes graves e até fatais no local, situado em área particular. Não siga além de avisos, interdições ou trechos expostos.",
+    "copy": "A cachoeira fica na região do Bexiga, em área particular. O ponto indicado no mapa não é necessariamente a entrada da trilha. A Prefeitura alertou para o risco de acidentes graves e até fatais. Respeite os avisos e interdições e não avance por trechos expostos.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/122/prefeitura-de-ilhabela-alerta-sobre-risco-ao-visitar-cachoeira-do-paqueta",
@@ -150,7 +150,7 @@
     }
   },
   "cachoeira-dos-tres-tombos": {
-    "copy": "A navegação terrestre termina no ponto de chegada já validado (-23.854116510544785, -45.405701165557744); o trecho final deve ser confirmado localmente. A entrada oficial da trilha fica no final da Alameda dos Guapuruvus, na Feiticeira. Monitoria obrigatória e agendamento online conforme o Parque Estadual.",
+    "copy": "A entrada oficial da trilha fica no final da Alameda dos Guapuruvus, na Feiticeira. Confirme o trecho final do acesso ao chegar. O Parque Estadual exige monitoria e agendamento online.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-da-cachoeira-pancada-dagua/",
@@ -170,7 +170,7 @@
     }
   },
   "trilha-da-agua-branca": {
-    "copy": "A navegação rodoviária termina no acesso previamente validado da Estrada de Castelhanos (-23.839249751545807, -45.36002116037754). Continue apenas pela trilha de visitantes; são cerca de 3,6 km ida e volta, segundo a Prefeitura. Confirme agendamento e regras do Parque antes de ir.",
+    "copy": "Chegue à entrada do Parque Estadual pela Estrada de Castelhanos e continue a pé pela trilha destinada aos visitantes. São cerca de 3,6 km de ida e volta, segundo a Prefeitura. Confirme o agendamento e as regras do Parque antes de ir.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/16722/trilhas-em-ilhabela-veja-algumas-opcoes-de-diferentes-niveis-de-dificuldade-para-conhecer",
@@ -220,7 +220,7 @@
     }
   },
   "pico-do-baepi": {
-    "copy": "O ponto rodoviário anteriormente validado (-23.802132860104887, -45.35514446231041) não substitui a entrada oficial informada pelo Parque, no final da Rua Morro da Cruz, em Itaguaçu. Monitoria obrigatória, agendamento online e horários específicos. O mirante a 400 m é diferente da subida ao pico.",
+    "copy": "A entrada oficial da trilha fica no final da Rua Morro da Cruz, em Itaguaçu. O ponto de chegada de carro no mapa não substitui a entrada oficial. A subida ao pico exige monitoria, agendamento online e respeito aos horários do Parque. O mirante a 400 m é um passeio diferente.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "https://guiadeareasprotegidas.sp.gov.br/trilha/trilha-do-pico-do-baepi/",
@@ -290,7 +290,7 @@
     }
   },
   "praia-da-feiticeira": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.84660565107699, -45.410130644310605); o trecho final continua a pé ou por trilha conforme a atração. Pequena trilha a partir da avenida",
+    "copy": "Chegue pela avenida e siga a pé por uma pequena trilha até a praia.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-da-feiticeira/index.html",
@@ -360,7 +360,7 @@
     }
   },
   "praia-do-barreiros": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.76356965576912, -45.348813572867364); o trecho final continua a pé ou por trilha conforme a atração. Acesso rodoviário próximo e trecho final a pé",
+    "copy": "É possível chegar de carro até perto da praia. O último trecho é feito a pé.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-do-barreiros/index.html",
@@ -370,7 +370,7 @@
     }
   },
   "praia-de-santa-tereza": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.771601878012316, -45.351412997079635); o trecho final continua a pé ou por trilha conforme a atração. Acesso rodoviário próximo e trecho final a pé",
+    "copy": "É possível chegar de carro até perto da praia. O último trecho é feito a pé.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-de-santa-tereza/index.html",
@@ -380,7 +380,7 @@
     }
   },
   "praia-do-pinto": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.741868315370972, -45.34807300404768); o trecho final continua a pé ou por trilha conforme a atração. Acesso rodoviário próximo e trecho final a pé",
+    "copy": "É possível chegar de carro até perto da praia. O último trecho é feito a pé.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-do-pinto/index.html",
@@ -390,7 +390,7 @@
     }
   },
   "praia-da-ponta-azeda": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.74302141213607, -45.348752682254734); o trecho final continua a pé ou por trilha conforme a atração. Acesso rodoviário próximo e trecho final a pé; também atendida pelo Aquabus",
+    "copy": "É possível chegar de carro até perto da praia e seguir a pé no trecho final. Outra opção é o Aquabus.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-da-ponta-azeda/index.html",
@@ -400,7 +400,7 @@
     }
   },
   "praia-da-pacuiba": {
-    "copy": "A navegação terrestre termina no acesso validado (-23.727308751868794, -45.31890535121027); o trecho final continua a pé ou por trilha conforme a atração. Estacionamento no extremo norte; trecho final exclusivamente a pé",
+    "copy": "Chegue ao estacionamento no extremo norte da ilha. A partir dele, o acesso à praia é exclusivamente a pé.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "bf877d6f0fa4ee393211c620ebd9439cce379dbe:lugares/praia-da-pacuiba/index.html",
@@ -450,7 +450,7 @@
     }
   },
   "poco-do-furado": {
-    "copy": "A navegação terrestre termina no acesso anteriormente validado (-23.833094685835388, -45.36101034668008). Siga a pé pelo Parque Municipal das Cachoeiras, na Água Branca: depois da primeira piscina com rampa, o caminho até o Poço do Furado continua em trilha natural não acessível pela rampa. Cerca de 570 metros ida e volta.",
+    "copy": "Vá até o Parque Municipal das Cachoeiras, na Água Branca, e continue a pé. Após a primeira piscina, que possui rampa, o caminho até o Poço do Furado segue por trilha natural, sem continuidade da rampa. São cerca de 570 metros de ida e volta.",
     "provenance": {
       "kind": "preserved-editorial-copy",
       "reference": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/16294/cachoeiras-em-ilhabela-conheca-7-opcoes-de-facil-acesso",
