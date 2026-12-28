@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -70,6 +71,7 @@ for(const original of approvedSpots.filter(s=>s.id!==ID && s.id!=='mirante-do-ba
   if(original.id==='santuario-ilha-das-cabras')
     assert.deepEqual(Array.from(actual.coords),[-23.8294,-45.39263],'approved sanctuary GPS must not revert');
   else if(original.id==='praia-do-curral') assert.deepEqual(Array.from(actual.coords),[-23.866725,-45.43208333333333],'Curral CETESB mid-beach location');
+  else if(hasBeachGps(original.id)) assert.deepEqual(Array.from(actual.coords),beachGps[original.id].approved,original.id+' official GPS');
   else assert.equal(JSON.stringify(actual.coords),JSON.stringify(original.coords),original.id+' coordinates');
 }
 for (const id of [

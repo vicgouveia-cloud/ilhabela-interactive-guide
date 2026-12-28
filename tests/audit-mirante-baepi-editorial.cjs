@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -14,7 +15,7 @@ function load(reader){
   return JSON.parse(vm.runInContext('JSON.stringify(touristSpots)',c));
 }
 const before=load(old),after=load(read);
-assert.deepEqual(after.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral'),before.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral'),'other attraction records unchanged');
+assert.deepEqual(after.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral').map(normalizeBeachSpot),before.filter(s=>s.id!==ID && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral').map(normalizeBeachSpot),'other attraction records unchanged');
 const a=after.find(s=>s.id===ID),b=before.find(s=>s.id===ID);
 assert(a&&b);
 const stable=s=>{const {translations,specs,attributes,...rest}=s;return {...rest,attributes:{...attributes,isSunset:false}}};

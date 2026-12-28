@@ -621,8 +621,8 @@ const touristSpots = [
     "id": "praia-do-juliao",
     "category": "praias",
     "coords": [
-      -23.8522,
-      -45.4181
+      -23.85429166666667,
+      -45.414072222222224
     ],
     "rating": null,
     "reviews": 0,
@@ -920,8 +920,8 @@ const touristSpots = [
     "id": "praia-da-armacao",
     "category": "praias",
     "coords": [
-      -23.7583,
-      -45.3547
+      -23.73851666666667,
+      -45.34516111111111
     ],
     "rating": null,
     "reviews": 0,
@@ -1060,8 +1060,8 @@ const touristSpots = [
     "id": "praia-do-veloso",
     "category": "praias",
     "coords": [
-      -23.8741,
-      -45.4372
+      -23.87048888888889,
+      -45.435227777777776
     ],
     "rating": null,
     "reviews": 0,
@@ -1200,8 +1200,8 @@ const touristSpots = [
     "id": "praia-da-siriuba",
     "category": "praias",
     "coords": [
-      -23.7481,
-      -45.3486
+      -23.755233333333333,
+      -45.34977222222223
     ],
     "rating": null,
     "reviews": 0,

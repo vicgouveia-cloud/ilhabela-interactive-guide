@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 // SERV-PASTEL-DA-PRAIA: exact identity and address without unlicensed images.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -23,7 +24,7 @@ assert.equal(current.services.filter(s=>s.category==='food').length,69,'one food
 assert.equal(new Set(current.services.map(s=>s.id)).size,130,'no duplicate IDs');
 assert.deepEqual(stableServiceFacts(current.services.filter(s=>s.id!==ID)),stableServiceFacts(baseline.services),'original 129 services unmodified');
 assert.deepEqual(current.taxonomy,baseline.taxonomy,'taxonomy remains unchanged');
-assert.deepEqual(current.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral'),baseline.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral'),'attractions unaffected except independently audited Baepi and Jabaquara updates');
+assert.deepEqual(current.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral').map(normalizeBeachSpot),baseline.touristSpots.filter(s=>s.id!=='mirante-do-baepi' && s.id!=='praia-do-jabaquara' && s.id!=='cachoeira-da-toca' && s.id!=='praia-do-curral').map(normalizeBeachSpot),'attractions unaffected except independently audited Baepi and Jabaquara updates');
 require('./audit-mirante-baepi-editorial.cjs');
 require('./audit-jabaquara-editorial.cjs');
 const s=current.services.find(x=>x.id===ID);

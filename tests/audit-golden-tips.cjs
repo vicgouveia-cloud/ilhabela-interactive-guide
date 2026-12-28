@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -36,7 +37,7 @@ for(const [lang,dictionary] of Object.entries(current.translations)){
 }
 const withoutSafetyEdits = item => ({
   ...item,
-  touristSpots: item.touristSpots.filter(s => !APPROVED_EDITORIAL_IDS.has(s.id) && s.id !== APPROVED_GPS_ID),
+  touristSpots: item.touristSpots.filter(s => !APPROVED_EDITORIAL_IDS.has(s.id) && s.id !== APPROVED_GPS_ID).map(normalizeBeachSpot),
   translations: Object.fromEntries(Object.entries(item.translations).map(([lang, dictionary]) => {
     const allowed = new Set([...removedBookingKeys,...introducedGuideKeys,'servicesTours','skipToMain']);
     return [lang, Object.fromEntries(Object.entries(dictionary).filter(([key])=>!allowed.has(key)))];
@@ -62,7 +63,7 @@ assert(!app.includes('bg-amber-50 border border-amber-200 space-y-1'),'Removed g
 for (const id of current.touristSpots.map(s => s.id)) {
   const file = `lugares/${id}/index.html`;
   const old = execFileSync('git', ['show', `6c48fd8:${file}`], { cwd: ROOT });
-  if (!APPROVED_EDITORIAL_IDS.has(id) && id!==APPROVED_GPS_ID) assert.equal(require('../scripts/seo-common.cjs').metadata(fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), require('../scripts/seo-common.cjs').metadata(old.toString().replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), `${id}: static page unchanged`);
+  if (!APPROVED_EDITORIAL_IDS.has(id) && id!==APPROVED_GPS_ID) assert.equal(normalizeBeachHtml(require('../scripts/seo-common.cjs').metadata(fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')),id), normalizeBeachHtml(require('../scripts/seo-common.cjs').metadata(old.toString().replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')),id), `${id}: static page unchanged`);
 }
 console.log('Golden tips OK: 180 historic ecoTips and 35 original attraction pages unchanged; one approved GPS relocation preserved; 14 editorial attractions protected by dedicated audits.');
 

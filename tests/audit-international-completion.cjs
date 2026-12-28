@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -24,7 +25,7 @@ for(const s of spots){
   else if(s.id==='praia-do-curral') require('./audit-curral-editorial.cjs');
   else if(s.id==='cachoeira-da-toca') require('./audit-toca-editorial.cjs');
   else if(s.id==='praia-do-jabaquara') require('./audit-jabaquara-editorial.cjs');
-  else assert.equal(metadata(after,route),metadata(before,route),s.id+' approved Portuguese HTML preserved except audited hreflang');
+  else assert.equal(normalizeBeachHtml(metadata(after,route),s.id),normalizeBeachHtml(metadata(before,route),s.id),s.id+' approved Portuguese HTML preserved except audited hreflang');
 }
 
 const sitemap=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');

@@ -1,10 +1,11 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),base='974ed311ecde2364156eabc1c9ed8bb481b4b579',id='cachoeira-da-toca',url='https://www.cachoeiradatoca.com/contato';
 const old=f=>execFileSync('git',['show',base+':'+f],{cwd:root,encoding:'utf8',maxBuffer:12e6}),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 function load(fn){const c=vm.createContext({console});for(const f of ['data.js','additional-spots.js','attraction-photos.js'])vm.runInContext(fn(f),c);return JSON.parse(vm.runInContext('JSON.stringify(touristSpots)',c));}
 const before=load(old),after=load(read);
 assert.equal(after.length,50);
-assert.deepEqual(after.filter(s=>s.id!==id&&s.id!=='praia-do-curral'),before.filter(s=>s.id!==id&&s.id!=='praia-do-curral'),'All other attractions identical to published baseline');
+assert.deepEqual(after.filter(s=>s.id!==id&&s.id!=='praia-do-curral').map(normalizeBeachSpot),before.filter(s=>s.id!==id&&s.id!=='praia-do-curral').map(normalizeBeachSpot),'All other attractions identical to published baseline');
 const a=after.find(s=>s.id===id),b=before.find(s=>s.id===id);
 function fixed(s){const x=structuredClone(s);for(const k of ['distance','duration','access','sea','structure'])delete x.specs[k];for(const t of Object.values(x.translations)){for(const k of ['description','highlights','ecoTip','seoTitle','visitLinkLabel'])delete t[k];for(const k of ['duration','access','sea','structure'])delete t.specs[k];}return x;}
 assert.deepEqual(fixed(a),fixed(b),'Toca photo, coordinates, routing, filters and title unchanged');

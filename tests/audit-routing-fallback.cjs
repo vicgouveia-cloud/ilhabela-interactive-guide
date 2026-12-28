@@ -1,3 +1,4 @@
+const {beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml}=require('./beach-gps-reference.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -40,9 +41,22 @@ for (const id of ids) {
         assert.deepEqual(now,{...old,coords,destination:coords},id+'/'+mode+' only reference coordinate changed');
       }
     }
+    else if(hasBeachGps(id)){
+      const old=JSON.parse(vm.runInContext(expression,previous)),now=JSON.parse(actual);
+      if(old===null)assert.equal(now,null,id+'/'+mode+' unsupported mode unchanged');
+      else{
+        const reference=beachGps[id].approved;
+        const direct=JSON.stringify(old.coords)===JSON.stringify(old.destination);
+        assert.deepEqual(now,{...old,coords:direct?reference:old.coords,destination:reference},id+'/'+mode+' only destination reference changes; gateway stays fixed');
+      }
+    }
     else assert.equal(actual, vm.runInContext(expression, previous), `${id}/${mode} changed`);
   }
   if (id==='praia-do-curral') require('./audit-curral-editorial.cjs');
+  else if(hasBeachGps(id)){
+    const expression = `JSON.stringify(touristSpots.find(s=>s.id===${JSON.stringify(id)}))`;
+    assert.deepEqual(normalizeBeachSpot(JSON.parse(vm.runInContext(expression,current))),normalizeBeachSpot(JSON.parse(vm.runInContext(expression,previous))),id+' other facts unchanged');
+  }
   else if (id !== 'trilha-da-agua-branca') {
     const expression = EDITORIAL_WATERFALL_IDS.has(id)
       ? `JSON.stringify((({id,category,image,images,coords,routing})=>({id,category,image,images,coords,routing}))(touristSpots.find(s=>s.id===${JSON.stringify(id)})))`
