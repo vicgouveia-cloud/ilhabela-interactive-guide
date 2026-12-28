@@ -9,7 +9,7 @@ for(const lang of ['en','es','fr','he'])for(const width of [390,1440]){
     await expect(page.locator('html')).toHaveAttribute('lang',lang);
     if(lang==='he')await expect(page.locator('html')).toHaveAttribute('dir','rtl');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-    await page.locator('article[data-spot="praia-do-curral"] h2 a').click();
+    await page.locator('article[data-spot="praia-do-curral"] h3 a').click();
     await expect(page).toHaveURL(new RegExp('/'+lang+'/lugares/praia-do-curral/'));
     await expect(page.locator('h1')).not.toBeEmpty();
     await page.locator('.hero').evaluate(img=>img.decode());
