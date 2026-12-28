@@ -18,6 +18,34 @@ const copy = {
   fr: {explore:'Explorer',heading:'Que faire à Ilhabela',details:'Détails et accès',highlights:'Points forts',access:'Accès',tips:'Voyage responsable',guide:'Ouvrir dans le guide',trip:'Ajouter à Mon Voyage',contact:'Questions et suggestions',photo:'Photo',categories:{praias:'Plages',cachoeiras:'Cascades',trilhas:'Sentiers et piscines naturelles'},intro:'Explorez Ilhabela par type d’expérience. Consultez les informations d’accès et les conditions locales avant de partir.'},
   he: {explore:'סיור',heading:'מה לעשות באיליאבלה',details:'פרטים ודרכי הגעה',highlights:'נקודות עניין',access:'דרכי הגעה',tips:'תיירות אחראית',guide:'פתיחה במדריך',trip:'הוספה לטיול שלי',contact:'שאלות והצעות',photo:'צילום',categories:{praias:'חופים',cachoeiras:'מפלים',trilhas:'מסלולים ובריכות טבעיות'},intro:'גלו את איליאבלה לפי סוג החוויה. בדקו את דרכי ההגעה ואת התנאים המקומיים לפני היציאה.'}
 };
+// The discovery hub follows the Portuguese catalog taxonomy; category and itinerary pages stay unchanged.
+const discoveryGroups = ['praias','cachoeiras','trilhas','picos','mirantes','mergulho','baleias','cultura'];
+const discoveryCopy = {
+  en: {
+    groups:['Beaches','Waterfalls','Trails and natural pools','Peaks','Viewpoints','Diving and shipwrecks','Whales and dolphins','Culture and history'],
+    seo:'Things to do in Ilhabela: beaches, trails and waterfalls',
+    intro:'Explore Ilhabela by experience: beaches, waterfalls, trails, viewpoints, diving and culture. Open each destination for access information and add your favorites to My Trip.',
+    plan:'Only staying two days?', itinerary:'Explore the flexible 2-day itinerary', places:'places', navigation:'Types of experience', all:'Explore more'
+  },
+  es: {
+    groups:['Playas','Cascadas','Senderos y piscinas naturales','Picos','Miradores','Buceo y naufragios','Ballenas y delfines','Cultura e historia'],
+    seo:'Qué hacer en Ilhabela: playas, senderos y cascadas',
+    intro:'Explora Ilhabela por tipo de experiencia: playas, cascadas, senderos, miradores, buceo y cultura. Consulta el acceso de cada lugar y añade tus favoritos a Mi Viaje.',
+    plan:'¿Solo tienes dos días?', itinerary:'Consulta el itinerario flexible de 2 días', places:'lugares', navigation:'Tipos de experiencia', all:'Explorar más'
+  },
+  fr: {
+    groups:['Plages','Cascades','Sentiers et piscines naturelles','Sommets','Points de vue','Plongée et épaves','Baleines et dauphins','Culture et histoire'],
+    seo:'Que faire à Ilhabela : plages, sentiers et cascades',
+    intro:'Explorez Ilhabela par type d’expérience : plages, cascades, sentiers, points de vue, plongée et culture. Consultez les accès et ajoutez vos lieux favoris à Mon Voyage.',
+    plan:'Vous ne restez que deux jours ?', itinerary:'Découvrez l’itinéraire flexible de 2 jours', places:'lieux', navigation:'Types d’expérience', all:'Explorer davantage'
+  },
+  he: {
+    groups:['חופים','מפלים','מסלולים ובריכות טבעיות','פסגות','תצפיות','צלילה וספינות טרופות','לווייתנים ודולפינים','תרבות והיסטוריה'],
+    seo:'מה לעשות באיליאבלה: חופים, מסלולים ומפלים',
+    intro:'גלו את איליאבלה לפי סוג החוויה: חופים, מפלים, מסלולים, תצפיות, צלילה ותרבות. בדקו את דרכי ההגעה לכל מקום והוסיפו את המועדפים שלכם לטיול שלי.',
+    plan:'נשארים רק יומיים?', itinerary:'גלו את המסלול הגמיש ליומיים', places:'מקומות', navigation:'סוגי חוויות', all:'לסיור נוסף'
+  }
+};
 const style = `*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#1b1c19;font:17px/1.6 system-ui,-apple-system,sans-serif}header,main,footer{max-width:1120px;margin:auto;padding:20px}header,nav,.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}header{justify-content:space-between}a,h1,h2,h3{color:#003345}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.15}.hero{width:100%;height:auto;max-height:470px;object-fit:cover;border-radius:20px}.detail{max-width:860px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}.card,article{background:white;border:1px solid #ddd8ce;border-radius:18px;overflow:hidden;margin:20px 0}.body,.card{padding:18px}article img{width:100%;height:160px;object-fit:cover}.cta{display:inline-block;padding:12px 16px;background:#003345;color:white;border-radius:12px;text-decoration:none}footer{font-size:14px}small{overflow-wrap:anywhere}button{font:inherit}ul{padding-inline-start:22px}img{max-width:100%}`;
 const analytics = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};document.addEventListener('click',function(event){const link=event.target.closest('[data-analytics]');if(link)window.va('event',{name:'SEO Entry Action',data:{action:link.dataset.analytics}});});</script><script defer src="/_vercel/insights/script.js"></script><script defer src="/bottom-nav.js?v=2"></script>`;
 function write(route,html) { const file=path.join(ROOT,route,'index.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html.replace(/^[ \t]+$/gm,'')); }
@@ -56,10 +84,15 @@ for (const lang of languages.filter(l=>l!=='pt')) {
     write(localized(lang,route),shell(lang,route,tr.seoTitle || tr.title,tr.description,body,[schema,breadcrumb(lang,route,tr.title,c.explore)]));
   }
   for (const [slug,label] of [['o-que-fazer',c.heading],...Object.entries(c.categories)]) {
-    const selected=slug==='o-que-fazer'?spots:spots.filter(s=>s.category===slug),route=`/${slug}/`;
+    const isDiscovery=slug==='o-que-fazer',route=`/${slug}/`;
+    const d=discoveryCopy[lang];
+    const groups=isDiscovery?discoveryGroups.map((id,i)=>({id,label:d.groups[i],items:spots.filter(s=>s.category===id)})):[];
+    const selected=isDiscovery?groups.flatMap(g=>g.items):spots.filter(s=>s.category===slug);
+    if(isDiscovery&&(selected.length!==spots.length||new Set(selected.map(s=>s.id)).size!==spots.length))throw Error('Discovery grouping differs from catalog: '+lang);
     const schema={'@context':'https://schema.org','@type':'ItemList',name:label,url:BASE+localized(lang,route),numberOfItems:selected.length,itemListElement:selected.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.translations[lang].title,url:BASE+localized(lang,`/lugares/${s.id}/`)}))};
-    const body=`<h1>${esc(label)}</h1><p>${c.intro}</p><nav>${Object.entries(c.categories).map(([id,text])=>`<a href="/${lang}/${id}/">${text}</a>`).join('')}</nav><div class="grid">${selected.map(s=>card(s,lang)).join('')}</div>`;
-    write(localized(lang,route),shell(lang,route,label,c.intro,body,[schema]));
+    const body=isDiscovery?`<h1>${esc(label)}</h1><p>${esc(d.intro)}</p><p>${esc(d.plan)} <a href="/${lang}/roteiros/2-dias/">${esc(d.itinerary)}</a>.</p><nav class="jump" aria-label="${esc(d.navigation)}">${groups.map(g=>`<a href="#${g.id}">${esc(g.label)} · ${g.items.length}</a>`).join('')}</nav>${groups.map(g=>`<section id="${g.id}" aria-labelledby="heading-${g.id}"><h2 id="heading-${g.id}">${esc(g.label)} · ${g.items.length} ${esc(d.places)}</h2>${c.categories[g.id]?`<p><a href="/${lang}/${g.id}/">${esc(d.all)}: ${esc(c.categories[g.id])}</a></p>`:''}<div class="grid">${g.items.map(s=>card(s,lang).replace('<h2>','<h3>').replace('</h2>','</h3>')).join('')}</div></section>`).join('')}`:
+      `<h1>${esc(label)}</h1><p>${c.intro}</p><nav>${Object.entries(c.categories).map(([id,text])=>`<a href="/${lang}/${id}/">${text}</a>`).join('')}</nav><div class="grid">${selected.map(s=>card(s,lang)).join('')}</div>`;
+    write(localized(lang,route),shell(lang,route,isDiscovery?d.seo:label,isDiscovery?d.intro:c.intro,body,[schema]));
   }
   for (const days of [2,3]) {
     const route='/roteiros/'+days+'-dias/';
