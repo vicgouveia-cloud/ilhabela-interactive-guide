@@ -32,9 +32,18 @@ for (const id of ids) {
     }
     else if(id==='santuario-ilha-das-cabras')
       assert.equal(actual,vm.runInContext(expression,sanctuaryBaseline),id+'/'+mode+' approved GPS routing changed');
+    else if(id==='praia-do-curral') {
+      const old=JSON.parse(vm.runInContext(expression,previous)),now=JSON.parse(actual);
+      if(old===null)assert.equal(now,null,id+'/'+mode+' unsupported mode unchanged');
+      else {
+        const coords=[-23.866725,-45.43208333333333];
+        assert.deepEqual(now,{...old,coords,destination:coords},id+'/'+mode+' only reference coordinate changed');
+      }
+    }
     else assert.equal(actual, vm.runInContext(expression, previous), `${id}/${mode} changed`);
   }
-  if (id !== 'trilha-da-agua-branca') {
+  if (id==='praia-do-curral') require('./audit-curral-editorial.cjs');
+  else if (id !== 'trilha-da-agua-branca') {
     const expression = EDITORIAL_WATERFALL_IDS.has(id)
       ? `JSON.stringify((({id,category,image,images,coords,routing})=>({id,category,image,images,coords,routing}))(touristSpots.find(s=>s.id===${JSON.stringify(id)})))`
       : `JSON.stringify(touristSpots.find(s => s.id === ${JSON.stringify(id)}))`;
