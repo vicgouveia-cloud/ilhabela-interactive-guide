@@ -34,9 +34,11 @@ for (const [category, label, intro] of categories) {
     assert(card.includes(`data-analytics="add_trip" href="/?spot=${encodeURIComponent(spot.id)}&amp;add=trip"`));
     assert(card.includes('+ Minha Viagem'));
   }
-  const title = `${label} em Ilhabela | Ilhabela Trip`;
-  const description = `${label} em Ilhabela: ${selected.length} lugares do catálogo do Ilhabela Trip. ${intro}`;
+  const isBeach = category === 'praias';
+  const title = isBeach ? 'Praias em Ilhabela: mapa e como chegar | Ilhabela Trip' : `${label} em Ilhabela | Ilhabela Trip`;
+  const description = isBeach ? `Conheça ${selected.length} praias de Ilhabela, do litoral urbano às praias remotas. Confira como chegar, veja cada praia no mapa interativo e organize sua viagem.` : `${label} em Ilhabela: ${selected.length} lugares do catálogo do Ilhabela Trip. ${intro}`;
   for (const needle of [`<title>${esc(title)}</title>`, `<meta name="description" content="${esc(description)}">`, `<link rel="canonical" href="${BASE}/${category}/">`, `<h1>${esc(label)} em Ilhabela</h1>`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(description)}">`, `<meta property="og:url" content="${BASE}/${category}/">`, '<meta property="og:type" content="website">']) assert(html.includes(needle), `${category}: missing ${needle}`);
+  if(isBeach) assert(html.includes('data-analytics="open_beach_map" href="/?view=map&amp;category=praias&amp;lang=pt"'));
   assert(!/melhor(?:es)?|ranking/i.test(html), `${category}: ranking language`);
   const categoryAnalytics = html.replace(/\r\n/g, '\n').match(/<script>\nwindow\.va=[\s\S]*?<\/script><script defer src="\/_vercel\/insights\/script\.js"><\/script>/)?.[0];
   assert(categoryAnalytics, `${category}: analytics snippet present`);
