@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const BASE = 'f66a6fbcce8cbeb4b09400604ce7e41e274c55f2';
 const files = ['data.js', 'additional-spots.js', 'translations.js'];
-const APPROVED_EDITORIAL_IDS = new Set(['cachoeira-do-gato','cachoeira-da-friagem','cachoeira-dos-tres-tombos','cachoeira-da-laje','cachoeira-da-toca','cachoeira-do-paqueta','poco-do-furado','cachoeira-do-poco-fundo','trilha-da-agua-branca','trilha-do-bonete','pico-do-baepi','pico-de-sao-sebastiao','mirante-do-coracao','mirante-do-baepi','praia-do-jabaquara']);
+const APPROVED_EDITORIAL_IDS = new Set(['cachoeira-do-gato','cachoeira-da-friagem','cachoeira-dos-tres-tombos','cachoeira-da-laje','cachoeira-da-toca','cachoeira-do-paqueta','poco-do-furado','cachoeira-do-poco-fundo','trilha-da-agua-branca','trilha-do-bonete','pico-do-baepi','pico-de-sao-sebastiao','mirante-do-coracao','mirante-do-baepi','praia-do-jabaquara','praia-do-curral']);
 function load(read) {
   const c = vm.createContext({ console, document: { addEventListener() {} } });
   for (const file of files) vm.runInContext(read(file), c);
@@ -65,3 +65,5 @@ for (const id of current.touristSpots.map(s => s.id)) {
   if (!APPROVED_EDITORIAL_IDS.has(id) && id!==APPROVED_GPS_ID) assert.equal(require('../scripts/seo-common.cjs').metadata(fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), require('../scripts/seo-common.cjs').metadata(old.toString().replace(/\r\n/g, '\n'), '/'+file.replace('index.html','')), `${id}: static page unchanged`);
 }
 console.log('Golden tips OK: 180 historic ecoTips and 35 original attraction pages unchanged; one approved GPS relocation preserved; 14 editorial attractions protected by dedicated audits.');
+
+require('./audit-curral-editorial.cjs');
