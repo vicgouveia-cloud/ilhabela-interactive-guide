@@ -22,6 +22,7 @@ for(const previous of oldPrimary){
   assert.deepEqual(actual.coords,[-23.8294,-45.39263],'approved islet GPS must remain stable');
   continue;
  }
+ if(previous.id==='praia-do-curral'){require('./audit-curral-editorial.cjs');continue;}
  if(previous.id==='cachoeira-da-toca'){require('./audit-toca-editorial.cjs');continue;}
  if(!affected.includes(previous.id)){assert.deepEqual(actual,previous,previous.id+' unexpectedly modified');continue;}
  for(const key of Object.keys(previous).filter(k=>!['specs','translations','tags','attributes'].includes(k))){
@@ -39,7 +40,7 @@ for(const previous of oldPrimary){
 const access=JSON.parse(read('scripts/attraction-access-copy.json'));
 const approvedAccess=JSON.parse(historical('scripts/attraction-access-copy.json'));
 assert.deepEqual(Object.keys(access),Object.keys(approvedAccess));
-for(const id of Object.keys(approvedAccess))if(!affected.includes(id)&&id!=='mirante-do-baepi'&&id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca')assert.deepEqual(access[id],approvedAccess[id],id+' access unexpectedly altered');
+for(const id of Object.keys(approvedAccess))if(!affected.includes(id)&&id!=='mirante-do-baepi'&&id!=='praia-do-jabaquara'&&id!=='cachoeira-da-toca'&&id!=='praia-do-curral')assert.deepEqual(access[id],approvedAccess[id],id+' access unexpectedly altered');
 const expected={
  'pico-de-sao-sebastiao':{
   reference:'https://guiadeareasprotegidas.sp.gov.br/ap/parque-estadual-ilhabela/',
