@@ -57,8 +57,9 @@ function normalizeBeachSpot(spot){
 function normalizeBeachHtml(html,id){
  if(!hasBeachGps(id))return html;
  const r=beachGps[id];
- // Preserve every other byte of the historical page comparison.
+ // The generator reformats a changed page. Normalize only line breaks between tags,
+ // then compare all content, attributes and scripts after restoring the historical geo.
  return html.replace('"latitude":'+r.approved[0]+',"longitude":'+r.approved[1],
-  '"latitude":'+r.old[0]+',"longitude":'+r.old[1]);
+  '"latitude":'+r.old[0]+',"longitude":'+r.old[1]).replace(/>[ \t]*\r?\n[ \t]*</g,'><').trim();
 }
 module.exports={beachGps,hasBeachGps,normalizeBeachSpot,normalizeBeachHtml};
