@@ -403,9 +403,10 @@
     grid.innerHTML = rows.map(({ service, distance }) => {
       const tr = getServiceTranslation(service);
       const feeCopy = service.id === ilhabelaFerryFee.serviceId ? ilhabelaFerryFee.copy[currentLang] : null;
-      const feeInfo = feeCopy
+      const equipmentCopy = service.id === ilhabelaBeachEquipmentNotice.serviceId ? ilhabelaBeachEquipmentNotice.copy[currentLang] : null;
+      const feeInfo = (feeCopy
         ? `<p data-ferry-fee class="text-xs text-on-surface-variant leading-relaxed"><strong class="text-primary">${feeCopy[0]}:</strong> ${feeCopy[1]} <a class="text-primary underline" href="${ilhabelaFerryFee.url}">${feeCopy[2]}</a></p>`
-        : '';
+        : '') + (equipmentCopy ? `<p data-beach-equipment-note class="text-xs text-on-surface-variant leading-relaxed">${equipmentCopy[0]} <a class="text-primary underline" href="${ilhabelaBeachEquipmentNotice.url}">${equipmentCopy[1]}</a></p>` : '');
       const activityLabels = {
         'car-rental': { pt: 'Aluguel de carro', en: 'Car rental', fr: 'Location de voiture', es: 'Alquiler de auto', he: 'השכרת רכב' },
         'motorcycle-rental': { pt: 'Aluguel de motos', en: 'Motorcycle rental', fr: 'Location de motos', es: 'Alquiler de motos', he: 'השכרת אופנועים' },
