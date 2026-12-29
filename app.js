@@ -928,6 +928,13 @@ function openSpotModal(spotId, options = {}) {
       <a class="text-sm font-bold text-primary underline" href="${seasonalEvent.url}">${seasonalCopy[1]}</a>
     </section>` : ''}
 
+    ${ilhabelaVisitorNotices.filter(n=>n.spots.includes(spot.id)&&(!n.expiresAt||Date.now()<Date.parse(n.expiresAt))).map(n=>{
+      const c=n.copy[currentLang];
+      return `<section data-visitor-notice="${n.id}" class="p-4 rounded-2xl bg-surface-container/80 border border-black/5 space-y-2">
+        <h4 class="font-bold text-primary">${c[0]}</h4><p class="text-sm text-on-surface-variant">${c[1]}</p>
+        <a class="text-sm font-bold text-primary underline" href="${n.url}">${c[2]}</a></section>`;
+    }).join('')}
+
     <!-- TECHNICAL SPECS GRID -->
     <div class="p-5 rounded-2xl bg-surface-container/80 border border-black/5 space-y-3">
       <h4 class="text-xs font-bold text-primary uppercase tracking-wider">${t('technicalSpecs')}</h4>

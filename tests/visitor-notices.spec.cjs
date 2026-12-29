@@ -1,0 +1,42 @@
+const {test,expect}=require('@playwright/test');
+const path=require('node:path');
+const rootPublic=process.env.TEST_SITE_DIR&&path.resolve(process.env.TEST_SITE_DIR)===path.resolve(__dirname,'../public');
+const exported=(process.env.PREVIEW_URL||rootPublic?'':'/public');
+const prefix=lang=>lang==='pt'?'':'/'+lang;
+const marker=id=>'[data-visitor-notice="'+id+'"]';
+for(const lang of ['pt','en','es','fr','he'])for(const width of [390,1280]){
+  test('Official visitor notices '+lang+' '+width,async({page})=>{
+    await page.setViewportSize({width,height:844});
+    await page.clock.setFixedTime(new Date('2026-12-31T21:00:00-03:00'));
+    const p=prefix(lang);
+    await page.goto(exported+p+'/praias/');
+    await expect(page.locator(marker('beach-rules'))).toBeVisible();
+    await expect(page.locator(marker('beach-rules')+' a')).toHaveAttribute('href',/18838/);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
+    await page.goto(exported+p+'/lugares/santuario-ilha-das-cabras/');
+    await expect(page.locator(marker('cabras-rules'))).toBeVisible();
+    await expect(page.locator(marker('cabras-rules')+' a')).toHaveAttribute('href',/18838/);
+    await page.goto(exported+p+'/o-que-fazer/');
+    await expect(page.locator(marker('reveillon')+' li')).toHaveCount(4);
+    await expect(page.locator(marker('reveillon'))).toBeVisible();
+    await expect(page.locator(marker('reveillon'))).toContainText('Whash Rock');
+    await page.clock.setFixedTime(new Date('2027-01-01T05:00:00-03:00'));
+    await page.reload();
+    await expect(page.locator(marker('reveillon'))).toBeHidden();
+    await page.clock.setFixedTime(new Date('2026-12-31T12:00:00-03:00'));
+    await page.goto(exported+p+'/lugares/fazenda-engenho-dagua/');
+    await expect(page.locator(marker('culture-farm'))).toBeVisible();
+    await expect(page.locator('[data-seasonal-visit]')).toBeVisible();
+    await page.goto(exported+p+'/lugares/centro-historico-vila/');
+    await expect(page.locator(marker('culture-vila'))).toBeVisible();
+    await page.clock.setFixedTime(new Date('2027-01-02T00:00:00-03:00'));
+    await page.reload();await expect(page.locator(marker('culture-vila'))).toBeHidden();
+    await page.goto(p+'/?spot=santuario-ilha-das-cabras');
+    await expect(page.locator('#spot-modal '+marker('cabras-rules'))).toBeVisible();
+    await page.goto(p+'/servicos/');
+    await page.locator('#services-category-select').selectOption('essentials');
+    const bl3=page.locator('article').filter({has:page.locator('h2',{hasText:'BL3 Armação — Aluguel de Equipamentos'})});
+    await expect(bl3.locator('[data-beach-equipment-note]')).toBeVisible();
+    await expect(bl3.locator('[data-beach-equipment-note] a')).toHaveAttribute('href',/18838/);
+  });
+}

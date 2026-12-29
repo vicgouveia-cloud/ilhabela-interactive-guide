@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const visitorNotices=require('../scripts/visitor-notices.cjs');
 const notice = require('../scripts/vila-parking-notice.cjs');
 const south = require('../scripts/south-parking-notice.cjs');
 
@@ -39,7 +40,7 @@ for (const lang of ['pt', 'en', 'es', 'fr', 'he']) {
   assert.match(copy, /2026.*2027.*4/);
   const accessSection = [...html.matchAll(/<section class="card">[\s\S]*?<\/section>/g)][1];
   assert(accessSection?.[0].includes(copy), lang + ': notice must appear in the access section');
-  assert.equal(html.replace(copy, ''), before, lang + ': all other attraction content is preserved');
+  assert.equal(html.replace(copy, '').replace(visitorNotices.forRoute('/'+file.replace('index.html','')),''), before, lang + ': all other attraction content is preserved');
   for (const days of [2, 3]) {
     const prefix = lang === 'pt' ? '' : lang + '/';
     const itinerary = prefix + 'roteiros/' + days + '-dias/index.html';

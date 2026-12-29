@@ -3,6 +3,7 @@ const path=require('node:path');
 const vilaParkingNotice=require('./vila-parking-notice.cjs');
 const southParking=require('./south-parking-notice.cjs');
 const seasonalVisit=require('./seasonal-visit.cjs');
+const visitorNotices=require('./visitor-notices.cjs');
 const vilaId='centro-historico-vila';
 const parkingNotice=(id,lang)=>vilaParkingNotice(id,lang)||southParking.notice(id,lang);
 const ROOT=path.resolve(__dirname,'..');
@@ -52,6 +53,14 @@ for(const route of routes){
     fs.writeFileSync(target,html.slice(0,index)+parkingNotice(attraction[2],attraction[1]||'pt')+html.slice(index));
   } else {
     fs.copyFileSync(input,target);
+  }
+  const notice=visitorNotices.forRoute(route);
+  if(notice) {
+    const html=fs.readFileSync(target,'utf8');
+    const intro=html.match(/<h1[^>]*>[^<]*<\/h1>\s*<p[^>]*>[\s\S]*?<\/p>/);
+    if(!intro)throw Error('Missing visitor notice anchor: '+route);
+    const index=intro.index+intro[0].length;
+    fs.writeFileSync(target,html.slice(0,index)+notice+html.slice(index));
   }
 }
 for(const file of fs.readdirSync(ROOT).filter(f=>/\.(js|css)$/.test(f)))fs.copyFileSync(path.join(ROOT,file),path.join(OUT,file));

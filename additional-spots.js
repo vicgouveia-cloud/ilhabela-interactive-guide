@@ -4693,3 +4693,235 @@ const ilhabelaFerryFee = {
     ]
   }
 };
+
+// Official visitor guidance (not catalog records or opening-hour fields).
+const ilhabelaVisitorNotices = [
+  {
+    "id": "beach-rules",
+    "pages": [
+      "/praias/"
+    ],
+    "spots": [],
+    "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18838/prefeitura-de-ilhabela-atualiza-regras-para-comercio-ambulante-e-exploracao-comercial-nas-praias-durante-a-temporada",
+    "copy": {
+      "pt": [
+        "Equipamentos de praia",
+        "Na areia e em outras áreas públicas, o aluguel comercial de cadeiras, mini mesas e guarda-sóis é reservado a ambulantes pessoa física licenciados, com montagem sob demanda. Em locação feita em estabelecimento privado, retire, transporte, monte e recolha por conta própria, sem apoio da empresa em espaço público. Quiosques autorizados seguem regras próprias. Equipamento particular sem vínculo comercial e guarda-sóis individuais ou familiares são permitidos; tendas e gazebos exigem autorização excepcional. Equipamentos náuticos não motorizados: procure prestadores autorizados.",
+        "Regras da Prefeitura (Decreto 12.243/2026)"
+      ],
+      "en": [
+        "Beach equipment",
+        "Commercial rental of chairs, small tables and umbrellas in public areas is restricted to licensed individual vendors, with setup on request. For rentals from private premises, collect, carry, set up and return equipment yourself, without business assistance in public spaces. Authorized kiosks follow separate rules. Personal non-commercial equipment and individual or family umbrellas are allowed; tents and gazebos require exceptional permission. Use authorized providers for non-motorized water equipment.",
+        "Municipal rules (Decree 12.243/2026)"
+      ],
+      "es": [
+        "Equipos de playa",
+        "En espacios públicos, el alquiler comercial de sillas, mesas pequeñas y sombrillas se limita a vendedores ambulantes individuales autorizados, con montaje a petición. Si alquilas en un local privado, retira, transporta, monta y recoge el equipo sin apoyo de la empresa en espacios públicos. Los quioscos autorizados tienen reglas propias. Se permiten equipos particulares sin vínculo comercial y sombrillas individuales o familiares; las carpas requieren autorización excepcional. Usa proveedores autorizados para equipos náuticos no motorizados.",
+        "Normas municipales (Decreto 12.243/2026)"
+      ],
+      "fr": [
+        "Équipements de plage",
+        "Dans les espaces publics, la location commerciale de chaises, petites tables et parasols est réservée aux vendeurs individuels titulaires d’une licence, avec installation sur demande. En cas de location dans un établissement privé, retirez, transportez, installez et rapportez le matériel vous-même, sans assistance de l’entreprise dans l’espace public. Les kiosques autorisés suivent leurs propres règles. Le matériel personnel non commercial et les parasols individuels ou familiaux sont permis ; les tentes nécessitent une autorisation exceptionnelle. Choisissez des prestataires autorisés pour les équipements nautiques non motorisés.",
+        "Règles municipales (décret 12.243/2026)"
+      ],
+      "he": [
+        "ציוד חוף",
+        "השכרה מסחרית של כיסאות, שולחנות קטנים ושמשיות בשטח ציבורי מותרת רק לרוכלים יחידים בעלי רישיון, בהקמה לפי דרישה. בהשכרה מבית עסק פרטי, יש לאסוף, להוביל, להציב ולפנות את הציוד בעצמכם, ללא סיוע העסק בשטח הציבורי. קיוסקים מורשים כפופים לכללים משלהם. ציוד אישי ללא קשר מסחרי ושמשיות אישיות או משפחתיות מותרים; אוהלים וגזיבו דורשים אישור חריג. לציוד ימי לא ממונע יש לפנות לספקים מורשים.",
+        "כללי העירייה (צו 12.243/2026)"
+      ]
+    }
+  },
+  {
+    "id": "cabras-rules",
+    "pages": [],
+    "spots": [
+      "santuario-ilha-das-cabras"
+    ],
+    "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18838/prefeitura-de-ilhabela-atualiza-regras-para-comercio-ambulante-e-exploracao-comercial-nas-praias-durante-a-temporada",
+    "copy": {
+      "pt": [
+        "Praia da Ilha das Cabras (Pedras Miúdas)",
+        "É vedada a locação comercial de cadeiras, mini mesas e guarda-sóis na areia e áreas públicas adjacentes, inclusive entrega/montagem/recolhimento vinculados à locação. Equipamentos particulares sem vínculo comercial e guarda-sóis individuais ou familiares são permitidos; tendas e gazebos só com autorização excepcional.",
+        "Regras da Prefeitura"
+      ],
+      "en": [
+        "Ilha das Cabras beach (Pedras Miúdas)",
+        "Commercial chair, small-table and umbrella rental is prohibited on the beach and adjacent public areas, including delivery, setup and collection linked to rental. Personal non-commercial equipment and individual or family umbrellas are allowed; tents and gazebos require exceptional permission.",
+        "Municipal rules"
+      ],
+      "es": [
+        "Playa Ilha das Cabras (Pedras Miúdas)",
+        "No se permite el alquiler comercial de sillas, mesas pequeñas y sombrillas en la arena ni en espacios públicos adyacentes, incluida su entrega, montaje y recogida. Se permiten equipos particulares sin vínculo comercial y sombrillas individuales o familiares; las carpas requieren autorización excepcional.",
+        "Normas municipales"
+      ],
+      "fr": [
+        "Plage Ilha das Cabras (Pedras Miúdas)",
+        "La location commerciale de chaises, petites tables et parasols est interdite sur le sable et dans les espaces publics adjacents, y compris la livraison, l’installation et le retrait liés à la location. Le matériel personnel non commercial et les parasols individuels ou familiaux sont permis ; les tentes nécessitent une autorisation exceptionnelle.",
+        "Règles municipales"
+      ],
+      "he": [
+        "חוף Ilha das Cabras (Pedras Miúdas)",
+        "השכרה מסחרית של כיסאות, שולחנות קטנים ושמשיות אסורה בחול ובשטחים הציבוריים הסמוכים, כולל אספקה, הצבה ואיסוף הקשורים להשכרה. מותר ציוד אישי ללא קשר מסחרי ושמשיות אישיות או משפחתיות; אוהלים וגזיבו דורשים אישור חריג.",
+        "כללי העירייה"
+      ]
+    }
+  },
+  {
+    "id": "reveillon",
+    "pages": [
+      "/o-que-fazer/"
+    ],
+    "spots": [],
+    "expiresAt": "2027-01-01T05:00:00-03:00",
+    "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18840/ilhabela-recebe-2027-com-12-atracoes-musicais-em-quatro-pontos-da-cidade",
+    "agenda": "https://www.ilhabela.sp.gov.br/portal/agenda/0/4/18752/programacao-de-reveillon",
+    "lineup": [
+      [
+        "Praia Grande",
+        "DJ Lump; Whash Rock; Projeto Brazuca"
+      ],
+      [
+        "Portinho",
+        "DJ Júlio; Felipe Blu; Jonas Coronado"
+      ],
+      [
+        "Perequê",
+        "DJ Alex; Banda Captadores; Pronúncia no Olhar"
+      ],
+      [
+        "Vila (Centro Histórico)",
+        "DJ Japs; Resenha do Alex; Marcelo Totó"
+      ]
+    ],
+    "copy": {
+      "pt": [
+        "Réveillon 2027",
+        "31/12, das 20h até 05h de 01/01 (horário local). São 12 atrações em quatro pontos; à meia-noite, fogos sem estampido, previstos para 10 a 15 minutos. Não significa ausência de ruído.",
+        "Programação oficial",
+        "Agenda oficial"
+      ],
+      "en": [
+        "New Year’s Eve 2027",
+        "31 December, 20:00 to 1 January, 05:00 (local time). Twelve musical acts at four locations; fireworks without explosive bangs at midnight, expected to last 10–15 minutes. This does not mean noise-free.",
+        "Official programme",
+        "Official calendar"
+      ],
+      "es": [
+        "Nochevieja 2027",
+        "31 de diciembre, de 20:00 a 05:00 del 1 de enero (hora local). Doce actuaciones en cuatro puntos; fuegos artificiales sin estampido a medianoche, previstos durante 10–15 minutos. No significa ausencia de ruido.",
+        "Programación oficial",
+        "Agenda oficial"
+      ],
+      "fr": [
+        "Réveillon 2027",
+        "31 décembre, de 20 h à 5 h le 1er janvier (heure locale). Douze artistes en quatre lieux ; feux d’artifice sans détonations à minuit, prévus pour 10 à 15 minutes. Cela ne signifie pas une absence de bruit.",
+        "Programme officiel",
+        "Agenda officiel"
+      ],
+      "he": [
+        "ערב השנה החדשה 2027",
+        "31 בדצמבר מ־20:00 עד 05:00 ב־1 בינואר (שעון מקומי). 12 מופעים מוזיקליים בארבעה מוקדים; בחצות זיקוקים ללא קולות נפץ, למשך כ־10–15 דקות. אין פירוש הדבר שלא יהיה רעש.",
+        "התוכנית הרשמית",
+        "לוח האירועים הרשמי"
+      ]
+    }
+  },
+  {
+    "id": "culture-farm",
+    "pages": [],
+    "spots": [
+      "fazenda-engenho-dagua"
+    ],
+    "expiresAt": "2027-01-02T00:00:00-03:00",
+    "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18829/espacos-culturais-de-ilhabela-tem-horarios-especiais-de-funcionamento-durante-as-festas-de-fim-de-ano",
+    "copy": {
+      "pt": [
+        "Horário de fim de ano",
+        "31/12: visitação diurna das 8h às 18h; não há Natal Luz à noite. 01/01: horário habitual das 8h às 23h.",
+        "Horários oficiais"
+      ],
+      "en": [
+        "Holiday opening hours",
+        "31 December: daytime visits 08:00–18:00; no Natal Luz that evening. 1 January: usual hours 08:00–23:00.",
+        "Official hours"
+      ],
+      "es": [
+        "Horario festivo",
+        "31 de diciembre: visitas de 8:00 a 18:00; no hay Natal Luz por la noche. 1 de enero: horario habitual de 8:00 a 23:00.",
+        "Horarios oficiales"
+      ],
+      "fr": [
+        "Horaires de fêtes",
+        "31 décembre : visites de 8 h à 18 h ; pas de Natal Luz le soir. 1er janvier : horaires habituels de 8 h à 23 h.",
+        "Horaires officiels"
+      ],
+      "he": [
+        "שעות פתיחה בחג",
+        "31 בדצמבר: ביקור בשעות 08:00–18:00; אין Natal Luz בערב. 1 בינואר: שעות רגילות 08:00–23:00.",
+        "שעות רשמיות"
+      ]
+    }
+  },
+  {
+    "id": "culture-vila",
+    "pages": [],
+    "spots": [
+      "centro-historico-vila"
+    ],
+    "expiresAt": "2027-01-02T00:00:00-03:00",
+    "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18829/espacos-culturais-de-ilhabela-tem-horarios-especiais-de-funcionamento-durante-as-festas-de-fim-de-ano",
+    "copy": {
+      "pt": [
+        "Museu Náutico no fim de ano",
+        "31/12, das 8h às 18h; 01/01, horário habitual das 8h às 22h.",
+        "Horários oficiais"
+      ],
+      "en": [
+        "Museu Náutico holiday hours",
+        "31 December, 08:00–18:00; 1 January, usual hours 08:00–22:00.",
+        "Official hours"
+      ],
+      "es": [
+        "Horario festivo del Museu Náutico",
+        "31 de diciembre, de 8:00 a 18:00; 1 de enero, horario habitual de 8:00 a 22:00.",
+        "Horarios oficiales"
+      ],
+      "fr": [
+        "Horaires de fêtes du Museu Náutico",
+        "31 décembre : 8 h–18 h ; 1er janvier : horaires habituels 8 h–22 h.",
+        "Horaires officiels"
+      ],
+      "he": [
+        "שעות החג של Museu Náutico",
+        "31 בדצמבר: 08:00–18:00; 1 בינואר: שעות רגילות 08:00–22:00.",
+        "שעות רשמיות"
+      ]
+    }
+  }
+];
+const ilhabelaBeachEquipmentNotice = {
+  "serviceId": "bl3-armacao-rental",
+  "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18838/prefeitura-de-ilhabela-atualiza-regras-para-comercio-ambulante-e-exploracao-comercial-nas-praias-durante-a-temporada",
+  "copy": {
+    "pt": [
+      "Consulte disponibilidade e retirada dos equipamentos de praia conforme as regras municipais.",
+      "Regras da Prefeitura"
+    ],
+    "en": [
+      "Confirm beach equipment availability and collection arrangements under municipal rules.",
+      "Municipal rules"
+    ],
+    "es": [
+      "Confirma la disponibilidad y recogida de los equipos de playa según las normas municipales.",
+      "Normas municipales"
+    ],
+    "fr": [
+      "Confirmez la disponibilité et le retrait des équipements de plage selon les règles municipales.",
+      "Règles municipales"
+    ],
+    "he": [
+      "יש לברר זמינות ואופן איסוף של ציוד חוף לפי כללי העירייה.",
+      "כללי העירייה"
+    ]
+  }
+};
