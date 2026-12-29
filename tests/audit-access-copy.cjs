@@ -5,7 +5,16 @@ const {BASE,approved,prior,normalizeAccessRecord}=require('./access-copy-referen
 const ROOT=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const old=p=>execFileSync('git',['show',BASE+':'+p],{cwd:ROOT,encoding:'utf8',maxBuffer:15e6});
-for(const f of ['data.js','additional-spots.js','attraction-photos.js','planner.js','multimodal.js','scripts/generate-attraction-pages.cjs','scripts/generate-international.cjs'])assert.equal(read(f),old(f),f+' unchanged');
+// Official visitor notices are independent of frozen attraction and access records.
+const stripVisitorChanges=(file,content)=>{
+ if(file==='additional-spots.js')return content.split('\n// Official visitor guidance (not catalog records or opening-hour fields).\n')[0];
+ if(file==='scripts/generate-international.cjs')return content
+  .replace("const beachEquipment=vm.runInContext('ilhabelaBeachEquipmentNotice',context);\n",'')
+  .replace("      const equipment=service.id===beachEquipment.serviceId?beachEquipment.copy[lang]:null;\n",'')
+  .replace("      const notice=(fee ? '<p data-ferry-fee><strong>'+esc(fee[0])+':</strong> '+esc(fee[1])+' <a href=\"'+esc(ferryFee.url)+'\">'+esc(fee[2])+'</a></p>' : '')+(equipment?'<p data-beach-equipment-note>'+esc(equipment[0])+' <a href=\"'+esc(beachEquipment.url)+'\">'+esc(equipment[1])+'</a></p>':'');","      const notice=fee ? '<p data-ferry-fee><strong>'+esc(fee[0])+':</strong> '+esc(fee[1])+' <a href=\"'+esc(ferryFee.url)+'\">'+esc(fee[2])+'</a></p>' : '';");
+ return content;
+};
+for(const f of ['data.js','additional-spots.js','attraction-photos.js','planner.js','multimodal.js','scripts/generate-attraction-pages.cjs','scripts/generate-international.cjs'])assert.equal(stripVisitorChanges(f,read(f)),old(f),f+' unchanged except explicit visitor notices');
 const pt=JSON.parse(read('scripts/attraction-access-copy.json'));
 const intl=JSON.parse(read('scripts/international-reviewed-access.json'));
 const originalIntl=JSON.parse(old('scripts/international-reviewed-access.json'));

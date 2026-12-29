@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'public');
 const seasonalVisit=require('../scripts/seasonal-visit.cjs');
+const visitorNotices=require('../scripts/visitor-notices.cjs');
 const urls=[...fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
 assert.equal(urls.length,290);
 let checked=0;
@@ -12,12 +13,19 @@ for(const route of urls){
   // Both parking audits verify the deliberately enriched pages against their untouched source.
   const relative=path.join(route.slice(1),'index.html');
   const seasonal=route.match(/^\/(?:([a-z]{2})\/)?lugares\/fazenda-engenho-dagua\/$/);
+  const visitor=visitorNotices.forRoute(route);
+  if(visitor){
+    const published=fs.readFileSync(path.join(OUT,relative),'utf8');
+    assert.equal(published.split(visitor).length,2,'Expected one exact visitor notice: '+route);
+  }
   if(seasonal){
     const original=fs.readFileSync(path.join(ROOT,relative),'utf8');
     const published=fs.readFileSync(path.join(OUT,relative),'utf8');
     const notice=seasonalVisit.notice(seasonalVisit.id,seasonal[1]||'pt');
     assert.equal(published.split(notice).length,2,'Expected exactly one seasonal block: '+route);
-    assert.equal(published.replace(notice,''),original,'Unrelated content changed: '+route);
+    assert.equal(published.replace(notice,'').replace(visitor,''),original,'Unrelated content changed: '+route);
+  } else if(!parkingPage&&visitor){
+    assert.equal(fs.readFileSync(path.join(OUT,relative),'utf8').replace(visitor,''),fs.readFileSync(path.join(ROOT,relative),'utf8'),'Unrelated content changed: '+route);
   } else if(!parkingPage)compare(relative);
 }
 for(const file of fs.readdirSync(ROOT).filter(f=>/\.(js|css)$/.test(f)))compare(file);

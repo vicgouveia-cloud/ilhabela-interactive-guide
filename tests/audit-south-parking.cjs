@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const visitorNotices=require('../scripts/visitor-notices.cjs');
 const south = require('../scripts/south-parking-notice.cjs');
 const vila = require('../scripts/vila-parking-notice.cjs');
 const marker = 'data-south-parking-season="2026-2027"';
@@ -23,7 +24,7 @@ for (const [lang, expected] of Object.entries(terms)) {
     const access=[...html.matchAll(/<section class="card">[\s\S]*?<\/section>/g)][1];
     assert.equal(html.split(marker).length,2,file);
     assert(access?.[0].includes(notice),file+' access');
-    assert.equal(html.replace(notice,''),read(file),file);
+    assert.equal(html.replace(notice,'').replace(visitorNotices.forRoute('/'+prefix+'lugares/'+id+'/'),''),read(file),file);
     assert(!html.includes('data-vila-parking-season'),file);
   }
   for(const days of [2,3]) {
