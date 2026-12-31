@@ -4827,6 +4827,44 @@ const ilhabelaVisitorNotices = [
     }
   },
   {
+    "id": "festival-sol-som",
+    "pages": [
+      "/o-que-fazer/"
+    ],
+    "spots": [
+      "praia-do-pereque"
+    ],
+    "expiresAt": "2027-01-17T20:00:00-03:00",
+    "url": "https://www.ilhabela.sp.gov.br/portal/noticias/0/3/18850/vem-ai-1-festival-sol-e-som-movimenta-ilhabela-com-musica-e-atracoes-durante-janeiro/",
+    "copy": {
+      "pt": [
+        "Festival Sol e Som",
+        "Praia do Perequê: 1, 2, 3, 15, 16 e 17 de janeiro de 2027, das 15h às 20h (horário local). Entrada gratuita, com DJs, bandas, rodas de samba e baterias de escolas de samba.",
+        "Confira a programação oficial"
+      ],
+      "en": [
+        "Festival Sol e Som",
+        "Perequê Beach: 1, 2, 3, 15, 16 and 17 January 2027, 15:00–20:00 (local time). Free admission, with DJs, bands, samba sessions and samba-school drum groups.",
+        "See the official programme"
+      ],
+      "es": [
+        "Festival Sol e Som",
+        "Playa del Perequê: 1, 2, 3, 15, 16 y 17 de enero de 2027, de 15:00 a 20:00 (hora local). Entrada gratuita, con DJ, bandas, ruedas de samba y baterías de escuelas de samba.",
+        "Consulta la programación oficial"
+      ],
+      "fr": [
+        "Festival Sol e Som",
+        "Plage du Perequê : les 1er, 2, 3, 15, 16 et 17 janvier 2027, de 15 h à 20 h (heure locale). Entrée gratuite, avec DJ, groupes, rodas de samba et percussions des écoles de samba.",
+        "Voir le programme officiel"
+      ],
+      "he": [
+        "פסטיבל Sol e Som",
+        "חוף פרקה (Perequê): 1, 2, 3, 15, 16 ו־17 בינואר 2027, בשעות 15:00–20:00 (שעון מקומי). הכניסה חופשית, עם תקליטנים, להקות, מופעי סמבה וקבוצות כלי הקשה של בתי ספר לסמבה.",
+        "לתוכנית הרשמית"
+      ]
+    }
+  },
+  {
     "id": "culture-farm",
     "pages": [],
     "spots": [

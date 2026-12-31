@@ -20,5 +20,10 @@ for(const route of routes){
   }
   if(pathname==='/servicos/'&&lang!=='pt')assert(html.includes('data-beach-equipment-note')&&html.includes(service.url),route+' BL3 fixture');
 }
-assert.equal(count,25);
-console.log('VISITOR NOTICES PASS: 25 localized public notices; 290 URLs unchanged; sources and expiries intact.');
+const festival=notes.find(n=>n.id==="festival-sol-som");
+assert.deepEqual(Array.from(festival.pages),["/o-que-fazer/"]);
+assert.deepEqual(Array.from(festival.spots),["praia-do-pereque"]);
+assert.equal(festival.expiresAt,"2027-01-17T20:00:00-03:00");
+assert.match(festival.url,/18850/);
+assert.equal(count,35);
+console.log('VISITOR NOTICES PASS: 35 localized public notices; 290 URLs unchanged; sources and expiries intact.');
